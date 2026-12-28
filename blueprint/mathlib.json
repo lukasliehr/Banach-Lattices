@@ -1,0 +1,119 @@
+{
+  "Algebra/Order/Module/Defs.lean": [
+    "class PosSMulMono"
+  ],
+  "Analysis/Convex/KreinMilman.lean": [
+    "theorem IsCompact.extremePoints_nonempty",
+    "theorem closure_convexHull_extremePoints"
+  ],
+  "Analysis/LocallyConvex/HahnBanach.lean": [
+    "theorem Module.Dual.exists_extension_of_le_seminorm_real"
+  ],
+  "Analysis/LocallyConvex/Separation.lean": [
+    "theorem geometric_hahn_banach_point_closed",
+    "theorem geometric_hahn_banach_compact_closed"
+  ],
+  "Analysis/Normed/Group/InfiniteSum.lean": [
+    "theorem Summable.of_norm_bounded",
+    "theorem norm_tsum_le_tsum_norm"
+  ],
+  "Analysis/Normed/Lp/lpSpace.lean": [
+    "def Memℓp",
+    "theorem memℓp_gen_iff",
+    "theorem memℓp_infty_iff"
+  ],
+  "Analysis/Normed/Module/Bases.lean": [
+    "structure GeneralSchauderBasis",
+    "abbrev UnconditionalSchauderBasis",
+    "theorem norm_proj_le_nnnormProjBound"
+  ],
+  "Analysis/Normed/Module/Complemented.lean": [
+    "def linearProjOfClosedCompl",
+    "theorem isTopCompl_iff_isCompl_isClosed"
+  ],
+  "Analysis/Normed/Module/DoubleDual.lean": [
+    "def inclusionInDoubleDualLi",
+    "theorem isEmbedding_inclusionInDoubleDualWeak"
+  ],
+  "Analysis/Normed/Module/HahnBanach.lean": [
+    "theorem exists_extension_norm_eq",
+    "theorem exists_dual_vector"
+  ],
+  "Analysis/Normed/Module/WeakDual.lean": [
+    "theorem isCompact_closedBall",
+    "lemma metrizable_of_isCompact",
+    "theorem isSeqCompact_closedBall"
+  ],
+  "Analysis/Normed/Operator/Banach.lean": [
+    "theorem exists_preimage_norm_le",
+    "theorem continuous_symm"
+  ],
+  "Analysis/Normed/Operator/Compact/Basic.lean": [
+    "def IsCompactOperator",
+    "theorem IsCompactOperator.isCompact_closure_image_of_isVonNBounded"
+  ],
+  "Analysis/Normed/Operator/Fredholm/Basic.lean": [
+    "lemma IsFredholm.closedComplemented_range",
+    "theorem isFredholm_iff_exists_isQuasiInverse"
+  ],
+  "Analysis/Normed/Order/Lattice.lean": [
+    "class HasSolidNorm",
+    "theorem norm_abs_eq_norm",
+    "theorem norm_abs_sub_abs",
+    "theorem norm_inf_sub_inf_le_norm",
+    "lemma isClosed_nonneg"
+  ],
+  "Analysis/Real/Cardinality.lean": [
+    "theorem mk_real"
+  ],
+  "MeasureTheory/Function/LpSpace/Complete.lean": [
+    "instance instCompleteSpace"
+  ],
+  "MeasureTheory/Integral/RieszMarkovKakutani/Real.lean": [
+    "theorem integral_rieszMeasure",
+    "instance regular_rieszMeasure"
+  ],
+  "MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.lean": [
+    "theorem withDensityᵥ_rnDeriv_eq"
+  ],
+  "Probability/ProductMeasure.lean": [
+    "theorem infinitePi_map_restrict",
+    "lemma infinitePi_pi",
+    "lemma infinitePi_cylinder"
+  ],
+  "SetTheory/Cardinal/Arithmetic.lean": [
+    "theorem mul_eq_max "
+  ],
+  "SetTheory/Cardinal/Basic.lean": [
+    "theorem mk_iUnion_le"
+  ],
+  "SetTheory/Cardinal/Continuum.lean": [
+    "theorem continuum_power_aleph0",
+    "theorem continuum_mul_self",
+    "theorem aleph0_lt_continuum"
+  ],
+  "SetTheory/Cardinal/Regular.lean": [
+    "theorem isRegular_succ",
+    "theorem isRegular_aleph_one",
+    "theorem IsRegular.cof_ord",
+    "theorem lsub_lt_ord_of_isRegular"
+  ],
+  "SetTheory/Ordinal/Basic.lean": [
+    "theorem exists_ord_eq_type_lt",
+    "theorem mk_Iio_lt"
+  ],
+  "Topology/Algebra/InfiniteSum/Real.lean": [
+    "theorem summable_of_sum_le"
+  ],
+  "Topology/Compactness/Compact.lean": [
+    "instance Pi.compactSpace",
+    "theorem IsCompact.elim_finite_subcover",
+    "theorem IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed"
+  ],
+  "Topology/MetricSpace/Sequences.lean": [
+    "theorem tendsto_subseq_of_bounded"
+  ],
+  "Topology/UrysohnsLemma.lean": [
+    "theorem exists_continuous_zero_one_of_isClosed"
+  ]
+}

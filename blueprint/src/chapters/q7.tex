@@ -1,0 +1,146 @@
+\section{Q7. A direct obstruction to complementation}
+The argument below uses neither a representation of a function lattice
+nor an embedding theorem for continuous functions. We work with the
+specific retraction, so only one family of positive functionals has to
+be controlled. Write $C=C([0,1],\R)$ with its supremum norm.
+
+\begin{lemma}[A diagonal estimate on bounded sequences]\label{q7:diagonal}\lean{BL.Q7.diagonal}
+For every operator $L:\ell_\infty(\N)\to C$, $\|Le_i\|_\infty\to0$.
+\end{lemma}
+\begin{proof}
+For any functional $f$ on $\ell_\infty$, the sum of its restriction
+norms over finitely many disjoint coordinate sets is at most $\|f\|$.
+Indeed choose near-maximizers supported in each set with matching
+signs and add them. In particular $\sum_i|f(e_i)|\le\|f\|$.
+
+Otherwise take increasing indices $i_j$ and points $t_j\to t$ with
+$|Le_{i_j}(t_j)|\ge 2c>0$, using compactness. Put
+$f_j(a)=La(t_j)-La(t)$. These forms tend to zero on every $a$, yet
+$|f_j(e_{i_j})|\ge c$ eventually by the summability just proved at $t$.
+Select $j_k$ recursively from an infinite pool of admissible $j$.
+Choose it so large that $|f_{j_k}(\sum_{\ell<k}e_{i_{j_\ell}})|<c/4$.
+Partition the remaining larger indices into infinitely many infinite
+sets. On the coordinates $i_j$ from one of those sets the restriction
+norm of $f_{j_k}$ is below $c/4$. Retain that set as the next pool.
+For the single indicator $a$ of $\{i_{j_k}:k\ge1\}$ the past, diagonal
+and future decomposition gives $|f_{j_k}(a)|\ge c/2$, a contradiction.
+This uses a restriction norm on the entire future, so no countable
+additivity of a functional on $\ell_\infty$ is being assumed.
+\end{proof}
+
+\begin{definition}[A seminorm from a retraction]\label{q7:tests}\lean{BL.Q7.tests}
+\uses{core:spaces,core:dual}
+Let $X$ be a Dedekind $\sigma$-complete Banach lattice, meaning that every increasing
+sequence bounded above has a supremum. For an operator $R:X\to C$ put
+$g_t=|\operatorname{ev}_t R|$ and $p(x)=\sup_{t\in[0,1]}g_t(|x|)$.
+Each $g_t$ is positive with norm at most $\|R\|$ by
+Lemma~\ref{core:dual}. Therefore $p$ is monotone in $|x|$, satisfies
+$p(x)\le\|R\|\|x\|$ and is a seminorm by the order triangle inequality.
+\end{definition}
+
+\begin{lemma}[Exhaustion on positive increments]\label{q7:exhaust}\lean{BL.Q7.exhaust}
+\uses{q7:tests}
+If $u_i\ge0$ and $\sum_{i\le n}u_i\le u$ for all $n$, then $p(u_i)\to0$.
+\end{lemma}
+\begin{proof}\uses{core:dual,q7:diagonal}
+By the modulus formula $p(x)=\sup_{|v|\le|x|}\|Rv\|_\infty$.
+Choose $|v_i|\le u_i$ with $\|Rv_i\|_\infty\ge p(u_i)/2$.
+For $a\ge0$ bounded take the two suprema of the increasing partial
+sums $\sum_{i\le n}a_i v_i^\pm$, each bounded by $\|a\|_\infty u$.
+They define positive additive homogeneous maps on the cone. Indeed
+translation preserves existing suprema and the diagonal is cofinal
+in the two partial-sum indices. Extend by differences and subtract
+the two maps to get $D$. Their sum on $\one$ is at most $u$, so
+$|Da|\le\|a\|_\infty u$ for arbitrary $a$. Now $De_i=v_i$ and the
+diagonal estimate for $RD$ gives the result.
+\end{proof}
+
+\begin{lemma}[A finite square function]\label{q7:square}\lean{BL.Q7.square_bound}
+\uses{core:spaces}
+For an operator $T:C\to X$ and finitely many $f_i$ with
+$\sum_i |f_i|\le\one$,
+\[
+ \left\|\left(\sum_i|Tf_i|^2\right)^{1/2}\right\|\le\sqrt3\,\|T\|.
+\]
+\end{lemma}
+\begin{proof}\uses{core:signs}
+By Lemma~\ref{core:signs} the left side is at most
+$\sqrt3\,\E\|\sum_i\eps_i Tf_i\|$. Use
+$\|\sum_i\eps_i f_i\|_\infty\le1$ for each sign choice.
+\end{proof}
+
+\begin{lemma}[Truncation at one fixed vector]\label{q7:truncate}\lean{BL.Q7.truncate}
+\uses{q7:tests}
+Let $T:C\to X$ be an operator. If $0\le f_i\le\one$ have disjoint
+supports and $u\ge0$, then $p(|Tf_i|\wedge u)\to0$.
+\end{lemma}
+\begin{proof}\uses{q7:square,q7:exhaust,core:calculus,core:dual}
+Set $y_i=|Tf_i|\wedge u$, $s_n=(\sum_{i\le n}y_i^2)^{1/2}$,
+$s_0=0$ and $z_n=s_n\wedge Mu$, where $M>0$. We have
+$\|s_n\|\le\sqrt3\,\|T\|$. For each $\eta>0$ the scalar inequality
+\[
+ y_n\le M^{-1}s_n+\eta u+(2M/\eta)(z_n-z_{n-1})
+\]
+holds. If $s_n\ge Mu$ or $y_n\le\eta u$ the first or second term
+suffices. Otherwise $y_n^2=(s_n+s_{n-1})(z_n-z_{n-1})
+\le2Mu(z_n-z_{n-1})$ and $y_n>\eta u>0$. Transfer the inequality
+by the calculus. The increments are positive and their partial sums
+are bounded by $Mu$. Using exhaustion and $p(x)\le\|R\|\|x\|$ gives
+$\limsup_n p(y_n)\le \sqrt3\|R\|\|T\|/M+\eta p(u)$.
+Let $M$ grow and $\eta$ decrease independently.
+\end{proof}
+
+\begin{lemma}[One truncation works at infinitely many points]\label{q7:peaks}\lean{BL.Q7.peaks}
+\uses{q7:tests}
+If $RT=1_C$, there exist $u\ge0$ and disjointly supported $0\le f_i\le\one$
+with $p(|Tf_i|\wedge u)\ge1/2$ for all $i$.
+\end{lemma}
+\begin{proof}\uses{q7:square,core:dual}
+For $t\in(0,1)$ take a decreasing sequence $h_k$ of trapezoids of height
+one with rational breakpoints, equal to one near $t$ and supported in
+$(t-1/k,t+1/k)$. Choose the next support inside the previous plateau.
+The sequence $Th_k$ is Cauchy in the seminorm $x\mapsto g_t(|x|)$.
+Otherwise find successive pairs $a_j<b_j<a_{j+1}$ with
+$g_t(|T(h_{a_j}-h_{b_j})|)\ge c>0$. These positive differences sum
+to at most $\one$ on each finite initial segment. Scalar Cauchy--Schwarz
+transferred to the lattice and the square function estimate give
+\[
+ mc\le g_t\left(\sum_{j=1}^m|T(h_{a_j}-h_{b_j})|\right)
+ \le\sqrt{3m}\,\|g_t\|\,\|T\|,
+\]
+which fails for large $m$. Now $g_t(|Th_k|)\ge |RTh_k(t)|=1$.
+Fix $b$ with $g_t(|Th_k-Th_b|)\le1/2$ for $k\ge b$.
+Since $|x|-(|x|\wedge |y|)\le |x-y|$, all these $k$ satisfy
+$g_t(|Th_k|\wedge |Th_b|)\ge1/2$.
+
+Only countably many trapezoids $h_b$ are possible. One is chosen at
+uncountably many $t$ and gives a common $u=|Th_b|$. Take a strictly
+monotone sequence of such points by taking a monotone subsequence of
+distinct points. Choose pairwise disjoint open intervals around them,
+using radii smaller than one third of the adjacent gaps. At each point
+use a sufficiently late trapezoid supported inside its interval.
+\end{proof}
+
+\begin{theorem}[Q7]\label{q7:main}\lean{BL.Q7.main}\leanok
+\uses{core:spaces,q7:tests}
+No Dedekind $\sigma$-complete Banach lattice contains a complemented copy
+of $C([0,1],\R)$. Thus even a separable Banach lattice with the metric
+approximation property can fail to embed complementably in every
+rearrangement invariant function or sequence space understood as a
+Banach ideal of measurable functions.
+\end{theorem}
+\begin{proof}\leanok\uses{q7:peaks,q7:truncate}
+The last two lemmas contradict each other. In an ideal, choose
+representatives of the increasing sequence and its upper bound.
+Outside one null set all the countably many inequalities hold together.
+The pointwise supremum there (zero elsewhere) is measurable and dominated
+in absolute value by the sum of the moduli of the first term and the
+bound. It is the least upper bound modulo null sets by the same countable
+argument against each competitor. Finally interpolation on a uniform
+mesh of size $1/n$ in $[0,1]$ is a finite-rank contraction by convexity
+of each interpolated value. Uniform continuity gives convergence in sup
+norm for every function. On a compact set approximate by a finite
+$\eps$-net, losing at most $2\eps$ plus the maximum error on the net.
+This is the metric approximation property. Rational values at mesh
+points give a countable dense set.
+\end{proof}

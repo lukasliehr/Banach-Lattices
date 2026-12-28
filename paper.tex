@@ -1,0 +1,2421 @@
+% Standalone manuscript. Run latexmk -pdf on this file or run pdflatex three times.
+% All proofs, links and bibliographic entries are included in this source.
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,margin=1.12in,top=1.05in,bottom=1.1in,headheight=23pt,headsep=17pt]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{174E73}
+\usepackage{fancyhdr,needspace}
+\usepackage[colorlinks,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\usepackage[capitalize,nameinlink,noabbrev]{cleveref}
+\crefname{prop}{proposition}{propositions}
+\Crefname{prop}{Proposition}{Propositions}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\crefname{claim}{claim}{claims}
+\Crefname{claim}{Claim}{Claims}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\survey}[1]{\href{https://arxiv.org/pdf/2505.24084v2\#page=#1}{p.~#1}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[2]
+
+\newcommand{\FBL}{\operatorname{FBL}}
+\newcommand{\clspan}{\overline{\operatorname{span}}}
+\newcommand{\Fp}{\FBL^{(p)}}
+\newcommand{\seq}{\N^{<\N}}
+\newcommand{\cyl}[1]{[#1]}
+\newcommand{\ct}{\mathbin{\smallfrown}}
+\newcommand{\LAT}{\operatorname{lat}}
+\newcommand{\lin}{\operatorname{span}}
+
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Ftwo}{\mathbb F_2}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\crefname{cor}{corollary}{corollaries}
+\Crefname{cor}{Corollary}{Corollaries}
+\definecolor{ink}{HTML}{152F41}
+\definecolor{soft}{HTML}{496474}
+\definecolor{rulegray}{HTML}{B7C9D0}
+\hypersetup{pdftitle={Problems in Banach lattice theory},
+  pdfsubject={Complementation, weak compact generation, approximation and duality},
+  bookmarksopen=true,bookmarksopenlevel=1,bookmarksnumbered=true,
+  pdfstartview=FitH,pdfdisplaydoctitle=true}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {2.3ex plus 1.2ex minus .3ex}{1.1ex plus .3ex}
+  {\normalfont\large\sffamily\bfseries\color{ink}\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {1.9ex plus .8ex minus .3ex}{.65ex plus .2ex}
+  {\normalfont\normalsize\sffamily\bfseries\color{linkblue}\raggedright}}
+\renewcommand{\@seccntformat}[1]{\textcolor{linkblue}{\csname the#1\endcsname}\enspace}
+\makeatother
+\newcommand{\problemid}{}
+\renewcommand{\thesection}{\problemid}
+\renewcommand{\theHsection}{\arabic{section}}
+\renewcommand{\theHsubsection}{\theHsection.\arabic{subsection}}
+\providecommand{\theHtheorem}{}
+\renewcommand{\theHtheorem}{\theHsection.\arabic{theorem}}
+\newcommand{\answer}[3]{%
+  \Needspace{9\baselineskip}%
+  \renewcommand{\problemid}{#1}%
+  \section{#3}\label{#2}\markboth{#1\enspace #3}{#1\enspace #3}}
+\newcommand{\paper}[3]{\href{https://arxiv.org/pdf/#1\#page=#2}{#3}}
+\newcommand{\indexhead}[2]{%
+  \pdfbookmark[1]{#2}{index-#1}%
+  \hypertarget{index#1}{}%
+  \noindent{\sffamily\bfseries\Large\color{ink}#2\par}
+  \vspace{5pt}{\color{rulegray}\hrule height .6pt}\vspace{6pt}}
+\newcommand{\problem}[4]{%
+  \vskip 5pt plus 1fill
+  \noindent\hyperref[#1]{\sffamily\bfseries\makebox[2.5em][l]{\ref*{#1}}#2}%
+  \hfill{\color{soft}\sffamily\small #3}\quad
+  \hyperref[#1]{\makebox[2.75em][r]{\sffamily p.\,\pageref*{#1}}}\par
+  \nobreak\vspace{1pt}\noindent #4\par}
+\newcommand{\indexlinks}{%
+  \hyperlink{indexQ}{Survey}\enspace\textcolor{rulegray}{/}\enspace
+  \hyperlink{indexF}{Free lattices}\enspace\textcolor{rulegray}{/}\enspace
+  \hyperlink{indexA}{Approximation and duality}\enspace\textcolor{rulegray}{/}\enspace
+  \hyperref[refs]{References}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{soft}Banach lattices\enspace\textcolor{rulegray}{/}\enspace\rightmark}
+\fancyhead[R]{\sffamily\bfseries\small\color{ink}\thepage}
+\fancyfoot[C]{\sffamily\footnotesize\indexlinks}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\footskip}{31pt}
+\setlength{\parindent}{1.3em}
+\setcounter{secnumdepth}{2}
+\clubpenalty=5000
+\widowpenalty=5000
+
+\begin{document}
+\thispagestyle{opening}
+\pdfbookmark[0]{Problem statements and guide to the answers}{problems}
+\begingroup
+\small
+\setlength{\parindent}{0pt}
+{\sffamily\footnotesize\bfseries\color{soft} RESEARCH DRAFT\hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\sffamily\bfseries\fontsize{22}{25}\selectfont\color{ink}
+Problems in Banach lattice theory\par}
+\vspace{2pt}
+{\sffamily\fontsize{13}{16}\selectfont\color{soft}
+Complementation, weak compact generation, approximation and duality\par}
+\vspace{12pt}
+
+\indexhead{Q}{Selected survey questions}
+Questions labeled Q follow the numbering in the survey of de Hevia and Tradacete \cite{DT}.
+We use R7 for their unnumbered question immediately after Proposition~4.2 on \survey{15}.
+The problems are grouped by construction. Each heading links to its solution.\par
+\smallskip
+All spaces are real. A complemented embedding consists of bounded linear maps
+$J:E\to X$ and $R:X\to E$ with $RJ=\id_E$. The projection $JR$ need not be positive.
+The proposed arguments require independent verification. We make no claim of priority.\par
+
+\problem{first}{Complementation in AM-spaces}{Proposed counterexample}
+{If an $\mathcal L_\infty$-space is complemented in a Banach lattice, must it be complemented in an AM-space?}
+
+\problem{sec:five}{AM-spaces complemented in $C(K)$}{Proposed counterexample}
+{If an AM-space is isomorphic to a complemented subspace of $C(K)$, must it be isomorphic to $C(L)$ for some compact Hausdorff space $L$?}
+
+\problem{sec:seven}{Rearrangement invariant spaces}{Counterexample using $C[0,1]$}
+{Must a Banach lattice with the bounded approximation property admit a complemented embedding into a rearrangement invariant space?}
+
+\problem{sec:space}{Disjoint sequences with complemented span}{Proposed counterexample}
+{Does every separable infinite-dimensional Banach lattice contain an infinite disjoint sequence of nonzero vectors with complemented closed linear span? What if the lattice is reflexive?}
+
+\problem{sec:three}{Hyperplanes and changes of lattice order}{Proposed counterexample}
+{Is every closed hyperplane of a Banach lattice linearly isomorphic to a Banach lattice? Does this hold more generally for all closed subspaces of finite positive codimension?}
+
+\problem{sec:basis}{Unconditional bases in complemented lattices}{Proposed counterexample}
+{If a Banach lattice is isomorphic to a complemented subspace of a space with an unconditional basis, must the lattice have an unconditional basis?}
+
+\problem{sec:attain}{Almost contractive complementation}{Proposed counterexample}
+{Suppose a fixed Banach space $E$ is $(1+\eps)$-isomorphic to a $(1+\eps)$-complemented
+subspace of a Banach lattice for every $\eps>0$. Proposition~4.2 shows that $E$ is
+isometric to the range of a contractive projection on a Banach lattice if $E$ is
+contractively complemented in $E^{**}$. Can one omit the bidual hypothesis?}
+
+\clearpage
+\markboth{Problem statements}{Problem statements}
+\indexhead{F}{Weak compact generation of free Banach lattices}
+A weakly compact set generates a Banach space if it has dense linear span (WCG).
+It generates a Banach lattice as a lattice if its closed vector sublattice is the whole space (LWCG).
+Write $\Fp[E]$ for the free $p$-convex Banach lattice, where $\FBL^{(1)}[E]=\FBL[E]$ and
+$\FBL^{(\infty)}[E]$ is the free AM-space.\par
+
+\problem{sec:converse}{The converse for lattice generation}{Counterexample for all $p$}
+{If $\Fp[E]$ is LWCG, must $E$ be WCG? Can one space $E$ fail to be WCG even though $\Fp[E]$ is WCG as a Banach space for every $1\le p\le\infty$?}
+
+\problem{sec:wld}{Weakly Lindel\"of determined free lattices}{Proposed criterion}
+{Is $\FBL[E]$ weakly Lindel\"of determined (WLD) precisely when $E$ is WLD and every operator from $E$ to any $L_1$-space has separable range?}
+
+\vspace{16pt plus 1.3fill}
+\indexhead{A}{Approximation and duality}
+\problem{sec:map}{Positive approximation}{Proposed counterexample}
+{Does the approximation property imply its positive version? Does the bounded approximation property imply its positive version, even with a larger bound? On a uniformly convex lattice with the metric approximation property, can positive compact operators at least approximate the identity uniformly on compact sets?}
+
+\problem{sec:trace}{Negative trace}{Proposed example}
+{Can a positive nuclear operator have negative trace on a Banach lattice with the metric approximation property?}
+
+\problem{sec:preduals}{Dual spaces and lattice preduals}{Proposed counterexample}
+{If a real Banach lattice is linearly isometric to a dual Banach space, must it be linearly isomorphic to $Y^*$ for some Banach lattice $Y$, allowing a change of norm and order?}
+
+\par
+\endgroup
+
+\clearpage
+\pdfbookmark[0]{Survey questions}{answers-survey}
+
+% ========================================================================
+% Q1    Complementation in AM-spaces
+\answer{Q1}{first}{Complementation in AM-spaces}
+
+An $\mathcal L_\infty$-space is a Banach space in which every finite-dimensional subspace
+lies in a finite-dimensional subspace uniformly isomorphic to a cube. More precisely, for
+$\mathcal L_{\infty,\lambda}$ the Banach--Mazur distance to a cube of the same dimension is at
+most $\lambda$. We use the convention on \survey{4} of \cite{DT}.
+
+An AM-space is a Banach lattice in which $\|x\vee y\|=\max(\|x\|,\|y\|)$ for $x,y\ge0$. We say that $E$ is complemented in $Y$ if there are bounded operators $T:E\to Y$ and $R:Y\to E$ with $RT=\id_E$. We keep track of $\|T\|\|R\|$ so that the argument allows isomorphic embeddings.
+
+\begin{theorem}\label{amno}
+For every integer $N\ge1$ there is an $\mathcal L_{\infty,2}$-space $E_N$ whose identity factors through a Banach lattice with norm product at most $\sqrt2$. Every factorization of $\id_{E_N}$ through an AM-space has norm product at least
+\[
+ \frac{\sqrt N}{4\sqrt2(1+\sqrt2)}.
+\]
+Consequently $E=(\bigoplus_N E_N)_{c_0}$ is an $\mathcal L_\infty$-space complemented in a Banach lattice and not complemented in any AM-space. This gives a negative answer to Question 1 of \cite{DT}.
+\end{theorem}
+
+\subsection{An almost disjoint family for Questions 1 and 5}
+
+Our starting point is the almost disjoint construction in the work of Plebanek and Salguero-Alarc\'on \cite{PS}, de Hevia et al.\ \cite{H}, and Acuaviva \cite{NP}. We use a finite-dimensional space of values at each integer. In the first example, most coordinates vanish at each integer along an almost disjoint set. A Gaussian projection can use all the possible coordinates simultaneously. In an AM-space we can choose the nonzero coordinates to make their contribution too small. In the second example the values run through five directions. We realize these directions using a projection onto the first harmonic on a finite cyclic group.
+
+Let $\cc=2^{\aleph_0}$ and fix an almost disjoint family $(D_\xi)_{\xi\in\Gamma}$ of infinite subsets of $\N$, with $|\Gamma|=\cc$. For instance identify the finite binary strings with $\N$ and take the sets of initial segments of infinite strings. We will use infinite subsets of some of the $D_\xi$. Distinct sets still have finite intersection. For a finite-dimensional normed space $V$, write $c_0(V)=c_0(\N,V)$.
+
+We use a simple selection observation. Suppose $a_n\in\ell_1(\N;V)$ are bounded and converge coordinatewise to $a$, and $n$ ranges over an infinite set $D$. Then $a\in\ell_1(\N;V)$, and there is an increasing sequence $(n_j)$ in $D$ with $B=\{n_j:j\ge1\}$ such that
+\begin{equation}\label{adthin}
+ \sum_{l\in B\setminus\{n_j\}}\|a_{n_j}(l)-a(l)\|\longrightarrow0.
+\end{equation}
+Indeed, when choosing $n_j$, make the sum on the previous points less than $2^{-j}$. Then require all future points to lie beyond a cutoff where the tail of $a_{n_j}-a$ is smaller than $2^{-j}$. We use this observation for a fixed finite-dimensional $V$ at a time.
+
+\subsection{Choosing the coordinates}
+Put $V_N=\R\oplus_\infty(\bigoplus_{k=1}^N\ell_\infty^2)_\infty$ and denote its coordinates by $0$ and $(k,i)$, $1\le k\le N$, $i=1,2$. Let
+\[
+ \Theta=\{0,\pi/4,\pi/2\},\qquad u_\theta=(\cos\theta,\sin\theta),
+ \qquad v_\theta=(-\sin\theta,\cos\theta).
+\]
+For $t\in\R^2$ define $A_{\theta,k}t\in V_N$ by
+\begin{equation}\label{pattern}
+ (A_{\theta,k}t)_0=N^{-1/2}\la t,u_\theta\ra,\qquad
+ (A_{\theta,k}t)_k=(\la t,u_\theta\ra,\la t,v_\theta\ra)
+\end{equation}
+with all other pairs zero. Its norm is between $|t|_2/\sqrt2$ and $|t|_2$.
+
+List all nonnegative arrays $(m_{n,l,i})$, indexed by $n,l\in\N$ and the $2N+1$ scalar coordinates $i$ of $V_N$, for which
+\[
+ C_m:=\sup_n\sum_{l,i}m_{n,l,i}<\infty .
+\]
+Assign each array to $\cc$ distinct labels $\xi\in\Gamma$, with just one array per label. This is possible since there are $\cc$ arrays. For the array at $\xi$ first pass to a subsequence of $n\in D_\xi$ on which $a_n(l)=(m_{n,l,i})_i$ converges coordinatewise to an $\ell_1$ array $a^\xi(l)$. Take $B_\xi\subset D_\xi$ as in \eqref{adthin}, with the $\ell_1$ norm on the finite set of coordinates. Delete an initial segment so that $\sum_{l\in B_\xi}\|a^\xi(l)\|_1\le C_m/N$, possible also for the zero array. Together with \eqref{adthin} this gives
+\begin{equation}\label{mass}
+ \limsup_{n\in B_\xi,\ n\to\infty}
+ \sum_{l\in B_\xi\setminus\{n\}}\sum_i m_{n,l,i}\le C_m/N .
+\end{equation}
+For $n\in B_\xi$ choose $k_\xi(n)$ so that
+\begin{equation}\label{cheap}
+ m_{n,n,(k_\xi(n),1)}+m_{n,n,(k_\xi(n),2)}\le C_m/N.
+\end{equation}
+Choose $\theta_\xi(n)\in\Theta$ taking each of its three values infinitely often on $B_\xi$.
+
+Let $x_\xi(t)$ be the sequence with value $A_{\theta_\xi(n),k_\xi(n)}t$ on $B_\xi$ and zero elsewhere. Set
+\[
+ E_N=\overline{\lin}\big(c_0(V_N)\cup\{x_\xi(t):\xi\in\Gamma,\ t\in\R^2\}\big)
+ \subset\ell_\infty(\N,V_N).
+\]
+For any $x\in E_N$ and any fixed $\xi$ there is a unique $t\in\R^2$ with
+\begin{equation}\label{limit}
+ x(n)-A_{\theta_\xi(n),k_\xi(n)}t\longrightarrow0\quad(n\to\infty,\ n\in B_\xi).
+\end{equation}
+This follows first for finite sums by almost disjointness and then by the uniform lower bound for $A_{\theta,k}$.
+
+To check the local structure, take finitely many generators and finitely many coordinate vectors. Include all the exceptional integers, in particular all pairwise intersections of the chosen sets, in a finite set $F$. Allow arbitrary $V_N$ values on $F$ and one independent parameter $t$ on each remaining tail $B_\xi\setminus F$. This gives a finite-dimensional space containing the chosen vectors. It is a supremum sum of scalar coordinates and two-dimensional spaces whose norms are between $\|\cdot\|_\infty$ and $\sqrt2\|\cdot\|_\infty$ since $\theta=0$ recurs. It is therefore $\sqrt2$-isomorphic to a cube. The same construction works for finite sums across $N$ in $E$. To include an arbitrary finite-dimensional subspace exactly, approximate the vectors of a basis by such finite sums. Extend the coordinate functionals of the basis by Hahn--Banach and use them to perturb the identity by the sum of the corresponding rank-one errors. The resulting automorphism takes the basis to its approximants and can have distortion arbitrarily close to one. Pulling the cube back gives the constant $2$ for both $E_N$ and $E$.
+
+\subsection{A uniform factorization through a Banach lattice}
+Let $g_0,\ldots,g_N$ be independent standard real Gaussian variables and let $(h_1,h_2)$ have the standard two-dimensional Gaussian distribution. Take the supremum sum $F_N$ of one $L_2$ space for $g$ and $N$ copies of $L_2$ for $h$, with the usual orders. Define $J:V_N\to F_N$ and $B:F_N\to V_N$ by
+\begin{align*}
+ (Jz)_0&=z_0g_0+N^{-1/2}\sum_{k=1}^N z_{k,2}g_k,
+ & (Jz)_k&=z_{k,1}h_1+z_{k,2}h_2,\\
+ (By)_0&=\E(g_0y_0),
+ & (By)_{k,i}&=\E(h_i y_k).
+\end{align*}
+Orthogonality gives $BJ=\id$, $\|J\|\le\sqrt2$ and $\|B\|\le1$.
+We apply $J,B$ coordinatewise on the sequence spaces, using the same notation for these operators. Let $Y_N$ be the closed sublattice generated by $J E_N$ in $\ell_\infty(\N,F_N)$.
+
+To see why $B(Y_N)\subset E_N$, let $e_1,e_2$ be the two standard coordinate vectors of $\R^2$ and let $f$ be any lattice polynomial in two variables without a constant term. For a standard Gaussian vector $G$ in $\R^2$ set $w_f=\E[G f(G)]$. We claim that for every pattern $A=A_{\theta,k}$,
+\begin{equation}\label{gauss}
+ B f(JAe_1,JAe_2)=A w_f .
+\end{equation}
+In component zero the pair of inputs to $f$ is $N^{-1/2}(g_0u_\theta+g_kv_\theta)$. The vector in parentheses is standard Gaussian and its inner product with $u_\theta$ is $g_0$. Positive homogeneity gives the zeroth coordinate of $A w_f$. In the active component $k$ the pair is $h_1u_\theta+h_2v_\theta$. Pairing with $h_1$ and $h_2$ gives the two coordinates in \eqref{pattern}. The other components vanish.
+
+For a lattice polynomial in finitely many generators of $J E_N$, we may first use just finitely supported sequences and the $Jx_\xi(t)$. Outside a finite set only one label at a time is active. On that label all the inputs are fixed linear combinations of $JAe_1,JAe_2$, so \eqref{gauss} applies to the resulting two-variable polynomial. Its output there is $A w_f$ with $w_f$ independent of the integer along the label. The remaining finite set costs only a finitely supported sequence. Density now gives $B(Y_N)\subset E_N$. Hence $B|_{Y_N}$ and $J$ give the asserted factorization.
+
+\subsection{The lower bound for AM-spaces}
+Suppose $T:E_N\to Y$ and $R:Y\to E_N$ satisfy $RT=\id$ with $Y$ an AM-space. Write $C=\|T\|\|R\|$ and $\psi_n=R^*\delta_{n,0}$, where $\delta_{n,0}$ evaluates the zeroth coordinate at $n$. On $E_N$ use the seminorms
+\[
+ p_n(x)=|\psi_n|(|Tx|).
+\]
+If $z_1,\ldots,z_r$ have disjoint integer supports and norm at most one, then
+\begin{equation}\label{variation}
+ \sum_i p_n(z_i)\le C .
+\end{equation}
+Indeed $\sum_i|Tz_i|$ is the lattice supremum of the finite family $\sum_i\eps_i Tz_i$ over all signs. Equivalently one can take the supremum of their moduli. Each signed input has norm at most one, so the AM identity bounds the norm of this supremum by $\|T\|$. The same proof allows disjoint scalar coordinates within an integer.
+
+For the scalar coordinate vectors $e_{l,i}$ the array $m_{n,l,i}=p_n(e_{l,i})$ therefore has $C_m\le C$. Among the $\cc$ labels assigned this array we can choose $\xi$ such that for every $n$ and $i=1,2$,
+\begin{equation}\label{vanish}
+ \lim_{L\to\infty} p_n(\one_{\{l>L\}} x_\xi(e_i))=0 ,
+\end{equation}
+where the cutoff is in the integer variable $l$. Indeed these limits exist since differences of truncations are bounded in $p_n$ by tails of the summable $n$th row. For fixed $n,i$ and finitely many labels, the truncated vectors have disjoint integer supports for sufficiently large $L$. By \eqref{variation} the sum of any finite collection of limits is at most $C$. Thus only countably many labels are exceptional, even after taking the union over $n,i$. This step accounts for contributions of the functionals which may be invisible on $c_0(V_N)$.
+
+Write $x_i=x_\xi(e_i)$ and $\theta=\theta_\xi(n)$ for $n\in B_\xi$. Using \eqref{vanish} to pass from finite truncations to the full vector, we get
+\begin{equation}\label{localerr}
+ \limsup_{\substack{n\to\infty\\n\in B_\xi}}
+ p_n\big(x_i-N^{-1/2}(u_\theta)_i e_{n,0}\big)\le 2C/N
+ \qquad(i=1,2).
+\end{equation}
+The contribution at $n$ is bounded by \eqref{cheap}, and that at the other integers by \eqref{mass}.
+
+Use the odd lattice polynomial
+\[
+ f(s,t)=\sqrt2\,(s^+\wedge t^+-s^-\wedge t^-).
+\]
+It has values $0,1,0$ at $u_0,u_{\pi/4},u_{\pi/2}$ respectively. The lattice inequality
+\[
+ |f(s,t)-f(s',t')|\le \sqrt2\,(|s-s'|+|t-t'|)
+\]
+follows by bounding the two infimum differences separately and using $|s^+-s'^+|+|s^--s'^-|=|s-s'|$. Oddness and homogeneity imply $f(a y,b y)=f(a,b)y$ for scalar $a,b$ and $y$ in a real Banach lattice. Applying \eqref{localerr} with $\psi_n(Te_{n,0})=1$ gives, for $z=R f(Tx_1,Tx_2)$,
+\[
+ \limsup_{\substack{n\to\infty\\ n\in B_\xi}}
+ \big|z(n)_0-N^{-1/2} f(u_{\theta_\xi(n)})\big|
+ \le 4\sqrt2\,C/N.
+\]
+By \eqref{limit} and recurrence of all three angles there is $t\in\R^2$ satisfying
+\[
+ |\la t,u_\theta\ra-f(u_\theta)|\le 4\sqrt2\,C/\sqrt N
+ \qquad(\theta\in\Theta).
+\]
+Since $u_{\pi/4}=(u_0+u_{\pi/2})/\sqrt2$, the three inequalities give $1\le 4\sqrt2(1+\sqrt2)C/\sqrt N$. This yields the asserted growth.
+
+Finally the $c_0$-sum of the $Y_N$ is a Banach lattice. The coordinatewise factorizations give a factorization through this lattice with the same uniform bound. Any factorization of $\id_E$ through an AM-space restricts, by the coordinate inclusions and projections, to factorizations of all $\id_{E_N}$ with a common bound. This is impossible. \hfill$\square$
+
+\subsection{Two estimates for the projection constants}
+\begin{remark}
+The order $\sqrt N$ of the lower bound for AM-spaces is sharp up to a numerical constant. Replace the Gaussian variables in the first component by
+\[
+ g_0=\sqrt2\cos(\pi l/4),\qquad
+ g_k=\eps_k\sqrt2\sin(\pi l/4)\quad(1\le k\le N),
+\]
+where $l$ is uniform on $\{0,\ldots,7\}$ and the independent equiprobable signs $\eps_k$ are independent of $l$. Take $(h_1,h_2)$ with the law of $(g_0,g_1)$. Each $(g_0,g_k)$ is uniform on the eight vertices of a regular octagon, invariant under all rotations used in \eqref{pattern}. Replace each $L_2$ in $F_N$ by $L_\infty$ on the corresponding finite probability space. The same formulas give $BJ=\id$, $\|B\|\le1$ and $\|J\|\le\sqrt{2(N+1)}$, the latter by Cauchy--Schwarz on the two trigonometric factors. The argument for \eqref{gauss} still works with $G$ uniform on the octagon, since only these rotations are needed. The resulting closed sublattice $Y_N$ is an AM-space.
+\end{remark}
+
+\begin{remark}
+There are also counterexamples to Question 1 embedded \emph{isometrically} in a Banach lattice with projection norm arbitrarily close to one. Set $\beta_N=N^{-3/4}$, replace $N^{-1/2}$ in \eqref{pattern} and in the definition of $J$ by $\beta_N$, and give $V_N$ the norm
+\[
+ \|z\|'=\max\left\{\Big(z_0^2+\beta_N^2\sum_{k=1}^N z_{k,2}^2\Big)^{1/2},
+                          \max_{1\le k\le N}|z_k|_2\right\}.
+\]
+This norm is between the old norm and $\sqrt2$ times the old norm, and each pattern now has norm $|t|_2$. Thus the local cube argument still gives the constant $2$. Orthogonality gives $\|Jz\|=\|z\|'$ and $\|B\|\le (1+N\beta_N^2)^{1/2}$, while \eqref{gauss} holds with the new scaling.
+
+The sign argument for scalar coordinates now gives $C_m\le\sqrt2 C$ since a signed sum of distinct coordinate vectors has norm at most $\sqrt2$. The exceptional-label argument is unchanged. The right side of \eqref{localerr} becomes $2\sqrt2 C/N$ with $\beta_N$ in place of $N^{-1/2}$ on the left. Thus
+\[
+ |\la t,u_\theta\ra-f(u_\theta)|\le \frac{8C}{N\beta_N},
+ \qquad C\ge\frac{N^{1/4}}{8(1+\sqrt2)}.
+\]
+Given $\eps>0$, choose $N_0$ with $(1+N_0^{-1/2})^{1/2}<1+\eps$. Taking the $c_0$-sum for $N\ge N_0$ gives the claim. Here the space depends on $\eps$.
+\end{remark}
+
+\subsection{Order-bounded embeddings}
+There is a positive case of Question 1 when an embedding $J:E\to X$ with bounded left
+inverse $R$ satisfies $J(B_E)\subset[-u,u]$. With its order-unit norm the principal ideal
+$I_u$ is an AM-space. The map $J:E\to I_u$ is bounded, and so is $R|_{I_u}$ since
+$\|z\|_X\le\|u\|_X\|z\|_{I_u}$. Their composition on $E$ is the identity.
+
+% ========================================================================
+% Q5    AM-spaces complemented in \texorpdfstring{$C(K)$}{C(K)}
+\answer{Q5}{sec:five}{AM-spaces complemented in \texorpdfstring{$C(K)$}{C(K)}}
+
+We use the family $(D_\xi)_{\xi\in\Gamma}$, the notation $c_0(V)$ and the selection estimate
+\eqref{adthin} from \Cref{first}. No part of the lower bound on projection constants is needed.
+
+\begin{theorem}\label{second}
+There is an AM-space $X$ isomorphic to a complemented subspace of a $C(K)$-space such that $X$ is not isomorphic to $C(L)$ for any compact Hausdorff space $L$.
+\end{theorem}
+This addresses Question 5 of \cite{DT}. The projection and the obstruction use different features of the same five directions.
+
+\subsection{Five directions and a projection}
+For $s\in\mathbb Z/16\mathbb Z$ set $u_s=(\cos(\pi s/8),\sin(\pi s/8))$, now using an integer subscript. Let $\Lambda\subset\Gamma$. For each $\xi\in\Lambda$ take an infinite $B_\xi\subset D_\xi$ and a map $s_\xi:B_\xi\to\{0,1,2,3,4\}$ assuming each value infinitely often. We specify these choices below. Set
+\[
+ x_\xi(n)=
+ \begin{cases}
+ u_{s_\xi(n)},& n\in B_\xi,\\
+ 0,& n\notin B_\xi ,
+ \end{cases}
+ \qquad
+ X=\overline{\lin}\big(c_0(\ell_\infty^2)\cup\{x_\xi:\xi\in\Lambda\}\big)
+ \subset\ell_\infty(\N,\ell_\infty^2).
+\]
+The five directions are positive. On a finite sum of generators with a finitely supported perturbation, taking the modulus amounts to taking absolute values of the scalar coefficients up to a finitely supported error. Hence $X$ is a closed sublattice and is an AM-space. Moreover $X/c_0(\ell_\infty^2)$ is isometric to $c_0(\Lambda)$ with $x_\xi$ mapping to its $\xi$th unit vector. This follows by computing the limsup norm of a finite sum, since $u_0$ occurs infinitely often.
+
+Define $J:\R^2\to\R^{16}$ and $B:\R^{16}\to\R^2$ by
+\[
+ (Jt)_r=\la t,u_r\ra,\qquad Bz=\tfrac18\sum_{r=0}^{15} z_r u_r .
+\]
+Then $BJ=\id$ since $\sum_r u_r u_r^{\mathsf T}=8\id$. As before, apply the maps coordinatewise. On $\N\times\mathbb Z/16\mathbb Z$ let
+\[
+ H_{\xi,l}=\{(n,r):n\in B_\xi,\ r-s_\xi(n)\equiv l
+                 \text{ or }-l\pmod {16}\},\qquad 0\le l\le8 .
+\]
+These sets are pairwise almost disjoint, with disjoint sets for each fixed $\xi$. The closed span $Y$ of their indicators, the constant function and the finitely supported functions is a unital closed real subalgebra of $\ell_\infty$. It is a $C(K)$-space by the real Stone--Weierstrass theorem, for example on the Stone space of the Boolean algebra generated by these sets and the finite sets.
+
+We have $Jx_\xi=\sum_{l=0}^8\cos(\pi l/8)\one_{H_{\xi,l}}$. In the other direction $B\one_{H_{\xi,l}}$ is a scalar multiple of $x_\xi$, since $u_{s+l}+u_{s-l}=2\cos(\pi l/8)u_s$ for $1\le l\le7$, with a single term $u_s$ or $-u_s$ at $0$ and $8$. Also $B\one=0$. Thus $JX\subset Y$, $BY\subset X$ and $JB$ is a bounded projection on $Y$ onto $JX$.
+
+\subsection{Excluding all \texorpdfstring{$C(L)$}{C(L)} representations}
+If $X\simeq C(L)$ via $S:X\to C(L)$, then
+\[
+ K_0=\{S^*\delta_t:t\in L\}\subset X^*
+\]
+is bounded, weak-star compact and norming. Every finite subset is linearly independent, since continuous functions prescribe arbitrary values on finitely many distinct points. This is the part of the free norming set criterion of \cite[Lemma 2.2]{PS} that we use.
+
+We choose the generators to contradict this property. Each functional $\phi$ on the final $X$ can be written uniquely as
+\begin{equation}\label{functional}
+ \phi(x)=\sum_l\la a(l),x(l)\ra+\sum_{\eta\in\Lambda}\beta(\eta)q_\eta(x),
+\end{equation}
+where $a\in\ell_1(\N;\ell_1^2)$, the $q_\eta$ are the quotient coordinates and $\beta\in\ell_1(\Lambda)$. Indeed first restrict to $c_0(\ell_\infty^2)$ and subtract the canonical extension. This gives $\|a\|_1\le\|\phi\|$ and $\|\beta\|_1\le2\|\phi\|$. Extend $\beta$ by zero on the unused labels.
+
+Enumerate all bounded sequences of pairs $(a_n,\beta_n)$ in
+$\ell_1(\N;\ell_1^2)\oplus_1\ell_1(\Gamma)$ satisfying
+\begin{equation}\label{diag}
+ \inf_n |a_n(n)_1|>0 .
+\end{equation}
+There are at most $\cc$ such sequences since each uses only countably many labels. We process them by recursion of length at most $\cc$. At each stage one label is used and at most countably many others are barred from future use. At every stage of ordinal index less than the initial ordinal of $\cc$ there are still unused and unbarred labels, even if $\cc$ is singular.
+
+For the current sequence choose a fresh unbarred $\xi$ outside all the supports of the $\beta_n$. Along $n\in D_\xi$ pass to a subsequence on which $a_n(l)\to a(l)$ for every $l$, $\beta_n(\eta)$ converges for every $\eta$ in the countable union of their supports, and $a_n(n)\to v\ne0$ by \eqref{diag}. Write
+\[
+ p_n(l)=\|a_n(l)-a(l)\|_1 .
+\]
+These are uniformly summable in the sense $\sup_n\sum_l p_n(l)<\infty$ and converge pointwise to zero. We can pass to a further subsequence such that
+\begin{equation}\label{exception}
+ \sum_{l\in D_\eta}p_n(l)\to0
+ \qquad\text{for every $\eta$ outside a countable set $H$.}
+\end{equation}
+Here are details of the selection. For each $k=1,2,\ldots$ in turn, whenever a previously unselected set has limsup mass greater than $1/k$ on the current subsequence, select it and thin to make its mass eventually greater than $1/k$. At this threshold the procedure stops after finitely many selections. Otherwise any finite number of these masses would eventually add to more than the uniform bound, since intersections are finite and their masses tend to zero. Take a diagonal subsequence over $k$ and use the selected labels for $H$.
+
+Bar every still unused label in $H\setminus\{\xi\}$ from future use. For the countably many labels in $H$ used at earlier stages, thin again so that $\sum_l\la a_n(l),x_\eta(l)\ra$ converges for each. Their generators have already been fixed. Finally apply \eqref{adthin} to get $B_\xi=\{n_j:j\ge1\}$ along this subsequence and cycle through $0,1,2,3,4$ for $s_\xi(n_j)$. This completes the stage. Take $\Lambda$ to be all the labels actually used.
+
+Suppose $K_0$ as above exists. By norming the first scalar coordinate at each $n$, choose $\phi_n\in K_0$ satisfying \eqref{diag} in the representation \eqref{functional}. Its sequence of pairs was treated at some stage $\xi$. Along $n\in B_\xi$ the evaluations $\phi_n(x)$ converge on $c_0(\ell_\infty^2)$ and on each $x_\eta$ for $\eta\ne\xi$. Indeed, convergence on earlier exceptional labels was arranged at that stage, and \eqref{exception} handles all remaining labels, including those added later. At the chosen label, $\beta_n(\xi)=0$ and \eqref{adthin} gives
+\[
+ \phi_n(x_\xi)=\sum_l\la a(l),x_\xi(l)\ra+
+                 \la v,u_{s_\xi(n)}\ra+o(1)
+ \qquad(n\in B_\xi).
+\]
+Here $a(n)\to0$ was used in replacing $a_n(n)-a(n)$ by $v$.
+
+For $v\ne0$ a line $\la v,u\ra=t$ meets the unit circle in at most two points. Hence the five inner products take at least three distinct values. Choose three corresponding subsequences and a weak-star cluster point in $K_0$ for each. These three distinct points agree on $c_0(\ell_\infty^2)$ and every $x_\eta$ except $x_\xi$. Their differences therefore lie in the one-dimensional span of $q_\xi$. Three points on an affine line are linearly dependent, a contradiction. This proves \Cref{second}. \hfill$\square$
+
+% ========================================================================
+% Q7    Rearrangement invariant spaces
+\answer{Q7}{sec:seven}{Rearrangement invariant spaces}
+
+\begin{prop}
+No Dedekind $\sigma$-complete Banach lattice has a complemented copy of $C[0,1]$. In particular Question 7 has a negative answer even for a separable Banach lattice with the metric approximation property.
+\end{prop}
+
+\begin{proof}
+We factor the operator through a lattice with order continuous norm. Suppose $R:X\to C[0,1]$ is bounded and $X$ is Dedekind $\sigma$-complete. Put
+\[
+ p(x)=\sup_{|v|\le|x|}\|Rv\|_\infty .
+\]
+This is a continuous lattice seminorm by the Riesz decomposition property. Let $J:X\to F$ be the quotient by its kernel followed by completion in $p$. It is a lattice homomorphism with dense range, and $R=BJ$ for a contraction $B:F\to C[0,1]$.
+
+First suppose $u_i\ge0$ and $\sum_{i=1}^n u_i\le u$ for every $n$ in $X$. Then $p(u_i)\to0$. Indeed take $|v_i|\le u_i$ with $\|Rv_i\|_\infty\ge p(u_i)/2$. There is a bounded operator $D:\ell_\infty\to X$ with $De_i=v_i$, defined by the order sum $\sum_i a_i v_i$ for $a\in\ell_\infty$. The positive and negative parts of the terms have bounded increasing partial sums, and order convergence respects addition. We have $|Da|\le\|a\|_\infty u$. Every bounded operator $L:\ell_\infty\to C[0,1]$ satisfies $\|Le_i\|_\infty\to0$. For if $|Le_{i_j}(t_j)|\ge c>0$, take $t_j\to t$ and consider $a\mapsto(La(t_j)-La(t))_j$ into $c_0$. Phillips's lemma makes its diagonal entries at $i_j$ tend to zero, while $Le_{i_j}(t)\to0$ since $(e_i)$ is weakly null. Apply this to $RD$.
+
+We verify that $F$ has order continuous norm. Suppose $0\le y_i\le y$ are disjoint in $F$ with $\|y_i\|\ge c>0$. Approximate $y$ and $y_i$ by $Ju$ and $Ju_i$ with positive preimages, with the sum of all errors below $c/4$. Recursively set
+\[
+ w_i=u_i\wedge\Big(u-\sum_{k<i}w_k\Big).
+\]
+Then $\sum_{i\le n} w_i=u\wedge\sum_{i\le n}u_i$. Since $\sum_{i\le n}y_i\le y$, we obtain
+\[
+ 0\le J(u_i-w_i)\le\Big(\sum_{k\le i}Ju_k-Ju\Big)^+,\qquad
+ \|J(u_i-w_i)\|<c/4 .
+\]
+Thus $p(w_i)>c/2$, contrary to $p(w_i)\to0$. This proves order continuity by the disjoint sequence criterion.
+
+If $RT=\id_{C[0,1]}$, the operator $JT$ is an isomorphic embedding into $F$. Theorem A of Avil\'es, Mart\'inez-Cervantes, Rueda Zoca and Tradacete \cite{AMRT} now gives a lattice embedding of $C[0,1]$ into $F$. Disjoint continuous bumps of height one bounded above by $\one$ would give an order-bounded disjoint sequence in $F$ with norms bounded away from zero. This is impossible.
+
+Every Banach function lattice in the usual sense of an ideal of measurable functions is Dedekind $\sigma$-complete, by taking pointwise countable suprema under a common bound. This includes rearrangement invariant function spaces and their sequence analogues. Finally the piecewise linear interpolants on uniform partitions are finite-rank contractions converging to the identity on $C[0,1]$.
+\end{proof}
+
+% ========================================================================
+% Q8    Disjoint sequences with complemented span
+\answer{Q8}{sec:space}{Disjoint sequences with complemented span}
+
+A disjoint sequence will always be infinite and consist of nonzero vectors. We ask whether the closed span can be the range of any bounded linear projection. The proposed example also addresses the version with reflexivity imposed.
+
+\begin{theorem}\label{disthm}
+There exists a separable reflexive Banach function lattice $X$ on $[0,1]$ in which no disjoint sequence has complemented closed linear span.
+\end{theorem}
+
+We build the norm using Gowers's unconditional sequence space. Each dyadic interval contributes a positive block to the norm of a function. Cutting a function at a point affects at most one interval at each level. We make the total contribution of these intervals negligible on bounded sequences converging to zero in measure. Thus two parts on opposite sides of the cut can be compared by the support theorem for Gowers's space. A projection onto a disjoint span would allow us to choose the cuts so that the two resulting sequences were equivalent, contradicting that theorem.
+
+\subsection{The sequence space}
+Let $G$ denote Gowers's unconditional space \cite{G}. We use three properties, in the formulation of Manoussakis and Pelczar-Barwacz \cite[Section 2, Fact 2.3(a) and Theorem 2.4]{MP}. A block is finitely supported, and successive blocks have successive ranges in the canonical basis.
+\begin{enumerate}
+\item The normalized basis is $1$-unconditional. For successive blocks $u_1,\ldots,u_m$,
+\begin{equation}\label{lower}
+ \Big\|\sum_{i=1}^m u_i\Big\|_G\ge
+ \frac{1}{\log_2(m+1)}\sum_{i=1}^m\|u_i\|_G .
+\end{equation}
+\item No two seminormalized block sequences with disjoint unions of supports are equivalent. In particular $G$ has no block sequence equivalent to the unit vector basis of $\ell_1$, since the odd and even subsequences would then be equivalent.
+\item Suppose $(u_j)$ and $(v_j)$ are seminormalized block sequences with disjoint unions of supports. Suppose also that
+\begin{equation}\label{average}
+ v_j=k_j^{-1}\sum_{i=1}^{k_j}v_{ji},\qquad
+ v_{j1}<\cdots<v_{jk_j},\qquad \sup_{j,i}\|v_{ji}\|_G<\infty,\qquad k_j\to\infty .
+\end{equation}
+Then there is no bounded operator on $[v_j]$ taking $v_j$ to $u_j$ for all $j$.
+\end{enumerate}
+For the last property we also allow zero summands in \eqref{average}. If $\|v_j\|_G\ge c>0$ and $\|v_{ji}\|_G\le C$, there are $q_j\ge ck_j/C$ nonzero summands. Pass to $q_j\ge j$ and group just these nonzero summands into $j$ successive groups of almost equal size. Multiplying each group sum by $j/k_j$ gives $j$ nonzero blocks of norm at most $2C$ with mean $v_j$. Thus $v_j/(2C)$ is an average in the convention of \cite[Fact 2.3(a)]{MP}. That result gives common coefficients making the $u$-sum have norm one and the $v$-sum arbitrarily small. We use this one-sided conclusion only with the average hypothesis.
+
+We record a consequence of \eqref{lower}. In any tail of any normalized positive block sequence and for each integer $r$ there are successive normalized positive blocks $b_1,\ldots,b_r$ of that sequence satisfying
+\begin{equation}\label{finite}
+ \frac12\sum_{i=1}^r |a_i|\le\Big\|\sum_{i=1}^r a_i b_i\Big\|_G\le\sum_{i=1}^r |a_i|.
+\end{equation}
+Indeed, if every successive $r$-tuple failed the lower bound, one could choose a convex combination of each group of $r$ vectors of norm less than $1/2$. Normalize each combination and repeat. After $d$ steps one obtains a normalized positive combination of at most $r^d$ original blocks whose coefficient sum exceeds $2^d$. This contradicts \eqref{lower} for large $d$.
+
+\subsection{The coordinates of the norm}
+Write $|A|$ for Lebesgue measure and $\D_n$ for the partition into $2^n$ dyadic intervals of length $2^{-n}$. Order the intervals first by level and then from left to right. We use the parameters
+\[
+ \alpha=\tfrac14,\qquad \gamma=\tfrac18,\qquad
+ \eta=\alpha-\gamma=\tfrac18,\qquad a_n=n^{-1/2-\gamma}\quad(n\ge1).
+\]
+We partition the positive levels into finite sets of consecutive levels. Take $[1,2)$ first, then $[N_j,N_{j+1})$ with $N_1=2$ and $N_{j+1}=N_j^4$. The endpoints in this notation are integers.
+
+For each group $[N,M)$ let $d$ be the number of dyadic intervals at its levels. Choose $dN$ successive blocks as in \eqref{finite}, beyond all previous choices. Allocate $N$ consecutive blocks to each interval $I$ in order and let $w_I$ be their arithmetic mean. Thus $1/2\le\|w_I\|_G\le1$. Within one group the $w_I$ satisfy \eqref{finite} as well. We retain the division into $N$ blocks for use in \Cref{sec:tests}.
+
+For $I\in\D_n$, $n\ge1$, put
+\begin{align}
+ \rho_I(x)&=\frac1{|I|}\int_I |x|
+ + n^\alpha\sup_{\substack{A\subset I\\ |A|\le e^{-n}|I|}}
+             \frac1{|I|}\int_A |x|,\label{local}\\
+ b_I(x)&=a_n |I|^{1/2}\rho_I(x),\qquad
+ W(x)=\sum_{n\ge1}\sum_{I\in\D_n} b_I(x)^2 w_I,\qquad
+ \|x\|_X=\|W(x)\|_G^{1/2}.\label{norm}
+\end{align}
+For a set $F$ of levels, $W_F$ denotes the corresponding partial sum. Each $\rho_I$ is a lattice seminorm. The triangle inequality in \eqref{norm} follows by taking the supremum of the weighted Euclidean seminorms
+\[
+ \Big(\sum_I b_I(x)^2 g^*(w_I)\Big)^{1/2},\qquad
+ 0\le g^*\in B_{G^*}.
+\]
+We take $X$ to be the completion of the bounded measurable functions in this norm, identifying functions equal almost everywhere.
+
+Here and below constants are independent of the levels and functions. By Cauchy--Schwarz,
+\[
+ \rho_I(x)\le (1+n^\alpha e^{-n/2})\Big(\frac1{|I|}\int_I |x|^2\Big)^{1/2}.
+\]
+Consequently the series in \eqref{norm} converges for $x\in L_2$ and
+\begin{equation}\label{sandwich}
+ \|x\|_1\lesssim\|x\|_X\lesssim\|x\|_2 ,
+\end{equation}
+where the first inequality uses level one. For clarity, the completion is still a space of functions. The vector $b(x)=(b_I(x))_I$ takes values in the completion of $c_{00}$ for the sequence norm $\|c\|=(\|\sum c_I^2 w_I\|_G)^{1/2}$. It is $1$-Lipschitz, and each coordinate is continuous in $L_1$. Thus a Cauchy sequence has limiting coordinates $b_I(x)$ for its $L_1$ limit $x$, and zero limit in $L_1$ forces zero limit in $X$. This also proves \eqref{norm} on $X$. Multiplication by any measurable function of modulus at most one extends contractively, so $X$ is an ideal. The density of $L_2$ in $X$ and \eqref{sandwich} give separability and absolute continuity of the norm. In particular $\|\one_A x\|_X\to0$ for each $x\in X$ as $|A|\to0$. We will use
+\begin{equation}\label{lip}
+ \|W(x)-W(y)\|_G\le (\|x\|_X+\|y\|_X)\|x-y\|_X ,
+\end{equation}
+which follows from $|b_I(x)-b_I(y)|\le b_I(x-y)$ and weighted Cauchy--Schwarz.
+
+\subsection{Two estimates}
+Every interval of levels $[m,2m)$ meets at most two of our groups. Applying \eqref{finite} to the larger contribution gives
+\begin{equation}\label{window}
+ \sum_{m\le n<2m}\sum_{I\in\D_n} b_I(x)^2\le 4\|x\|_X^2 .
+\end{equation}
+Let $E_n$ be conditional expectation onto $\D_n$. Since $\|E_n|x|\|_2$ increases with $n$, the first term of \eqref{local} yields
+\begin{equation}\label{E}
+ \|E_m|x|\|_2\lesssim m^\gamma\|x\|_X .
+\end{equation}
+
+\begin{lemma}\label[lemma]{tails}
+For $0<|A|\le1$ we have
+\begin{equation}\label{ui}
+ \int_A |x|\lesssim \big(\log(e/|A|)\big)^{-\eta}\|x\|_X.
+\end{equation}
+If $I_n\in\D_n$ form a nested chain, then uniformly in the chain
+\begin{equation}\label{hchain}
+ \sum_{n\ge m} b_{I_n}(x)^2\lesssim m^{-1+2\alpha}\|x\|_X^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For sufficiently small $|A|$ take $m=\lfloor\log(1/|A|)/4\rfloor$. For $m\le n<2m$ and $I\in\D_n$ we have $|A\cap I|\le e^{-n}|I|$. Hence
+\[
+ \sum_{I\in\D_n} b_I(x)^2\ge a_n^2 n^{2\alpha}
+ \sum_{I\in\D_n}\frac{(\int_{A\cap I}|x|)^2}{|I|}
+ \ge a_n^2 n^{2\alpha}\Big(\int_A |x|\Big)^2 .
+\]
+Summing and using \eqref{window} proves \eqref{ui}. For the remaining sets use \eqref{sandwich}.
+
+For the second assertion set $h_n=|I_n|^{-1/2}\one_{I_n}$. Their Gram matrix has entries $2^{-|j-k|/2}$, so its operator norm on $\ell_2$ is bounded by the common bound on its row sums. For $m\le n<2m$ the inequality $\rho_{I_n}(x)\le (1+n^\alpha)|I_n|^{-1}\int_{I_n}|x|$ gives
+\[
+ \sum_{m\le n<2m} b_{I_n}(x)^2
+ \lesssim m^{-1-2\gamma+2\alpha}
+ \sum_{m\le n<2m}|\la E_{2m}|x|,h_n\ra|^2
+ \lesssim m^{-1+2\alpha}\|x\|_X^2
+\]
+by \eqref{E}. Summing over $m,2m,4m,\ldots$ proves \eqref{hchain}.
+\end{proof}
+
+On bounded subsets of $X$, convergence to zero in measure is equivalent to convergence to zero in $L_1$ by \eqref{ui}. In particular all fixed coordinates $b_I$ tend to zero on such a sequence. By \eqref{hchain} the contribution of the intervals containing any given point tends to zero uniformly in the point. The same holds for intervals crossing the boundary of any interval, even one depending on the member of the sequence, since these are covered by at most two chains. Endpoints on the dyadic grid do not affect this observation.
+
+\subsection{Disjoint sequences and cutting at a point}\label{sec:disjoint}
+Throughout, supports of measurable functions mean their nonzero sets modulo null sets. A bounded sequence tending to zero in measure has a subsequence approximable in $X$ by disjoint functions, with any prescribed positive errors. Indeed, after choosing a term, require that the union of the later sets $\{|x_j|>\delta_j\}$ have measure so small that removing this union costs less than the prescribed error for that term. This is possible inductively by absolute continuity of its norm. Outside its own set the cost is at most $\delta_j\|\one\|_X$. This argument works simultaneously for finitely many sequences, using the union of their exceptional sets at each step.
+
+\begin{lemma}\label[lemma]{transfer}
+Let $(x_j)$ be seminormalized in $X$ and tend to zero in measure. After passing to a subsequence, there are successive finite intervals of levels $F_j$ such that $u_j=W_{F_j}(x_j)$ satisfies
+\begin{equation}\label{bridge}
+ \Big\|\sum_j c_j x_j\Big\|_X^2\asymp
+ \Big\|\sum_j |c_j|^2 u_j\Big\|_G .
+\end{equation}
+The errors $\|W(x_j)-u_j\|_G$ can be made summable and arbitrarily small in sum. The same selections can be made simultaneously for finitely many sequences. In \eqref{bridge} we may further replace the $u_j$ by positive successive blocks with sufficiently small total error.
+\end{lemma}
+\begin{proof}
+First pass to disjoint approximants $z_j$ with summable errors as small as desired. By \eqref{lip} this also makes the sum of the errors in $W$ small. Choose the intervals successively, taking the next term so far out that its initial levels are small and then retaining enough levels to make the tail small. We may thus suppose that
+\[
+ \sum_j\big\|b(z_j)\one_{F_j^c}\big\|
+ =\sum_j \|W_{F_j^c}(z_j)\|_G^{1/2}
+\]
+is arbitrarily small. Here the indicator acts on the level index. On $F_j$ we have $b_I(\sum c_i z_i)\ge |c_j|b_I(z_j)$ by disjointness. In the other direction we use the triangle inequality for each $b_I$. Consequently $\|\sum c_j z_j\|_X$ is between $\|\sum |c_j|^2 W_{F_j}(z_j)\|_G^{1/2}$ and this quantity plus the displayed sum times $\sup_j|c_j|$. The first quantity controls $\sup_j|c_j|$ since the retained blocks are seminormalized. Perturbing the functions back changes the norm by at most $\sup_j|c_j|\sum_j\|x_j-z_j\|_X$. Perturbing the blocks by $e_j$ changes the squared expression on the right by at most $\sup_j |c_j|^2\sum_j\|e_j\|_G$.
+\end{proof}
+
+Two consequences will be used repeatedly. First, every normalized disjoint sequence in $X$ has a subsequence with an upper $\ell_2$ estimate by \eqref{bridge} and the triangle inequality. Its partial sums have norm at least a constant times $(m/\log_2(m+1))^{1/2}$ by \eqref{lower}. Thus there are no disjoint lattice copies of $c_0$ or $\ell_1$, and $X$ is reflexive by the Banach lattice reflexivity criterion \cite[Section 1.c]{LT}. Second, for every bounded operator $T:X\to L_1(\nu)$,
+\begin{equation}\label{toL1}
+ \sup_j\|x_j\|_X<\infty,\quad x_j\to0\text{ in measure}
+ \quad\Longrightarrow\quad \|Tx_j\|_{L_1(\nu)}\to0 .
+\end{equation}
+Indeed, otherwise pass to a subsequence with $\|Tx_j\|_1\ge c>0$ and apply \eqref{bridge}. For independent equiprobable signs $\eps_j$, Khintchine's inequality and the triangle inequality in $\ell_2$ give
+\[
+ c\Big(\sum |a_j|^2\Big)^{1/2}
+ \le \Big(\sum |a_j|^2\|Tx_j\|_1^2\Big)^{1/2}
+ \lesssim \E\Big\|\sum \eps_j a_j Tx_j\Big\|_1
+ \lesssim \Big\|\sum |a_j|^2 u_j\Big\|_G^{1/2}.
+\]
+Taking arbitrary $|a_j|^2$ and using unconditionality gives an $\ell_1$ block sequence in $G$, a contradiction. In particular every bounded operator on $X$ preserves convergence to zero in measure on bounded sets.
+
+\begin{prop}\label[prop]{cut}
+Suppose $(x_j)$ and $(y_j)$ are seminormalized in $X$ and tend to zero in measure. If $x_j$ is supported in an interval $I_j$ and $y_j$ outside $I_j$, the sequences cannot be equivalent.
+\end{prop}
+\begin{proof}
+Use the same $F_j$ in \eqref{bridge} for both sequences. Delete every $w_I$ for which $I$ crosses the boundary of $I_j$. The error tends to zero by \Cref{tails} and the discussion following it, so it can be made summable by passing to a subsequence. The remaining two block sequences have disjoint unions of supports. Equivalence in $X$ would give equivalence in $G$ by \eqref{bridge}, first for nonnegative coefficients by taking square roots, and then for all coefficients by unconditionality. This contradicts tightness by support.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{disthm}]
+Suppose $P$ projects onto the closed span of a normalized disjoint sequence $(x_j)$. Write $Pz=\sum_j f_j(z)x_j$ and let $A_j=\supp x_j$. For a finite set $F$ and $z_j$ supported in $A_j$,
+\begin{equation}\label{diagbound}
+ \Big\|\sum_{j\in F} f_j(z_j)x_j\Big\|_X
+ \le \|P\|\Big\|\sum_{j\in F}z_j\Big\|_X .
+\end{equation}
+To see this, multiply by independent signs on the $A_j$ for $j\in F$, set the multiplier to zero elsewhere, apply $P$, multiply again by the same signs, and average.
+
+By absolute continuity of the norm the function $t\mapsto f_j(x_j\one_{[0,t]})$ is continuous with endpoint values $0$ and $1$. Choose $t_j$ giving value $1/2$. Put $u_j=x_j\one_{[0,t_j]}$ and $v_j=x_j-u_j$. Both sequences are dominated by $(x_j)$ by the lattice inequality. Applying \eqref{diagbound} to $z_j=c_j u_j$ and then to $z_j=c_jv_j$ proves the reverse estimates with constant $2\|P\|$. This contradicts \Cref{cut}.
+\end{proof}
+
+% ========================================================================
+% Q3    Hyperplanes and changes of lattice order
+\answer{Q3}{sec:three}{Hyperplanes and changes of lattice order}
+
+Questions 3 and 8 of \cite{DT} concern two ways of finding complemented subspaces with a lattice structure. If a Banach lattice $X$ contains an atom, its complementary band is a hyperplane. Conversely, if a hyperplane of $X$ is isomorphic to a Banach lattice $Y$, then $X$ is isomorphic to $Y\oplus\R$ with the coordinate order. The difficulty is therefore to rule out an atom in \emph{every} lattice representation of $X$.
+
+\begin{theorem}\label{hypthm}
+Let $X$ be the lattice constructed in \Cref{sec:space}. Every Banach lattice $Y$ isomorphic to $X$ is atomless. In particular no closed subspace of $X$ of finite positive codimension is isomorphic to a Banach lattice.
+\end{theorem}
+
+The last assertion follows by adjoining a finite-dimensional coordinate lattice to such a subspace. The distinction from the classical hyperplane problem matters here. The unconditional basis of Gowers's space makes its coordinate hyperplanes Banach lattices, even though they are not isomorphic to the original space.
+
+To exclude atoms in another lattice order we need to detect operators on sequences which need not converge to zero in measure. A second term in the local norm tests sets of very small relative measure. In \Cref{sec:tests} we use this term to show that an operator which is small on certain long averages takes weakly null sequences to sequences converging to zero in measure. This allows us to compare the dyadic projections with band projections for the other order. The resulting Fredholm indices add down the dyadic tree. A negative index gives a sequence of vectors to which we can apply the support argument a second time.
+
+\subsection{Testing operators on long averages}\label{sec:tests}
+We pass to the hyperplane question. Say that $(x_j)$ is a \emph{test sequence} if it is bounded in $X$, tends to zero in measure, and there are successive positive blocks $v_j$ of $G$ of the form \eqref{average} such that
+\[
+ \|W(x_j)-v_j\|_G\longrightarrow0 .
+\]
+We allow zero terms in the decompositions of the $v_j$ and require no lower bound on their norms. Passing to a subsequence or replacing $x_j$ by $z_j$ with $|z_j|\le |x_j|$ preserves the condition. Indeed $W(z_j)$ is obtained from $W(x_j)$ by a coordinate multiplier between zero and one, which can be applied to the blocks as well. Every bounded sequence tending to zero in measure is weakly null, by reflexivity and \eqref{sandwich}.
+
+Define a linear space $\K$ of bounded operators on $X$ by
+\[
+ T\in\K\qquad\Longleftrightarrow\qquad
+ \|Tx_j\|_X\to0\quad\text{for every test sequence }(x_j).
+\]
+It contains the compact operators and is closed under left multiplication by arbitrary bounded operators and right multiplication by interval projections. We do not need closure under arbitrary right multiplication. Denote by $P_I$ multiplication by $\one_I$.
+\begin{lemma}\label[lemma]{commutator}
+For every interval $I$ and bounded $S:X\to X$, $P_I S-S P_I\in\K$.
+\end{lemma}
+\begin{proof}
+Consider $z_j=P_I x_j$, $y_j=(\id-P_I)S z_j$ for a test sequence. If the assertion $\|y_j\|_X\to0$ fails, pass to a subsequence on which both sequences are seminormalized. Both tend to zero in measure by \eqref{toL1}. Use \eqref{bridge} as in \Cref{cut}, now keeping the average property on the input side. More explicitly, on $F_j$ retain only intervals contained in $I$ for $z_j$, and only intervals outside $I$ for $y_j$. Apply the input coordinate restriction also to the blocks approximating $W(z_j)$ in the definition of a test sequence. The resulting input blocks are still averages and all errors tend to zero, so we can make their sum as small as desired. Boundedness from $z_j$ to $y_j$ gives domination of the output blocks by the input blocks by taking square roots of coefficients in \eqref{bridge}. This is precisely the situation excluded by property 3 of $G$. Interchanging $P_I$ and $\id-P_I$ gives the other off-diagonal term.
+\end{proof}
+
+The next step is to control $T\in\K$ on weakly null sequences without assuming convergence in measure. We first construct functions of very small support which are test sequences.
+
+\begin{lemma}\label[lemma]{thin}
+Put $m_j=N_j^2$. Fix $b>0$, let $\delta_j=e^{-b m_j}$, and choose integers $L_j\ge N_{j+1}$ so large that $L_j^{-2\gamma}\le\delta_j^2$. Suppose $A_j$ satisfies
+\begin{equation}\label{density}
+ |A_j\cap I|\le \delta_j |I|\qquad(I\in\D_{L_j}).
+\end{equation}
+Then $x_j=\one_{A_j}/(\delta_j m_j^\eta)$ is a test sequence.
+\end{lemma}
+\begin{proof}
+Write $m=m_j$, $N=N_j$, $M=N_{j+1}=m^2$, $\delta=\delta_j$, $A=A_j$ and $L=L_j$. For $n\le L$, \eqref{density} gives
+\begin{equation}\label{row}
+ \sum_{I\in\D_n}b_I(\one_A)^2
+ \le n^{-1-2\gamma}\big(\delta+n^\alpha\min(\delta,e^{-n})\big)^2.
+\end{equation}
+For $n>L$ the sum over all these levels is at most $C L^{-2\gamma}|A|$ by the $L_2$ bound preceding \eqref{sandwich}. Summing \eqref{row} up to $bm$ costs at most $C_b\delta^2 m^{2\eta}$, since $2\alpha-2\gamma=2\eta>0$. Beyond $bm$ the second term decays exponentially and the first contributes at most $C_b\delta^2$ for large $m$. Thus $(x_j)$ is bounded. Its supports tend to zero in measure. Moreover, the contribution of $n<N$ before normalization is at most $C\delta^2 N^{2\eta}$, and that of $n\ge M$ is $O_b(\delta^2)$ for large $m$. Hence
+\[
+ \|W(x_j)-W_{[N,M)}(x_j)\|_G\longrightarrow0 .
+\]
+
+Expand each $w_I$ in this group as the mean of its $N$ constituent normalized blocks. The sum of the nonnegative coefficients in the resulting expansion of $W_{[N,M)}(x_j)$ is bounded by a constant $C_b$ by \eqref{row}, and each coefficient is at most $C_b/N$. Partition the list in order, cutting just after the cumulative coefficient sum first reaches each successive multiple of $C_b/N$, allowing empty groups and assigning any remainder to the last group. We obtain $N$ groups of mass at most $2C_b/N$. Multiplying each group by $N$ gives \eqref{average}.
+\end{proof}
+
+\begin{prop}\label[prop]{weak}
+If $T\in\K$ and $z_j\rightharpoonup0$ in $X$, then $\|Tz_j\|_1\to0$.
+\end{prop}
+\begin{proof}
+Suppose instead, after passage to a subsequence, that $\|Tz_j\|_1\ge c>0$. Subtract a weak-star subsequential limit from the signs of $Tz_j$ to obtain $g_j\in L_\infty$ with $\|g_j\|_\infty\le2$, $g_j\to0$ weak-star in $L_\infty$ and
+\[
+ \la Tz_j,g_j\ra\ge c/2
+\]
+for all sufficiently large $j$. We regard $h_j=T^*g_j$ as functions in $L_2$ with uniformly bounded norms, using $L_2\hookrightarrow X$ and density. We claim $\inf_j\|h_j\|_1>0$ after discarding finitely many terms. In fact $z_j\one_{\{|z_j|>R\}}$ is bounded in $X$ and its support has measure tending to zero uniformly in $j$ as $R\to\infty$. By \eqref{toL1} the $L_1$ norm of its image under $T$ tends to zero uniformly. For a fixed large $R$ the remaining pairing is at least $c/4$ and at most $R\|h_j\|_1$ in modulus.
+
+Changing signs if necessary and using the $L_2$ bound, we find $a>0$ such that the sets $B_j=\{h_j\ge a\}$ have measures bounded below. Pass to a subsequence with $\one_{B_j}\to h$ weak-star in $L_\infty$. Fix $0<\theta<1$ and $D$ of positive measure such that $h\ge\theta$ on $D$.
+
+We will use the estimate
+\begin{equation}\label{hdual}
+ \Big\|\sum_{j\in F}g_j\Big\|_{X^*}\le C |F|^{1-\eta}
+ \qquad(0<|F|<\infty)
+\end{equation}
+on a further subsequence. To prove it, observe that uniformly bounded functions tending to zero in measure tend to zero in $X^*$ by \eqref{ui}, splitting at a small fixed height. We can therefore choose a subsequence and increasing dyadic levels $l_j$ so that
+\[
+ d_j=E_{l_j}g_j-E_{l_{j-1}}g_j,\qquad
+ \sum_j\|g_j-d_j\|_{X^*}<\infty .
+\]
+Indeed the expectation on the previous finite partition is small by weak-star convergence, and we can approximate the chosen term on the next partition. The $d_j$ are martingale differences with $|d_j|\le4$. For $m=|F|$ the sum $H=\sum_{j\in F}d_j$ satisfies
+\[
+ |\{|H|>t\}|\le 2e^{-t^2/(32m)},\qquad |H|\le4m .
+\]
+This follows by conditioning successively, using the bound $\E(e^{s d_j}\mid\D_{l_{j-1}})\le e^{8s^2}$ from convexity on $[-4,4]$. For $\|x\|_X\le1$, integrate \eqref{ui} on these level sets to obtain
+\[
+ \int |xH|\lesssim \sqrt m+\int_{\sqrt m}^{4m}(1+t^2/m)^{-\eta}\,dt
+ \lesssim m^{1-\eta}.
+\]
+Here $\eta<1/2$. Adding the summable errors proves \eqref{hdual}.
+
+Take $m=m_k=N_k^2$ and $b=\log(4/\theta)$ in \Cref{thin}. Fix $L=L_k$ as there. The union of the cells $I\in\D_L$ with $|I\cap D|\ge |I|/2$ has measure at least $|D|/2$ for large $k$, by dyadic differentiation. Simultaneously in all these finitely many cells choose $m$ distinct indices $j_1,\ldots,j_m$ so that
+\[
+ |I\cap D\cap B_{j_1}\cap\cdots\cap B_{j_s}|
+ \ge (\theta/2)^s |I\cap D|,\qquad 1\le s\le m .
+\]
+At each step weak-star convergence gives the inequality for the intersections already chosen, since they are subsets of $D$. At step $m$ this leaves at least $\delta_k |I|$ in each such cell. Take exactly this measure from each intersection and nothing from the other cells to form $A_k$. Then $|A_k|\ge\delta_k |D|/2$ and \eqref{density} holds. \Cref{thin} gives a test sequence $x_k$, but
+\[
+ C m^{1-\eta}\|Tx_k\|_X
+ \ \ge\ \Big\langle Tx_k,\sum_{s=1}^m g_{j_s}\Big\rangle
+ \ \ge\ \frac{am|A_k|}{\delta_k m^\eta}
+ \ \ge\ \frac{a|D|}{2}m^{1-\eta}
+\]
+by \eqref{hdual}. This contradicts $T\in\K$.
+\end{proof}
+
+\begin{lemma}\label[lemma]{fred}
+If $T\in\K$, then $\id+T$ is Fredholm of index zero.
+\end{lemma}
+\begin{proof}
+Suppose $\id+T$ is not upper semi-Fredholm. Then there are normalized weakly null $z_i$ with $\|(\id+T)z_i\|\to0$. Indeed the operator is bounded below on no finite-codimensional subspace, so we can take $z_i$ in the common kernel of the first $i$ functionals in a norm dense sequence in $X^*$, which is separable by reflexivity. By \Cref{weak}, $z_i\to0$ in measure. Passing to a subsequence and perturbing as in \Cref{transfer}, we may assume that $z_i$ are disjoint and normalized, and that there are successive level intervals $F_i$ with
+\[
+ \sum_i\big(\|(\id+T)z_i\|_X+\|b(z_i)\one_{F_i^c}\|\big)<\infty ,
+ \qquad u_i=W_{F_i}(z_i),\qquad \|u_i\|_G\ge\tfrac12 .
+\]
+
+Apply \eqref{finite} to the normalized $u_i$ in successive tails, taking $j$ blocks at step $j$. Their mean $v_j$ has norm between $1/2$ and $1$, and is of the form $v_j=\sum_{i\in H_j}d_i u_i$ with $H_j$ successive, $0\le d_i\le2$. Put $x_j=\sum_{i\in H_j}\sqrt{d_i}\,z_i$. On the retained levels, disjointness gives the coordinate lower bound $b(x_j)\ge\sum_{i\in H_j}\sqrt{d_i}\,b(z_i)\one_{F_i}$. The norm of the difference is bounded by $\sqrt2\sum_{i\in H_j}\|b(z_i)\one_{F_i^c}\|$, which tends to zero. Weighted Cauchy--Schwarz as in \eqref{lip} now gives $\|W(x_j)-v_j\|_G\to0$. Thus the disjoint $x_j$ are a seminormalized test sequence, while $\|(\id+T)x_j\|_X\to0$. This is impossible since $\|Tx_j\|_X\to0$.
+
+Apply the same argument to $tT$ for $0\le t\le1$. The part of this path consisting of Fredholm operators of index zero is open by local constancy of the Fredholm index. It is also closed. In fact let $A$ be a limit along the path of index-zero Fredholm operators and let $M$ complement its $k$-dimensional kernel. Its restriction to $M$ is bounded below. If the range had infinite codimension, we could adjoin $k+1$ columns independent modulo the range to get a bounded-below map $M\oplus\R^{k+1}\to X$. The same lower bound up to a factor of two persists for nearby operators. But a nearby index-zero Fredholm map restricted to $M$ is then injective of index $-k$, so its range has codimension $k$. It cannot admit these $k+1$ independent columns. Thus $A$ is Fredholm and its index is zero by local constancy. This proves the assertion along the entire path.
+\end{proof}
+
+\subsection{Changing the lattice order}\label{sec:orders}
+Suppose $U:X\to Y$ is an isomorphism onto a Banach lattice. The space $Y$ is separable and reflexive, so it has order continuous norm and a weak unit. We use the usual representation as a Banach function lattice on a finite measure space $(\Omega,\nu)$ with $\one\in Y\hookrightarrow L_1(\nu)$ \cite[Section 1.b]{LT}. Equivalently one can use a quasi-interior point as unit and a strictly positive continuous functional to define the measure. We transport operators on $Y$ to $X$ by $U$ and write $M_s=U^{-1}(s\,\cdot)U$ for $s\in L_\infty(\nu)$. Signs have values in $\{-1,1\}$.
+
+\begin{lemma}\label[lemma]{diagonal}
+For each dyadic interval $I$ there is $d_I\in L_\infty(\nu)$ with $P_I-M_{d_I}\in\K$. We can take $d_{[0,1]}=1$ and $d_I=d_{I_0}+d_{I_1}$ for the two children of $I$.
+\end{lemma}
+\begin{proof}
+For each finite measurable partition of $\Omega$ average $M_s P_I M_s$ over all signs constant on its cells. The averages are uniformly bounded. Direct the partitions by refinement. By reflexivity, take a common weak operator cluster subnet for all the dyadic intervals, using compactness of the product of the corresponding weak balls. The limit commutes with every band projection of $Y$ because once the partition refines a given set and its complement the averages commute with its projection. An operator on $Y$ with this property multiplies by its value on $\one$, first on simple functions and then by density. Testing on indicators shows that the multiplier is essentially bounded. The relations in the statement follow by linearity.
+
+We show that on every test sequence $(x_j)$ one has
+\begin{equation}\label{uniform}
+ \sup_{s\ {\rm sign}}\|(P_I M_s-M_s P_I)x_j\|_X\longrightarrow0.
+\end{equation}
+Otherwise choose a subsequence and signs $s_j$ witnessing failure. By \eqref{toL1}, both $Ux_j$ and $U P_I x_j$ tend to zero in $L_1(\nu)$. On a further subsequence there are disjoint sets $A_j$ in $\Omega$ such that both functions have $Y$-norm tending to zero off $A_j$, by the disjoint approximation preceding \Cref{transfer}. Choose one sign $s$ agreeing with $s_j$ on $A_j$ for each $j$. Replacing $s_j$ by $s$ changes the commutator on $x_j$ by a norm-null sequence, contradicting \Cref{commutator}. This proves \eqref{uniform}. Since $M_s^2=\id$, the same uniform bound up to a fixed factor holds for $(P_I-M_sP_I M_s)x_j$. Average and use weak lower semicontinuity of the norm for each $j$ to obtain the conclusion.
+\end{proof}
+
+\begin{lemma}\label[lemma]{atoms}
+$Y$ has only finitely many atoms.
+\end{lemma}
+\begin{proof}
+Otherwise let $z_j$ in $X$ be the inverse images of a sequence of distinct normalized atoms, rescaled to have $X$-norm one. They are weakly null, since the closed span of the atoms is reflexive with unconditional basis. Every subsequence spans a complemented subspace. If a subsequence tends to zero in measure on $[0,1]$, pass to summably close disjoint approximants. They still span a complemented subspace. In detail, the coordinate functionals on the subsequence extend to uniformly bounded functionals $f_j$ on $X$, and for sufficiently small errors $e_j$ the map $\id+\sum_j f_j(\cdot)e_j$ is invertible. This contradicts \Cref{disthm}.
+
+We may therefore assume $\|z_j\|_1\ge c>0$. For each fixed dyadic $I$, \Cref{weak} and \Cref{diagonal} give
+\[
+ \|\one_I z_j-d_{I,j}z_j\|_1\to0 ,
+\]
+where $d_{I,j}$ is the scalar value of $d_I$ on the corresponding atom. Take a fixed level so fine that $\int_I|z_j|\le c/2$ on each cell for every $j$, using \eqref{ui}. For any scalar $d$,
+\[
+ \|\one_I z_j-dz_j\|_1\ge
+ \min\Big\{\int_I|z_j|,\int_{I^c}|z_j|\Big\}=\int_I|z_j|.
+\]
+Summation over this fixed finite level contradicts the lower bound $c$.
+\end{proof}
+
+Write $\Omega_0$ for the nonatomic part of $\Omega$ and $d$ for the number of atoms. For $D_I=M_{d_I}$ we have $D_I^2-D_I\in\K$. Indeed,
+\[
+ D_I^2-P_I^2=D_I(D_I-P_I)+(D_I-P_I)P_I,
+\]
+and the second term uses only the right multiplication allowed in the definition of $\K$. If $|d_I^2-d_I|$ were bounded below on a positive-measure subset of $\Omega_0$, multiplying on the left by a bounded multiplier would put the negative of its band projection in $\K$. This contradicts \Cref{fred}, since the band is infinite dimensional. Thus on $\Omega_0$ each $d_I$ takes values zero and one almost everywhere. Put
+\[
+ Q_I=M_{\one_{\Omega_0}d_I}.
+\]
+These are projections satisfying $Q_{I_0}+Q_{I_1}=Q_I$, $Q_{I_0}Q_{I_1}=0$ and $P_I-Q_I\in\K$, the last because we removed only a finite-rank term.
+
+\begin{lemma}\label[lemma]{indices}
+The operator $A_I=P_I|_{Q_I X}:Q_I X\to P_I X$ is Fredholm. Its index $k_I$ satisfies
+\[
+ k_{[0,1]}=-d,\qquad k_I=k_{I_0}+k_{I_1}.
+\]
+\end{lemma}
+\begin{proof}
+Write $P=P_I$ and $Q=Q_I$. Composing in both orders with $Q|_{PX}$ gives $PQ$ on $PX$ and $QP$ on $QX$. Their extensions by the identity on the complementary summands are
+\[
+ \id+P(Q-P)P,\qquad \id+Q(P-Q)Q .
+\]
+Both perturbations belong to $\K$, since right multiplication by $Q=P+(Q-P)$ preserves $\K$ by the left ideal property and right multiplication by $P$. Thus both compositions are Fredholm by \Cref{fred}, so $A_I$ is Fredholm. At the root the map is inclusion of the nonatomic band, of codimension $d$.
+
+For additivity, decompose source and target into the two children. The off-diagonal part $B$ of $A_I$ extends to an element of $\K$ on $X$, since for distinct children $J,H$ we have $P_JQ_H=P_J(Q_H-P_H)$. Let $R$ be a bounded parametrix of $A_I$, so its two products with $A_I$ are identities modulo finite-rank terms. Then $R(A_I-tB)$ on $QX$, extended by the identity on $(\id-Q)X$, is the identity plus an element of $\K$. Indeed extend $R$ by precomposing with $P$ and use that the extension of $B$ just given vanishes on $(\id-Q)X$. By \Cref{fred} this product is Fredholm. Since $R$ is Fredholm, $A_I-tB$ is Fredholm for $0\le t\le1$ by the Fredholm criterion modulo compact operators. The index at $t=1$ is the sum of the two diagonal indices and equals the index at $t=0$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{hypthm}]
+Suppose $d>0$. By \Cref{indices} we can choose nested dyadic intervals $I_j$ with $|I_j|\to0$ and $k_{I_j}<0$. Abbreviate $P_j=P_{I_j}$, $Q_j=Q_{I_j}$.
+By \Cref{fred} the product $P_jQ_j$ on $P_j X$ has index zero, as in the proof of \Cref{indices}. Hence the reverse map $Q_j|_{P_jX}$ has positive index $-k_{I_j}$. Choose
+\[
+ x_j\in P_jX\cap\ker Q_j,\qquad \|x_j\|_X=1.
+\]
+These vectors tend to zero in measure and are weakly null. Let $R_0=Q_{[0,1]}$. Then $\|(\id-R_0)x_j\|_X\to0$ since the atomic part is finite dimensional. By \eqref{toL1}, after passage to a subsequence we can approximate $Ux_j$ in $Y$ by vectors supported on pairwise disjoint sets $B_j\subset\Omega$ with errors tending to zero.
+
+Fix $j$. On the nonatomic part take a sequence of Rademacher signs $s_l$ and extend each by one on the atoms. Then $M_{s_l} R_0 x_j\rightharpoonup0$ as $l\to\infty$. Indeed one may bisect each cell of a finite partition successively into equal measures. On $\Omega_0$ the signs converge weak-star to zero by orthogonality and density. Thus $\one_{\Omega_0}s_l$ tends weak-star to zero on $\Omega$, which suffices because $UR_0x_j$ is supported on $\Omega_0$. Indeed for $\phi\in Y^*$ the set function $A\mapsto\phi(\one_AUR_0x_j)$ is countably additive by order continuity, has bounded variation by the sign multiplier bound and vanishes on null sets. Its $L_1$ density gives the required pairing. Since $Q_j M_{s_l}R_0 x_j=0$, \Cref{weak} applied to $P_j-Q_j$ gives
+\begin{equation}\label{push}
+ \|P_j M_{s_l}R_0 x_j\|_1\longrightarrow0\qquad(l\to\infty).
+\end{equation}
+
+Choose a finite level $r_j$ with $\|W_{(r_j,\infty)}(x_j)\|_G<1/j$. By \eqref{push} choose one sign $s^{(j)}$ for which
+\[
+ \|W_{[1,r_j]}(P_j M_{s^{(j)}}R_0x_j)\|_G<1/j .
+\]
+Only finitely many coordinates are being tested at this step, and each is continuous in $L_1$. Paste these signs on the disjoint sets $B_j$ to obtain a single sign $s$. With $y_j=M_s x_j$, the approximation on $B_j$ and the small atomic part give
+\[
+ \|y_j-M_{s^{(j)}}R_0x_j\|_X\to0,\qquad
+ \|W_{[1,r_j]}(P_j y_j)\|_G\to0
+\]
+by \eqref{lip}. The $y_j$ are equivalent to the $x_j$ because $M_s$ is one fixed isomorphism. They tend to zero in measure by \eqref{toL1}.
+
+Use \Cref{transfer} for both sequences with common successive level ranges $F_j$. From the $x_j$ blocks keep only coordinates at levels at most $r_j$ for intervals contained in $I_j$. From the $y_j$ blocks keep coordinates for intervals outside $I_j$ at every level, and those inside $I_j$ only above $r_j$. Discard crossing intervals from both. The losses tend to zero by the preceding estimates and \eqref{hchain}. After a further subsequence the errors are summably small. We again obtain equivalent block sequences in $G$ with disjoint supports, which is impossible. This proves $d=0$.
+\end{proof}
+
+\begin{remark}
+The last step needs smallness only on finitely many levels at a time. Convergence in \eqref{push} alone would not justify convergence in $X$-norm. Likewise the comparison of $P_I$ with $Q_I$ uses \Cref{fred} and does not assert compactness of their difference.
+\end{remark}
+
+% ========================================================================
+% Q6    Unconditional bases in complemented lattices
+\answer{Q6}{sec:basis}{Unconditional bases in complemented lattices}
+
+We keep the obstruction to complemented disjoint sequences from \Cref{sec:disjoint}
+and change the local norms so that averages of dyadic conditional expectations give an
+unconditional expansion into finite-rank operators. We then split these operators into
+rank-one terms.
+
+\begin{theorem}\label{basisresult}
+There is a separable reflexive Banach function lattice $Z$ on $[0,1]$ which is isomorphic to a complemented subspace of a space with a $1$-unconditional basis, but has no unconditional basis.
+\end{theorem}
+
+\subsection{The change in the local norms}
+Retain $G$, the positive blocks $w_I$, $\gamma$ and $a_n=n^{-1/2-\gamma}$ from \Cref{sec:space}. Choose strictly increasing exponents $1<p_1<p_2<\cdots$ with limit $p<2$. In this section replace \eqref{local} by
+\begin{equation}\label{basismean}
+ \rho_I(x)=\left(\frac1{|I|}\int_I |x|^{p_n}\right)^{1/p_n}
+ \qquad (I\in\D_n).
+\end{equation}
+Use \eqref{norm} with these means, writing $Z$ for the completion of the bounded measurable functions and $\|x\|_Z=\|W(x)\|_G^{1/2}$. We check the parts of the earlier construction needed here.
+
+The weighted Euclidean seminorm argument gives the triangle inequality and \eqref{lip} with $Z$ in place of $X$. Since $p_n<2$, we have $\sum_{I\in\D_n} b_I(x)^2\le a_n^2\|x\|_2^2$. For the lower bounds let
+\[
+ h_n(x)=(E_n |x|^{p_n})^{1/p_n}.
+\]
+The numbers $\|h_n(x)\|_2$ increase with $n$. Indeed, first increase the exponent in \eqref{basismean} to $p_{n+1}$ and then use conditional Jensen with exponent $2/p_{n+1}$ upon refining the partition. The proof of \eqref{window} uses only the choice of the $w_I$. Thus
+\[
+ \sum_{m\le n<2m}a_n^2\|h_n(x)\|_2^2\le 4\|x\|_Z^2,\qquad
+ \|x\|_{p_m}\le\|h_m(x)\|_2\lesssim m^\gamma\|x\|_Z .
+\]
+In particular $L_2\hookrightarrow Z\hookrightarrow L_{p_m}$ for each fixed $m$. A sequence of bounded functions which is Cauchy in this norm converges in every $L_{p_m}$. All these limits agree by uniqueness of limits in measure. Thus its limiting $b_I$ coordinates are those of that function. The Lipschitz estimate for $b$ from \Cref{sec:space} now shows that a zero function represents only the zero vector. The same multiplication and density arguments show that $Z$ is a Banach function lattice with absolutely continuous norm, and the dyadic step functions are dense in $Z$. On a bounded sequence in $Z$ tending to zero in measure, all fixed coordinates $b_I$ tend to zero. Indeed boundedness in $L_{p_{n+1}}$ gives convergence to zero in $L_{p_n}$ by strict increase of the exponents.
+
+We need a bound uniform in the choice of a nested chain $I_n\in\D_n$. Put $r=p_{2m}$ and $h=h_{2m}(x)$. For $m\le n<2m$ we have
+\[
+ \rho_{I_n}(x)\le \left(\frac1{|I_n|}\int_{I_n}h^r\right)^{1/r}.
+\]
+The sets $I_n\setminus I_{n+1}$ are disjoint and have half the measure of $I_n$. Writing $M_d$ for the dyadic maximal operator, we deduce that
+\[
+ \sum_{m\le n<2m}|I_n|\rho_{I_n}(x)^2
+ \le 2\int_0^1 (M_d(h^r))^{2/r}
+ \lesssim \|h\|_2^2\lesssim m^{2\gamma}\|x\|_Z^2 .
+\]
+The maximal inequality is uniform since $2/r\ge2/p>1$. Multiplying by $a_m^2$ and summing over $m,2m,4m,\ldots$ gives
+\begin{equation}\label{basischain}
+ \sum_{n\ge m} b_{I_n}(x)^2\lesssim m^{-1}\|x\|_Z^2 .
+\end{equation}
+
+These facts give both reflexivity and the obstruction to complementation. In detail, the proof of \Cref{transfer} uses absolute continuity of the norm, vanishing of the fixed coordinates, and the subadditivity and lattice monotonicity of the $b_I$. We have checked each of these conditions. Hence \eqref{bridge} holds with $Z$ in place of $X$. By \eqref{lower} and the triangle inequality in $G$, every normalized disjoint sequence has a subsequence whose $k$th partial sum has norm between constant multiples of $(k/\log_2(k+1))^{1/2}$ and $k^{1/2}$. This excludes lattice copies of $c_0$ and $\ell_1$, so $Z$ is reflexive. As in \Cref{cut}, \eqref{basischain} and convergence of the fixed coordinates allow deletion of the two chains crossing the boundary of a moving interval, with error tending to zero. Thus seminormalized sequences supported on opposite sides of the cuts and tending to zero in measure cannot be equivalent. If a disjoint sequence spanned a complemented subspace, \eqref{diagbound} and the cuts at coefficient value $1/2$ would give just such equivalent sequences. We conclude that no disjoint sequence of nonzero vectors in $Z$ has complemented closed span.
+
+\subsection{Averages of conditional expectations}
+For $j\ge1$ choose finitely supported probability vectors $(c_{jm})_{m\ge1}$ with successive supports such that
+\[
+ c_{jm}\le \frac1{m\log(m+1)}.
+\]
+This is possible since the series of upper bounds diverges. Put
+\[
+ F_0=A_0=0,\qquad F_j=\sum_{m\ge1} c_{jm}E_m,\qquad
+ A_j=F_j-F_{j-1},\qquad D_j=A_{j-1}+A_j+A_{j+1}\quad(j\ge1).
+\]
+Each expectation is bounded on $Z$ since it factors through $L_1$ and has range in a fixed finite-dimensional space of bounded functions.
+
+\begin{lemma}\label[lemma]{basisbound}
+For every finitely supported scalar sequence $(s_j)$ with $|s_j|\le1$ we have
+\[
+ \Big\|\sum_j s_j A_j\Big\|_{Z\to Z}+\Big\|\sum_j s_j D_j\Big\|_{Z\to Z}\lesssim1 .
+\]
+\end{lemma}
+\begin{proof}
+It suffices to treat $T=\sum_j s_j A_j=\sum_m d_m E_m$. The coefficients satisfy
+\begin{equation}\label{basistails}
+ |d_m|\le\frac2{m\log(m+1)},\qquad
+ \left|\sum_{m\ge l}d_m\right|\le1\quad(l\ge1).
+\end{equation}
+The first bound follows from $d_m=\sum_j(s_j-s_{j+1})c_{jm}$. For the second, set $t_{0l}=0$ and $t_{jl}=\sum_{m\ge l}c_{jm}$. Then $t_{jl}$ increases to one with $j$ by the ordering of the supports, and the tail sum is $\sum_j s_j(t_{jl}-t_{j-1,l})$.
+
+Fix $I\in\D_n$. On $I$ the part $T_{\ge n}=\sum_{m\ge n}d_m E_m$ uses only the restriction of its input to $I$. It is the sum of the mean on $I$ times $\sum_{m\ge n}d_m$ and the dyadic martingale differences $E_l-E_{l-1}$, $l>n$, multiplied by $\sum_{m\ge l}d_m$. It is therefore an $L_2(I)$ contraction by orthogonality and \eqref{basistails}.
+
+For clarity we give the uniform weak type estimate on $I$. Given $t>0$, take the maximal dyadic subintervals of $I$ on which the average of $|x|$ exceeds $t$. If $I$ itself is selected, the estimate $|\{|T_{\ge n}x|>t\}\cap I|\le 3t^{-1}\int_I |x|$ is immediate. Otherwise replace $x$ by its mean on each selected subinterval and keep $x$ unchanged elsewhere, obtaining $g$. Then $\|g\|_{L_\infty(I)}\le2t$ by the parent averages and dyadic differentiation, and $\int_I|g|\le\int_I|x|$. Each discarded piece has integral zero on its supporting interval, so all its dyadic expectations are supported there. The union of the selected intervals has measure at most $t^{-1}\int_I|x|$. Outside this union we can use the $L_2$ bound on $g$ and Chebyshev's inequality, proving the stated estimate. Interpolation now gives
+\[
+ \rho_I(T_{\ge n}x)\lesssim \rho_I(x)
+\]
+with a uniform constant since $p_n\in[p_1,p]\subset(1,2)$.
+
+The early part $T_{<n}x=\sum_{m<n}d_m E_mx$ is constant on each cell of level $n$. Using $\|E_mx\|_2\le\|h_m(x)\|_2$ and \eqref{basistails}, we get
+\begin{align*}
+ \sum_{n\ge1}\sum_{I\in\D_n} b_I(T_{<n}x)^2
+ &=\sum_{n\ge1}a_n^2\|T_{<n}x\|_2^2\\
+ &\lesssim\|x\|_Z^2\sum_{n\ge2}n^{-1-2\gamma}
+       \left(\sum_{m<n}\frac{m^{\gamma-1}}{\log(m+1)}\right)^2\\
+ &\lesssim\|x\|_Z^2\sum_{n\ge2}\frac1{n\log^2(n+1)}<\infty .
+\end{align*}
+The final estimate follows by splitting the inner sum at $\sqrt n$. The early contribution is thus controlled by $\|w_I\|_G\le1$ and the triangle inequality in $G$. The late contribution is controlled coordinatewise by the local estimate just proved. Applying $(a+b)^2\le2a^2+2b^2$ in each coordinate gives the bound on $T$.
+\end{proof}
+
+\subsection{The complemented embedding}
+For $|i-j|>1$ we have $A_iA_j=0$. Indeed $F_iF_k=F_i$ for $k>i$ by $E_mE_l=E_{\min(m,l)}$, and the assertion follows by subtraction. On every dyadic step function $x$, $F_jx=x$ eventually, so $\sum_j A_jx=x$ with only finitely many nonzero terms. Applying this identity to each $A_jx$ gives
+\begin{equation}\label{basisidentity}
+ x=\sum_{j\ge1}D_jA_jx .
+\end{equation}
+To split each term, take $m_j=\max\{m:c_{jm}\ne0\}$ and write $a_{jI}(x)$ for the constant value of $A_jx$ on $I\in\D_{m_j}$. The corresponding synthesis vectors are $y_{jI}=D_j\one_I$.
+
+Since the norm of $Z$ is order continuous, we identify $Z^*$ with its function lattice under the integral pairing. For any finite family of coefficients $|s_{jI}|\le1$, put $s_j=\sum_I s_{jI}\one_I$, with the unassigned coefficients taken to be zero. For $x\in Z$ and $f\in Z^*$,
+\begin{align*}
+ \left|\sum_{j,I}s_{jI}a_{jI}(x)\la y_{jI},f\ra\right|
+ &=\left|\sum_j\int_0^1 s_j(A_jx)(D_j^*f)\right|\\
+ &\le \int_0^1\Big(\sum_j|A_jx|^2\Big)^{1/2}
+                    \Big(\sum_j|D_j^*f|^2\Big)^{1/2}
+ \lesssim \|x\|_Z\|f\|_{Z^*}.
+\end{align*}
+Here the square functions use just the finitely many active indices $j$. For the last bound apply pointwise Khintchine and the lattice triangle inequality to estimate the $Z$ norm of the first square function by a constant times $\E\|\sum_j\eps_j A_jx\|_Z$ for independent equiprobable signs $\eps_j$. Do the same in $Z^*$ for the second square function and use \Cref{basisbound} and its adjoint estimate.
+
+Omit the pairs with $y_{jI}=0$ and complete the finitely supported arrays in the norm
+\[
+ \|a\|_Y=\sup_{|s_{jI}|\le1}\Big\|\sum_{j,I}s_{jI}a_{jI}y_{jI}\Big\|_Z .
+\]
+The coordinate vectors form a $1$-unconditional basis of $Y$ since all coordinate projections and sign changes are contractions and the finite arrays are dense. The map $V:a\mapsto\sum a_{jI}y_{jI}$ extends contractively from finite arrays into $Z$. The map $U:x\mapsto(a_{jI}(x))$ takes dyadic step functions into finite arrays and extends boundedly from $Z$ to $Y$ by the preceding estimate. In particular the series of rank-one terms converges unconditionally on every input, since finite arrays are dense and all coordinate projections are contractive. By \eqref{basisidentity} and density we have $VU=\id_Z$. Thus $UV$ projects onto the isomorphic copy $UZ$.
+
+\subsection{Excluding an unconditional basis}
+Suppose $Z$ has a normalized unconditional basis $(x_i)$ with biorthogonal functionals $(f_i)$. By reflexivity the latter form a seminormalized unconditional basis of $Z^*$. Both function lattices have order continuous norm, contain the constant function $\one$, and embed continuously in $L_1[0,1]$.
+
+If both $\inf_i\|x_i\|_1$ and $\inf_i\|f_i\|_1$ are positive, each basis satisfies a lower $\ell_2$ estimate. Indeed for finitely supported scalars, Minkowski's inequality, Khintchine's inequality and unconditionality give
+\[
+ \Big(\sum_i |a_i|^2\|x_i\|_1^2\Big)^{1/2}
+ \le\int_0^1\Big(\sum_i|a_i x_i|^2\Big)^{1/2}
+ \lesssim \E\Big\|\sum_i\eps_i a_i x_i\Big\|_1
+ \lesssim \Big\|\sum_i a_i x_i\Big\|_Z ,
+\]
+and the argument for the dual basis is identical. Applying the dual lower estimate to partial sums of $f\in B_{Z^*}$ gives $\sum_i|f(x_i)|^2\lesssim1$. By duality this gives an upper $\ell_2$ estimate on $(x_i)$. Thus $Z$ would be isomorphic to a Hilbert space, contrary to the failure of complementation for disjoint sequences.
+
+One of the two bases therefore has a subsequence tending to zero in $L_1$ and hence in measure. By the disjoint approximation at the start of \Cref{sec:disjoint}, pass to a further subsequence summably close to a disjoint sequence in the corresponding lattice. Its closed span is still complemented. Indeed the original subsequence spans a complemented space by unconditionality, and the perturbation is implemented by an invertible operator if the errors are sufficiently small, as in \Cref{atoms}. If this occurs in $Z$, we already have a contradiction.
+
+Finally suppose the disjoint sequence $(g_i)$ lies in $Z^*$ and $P$ projects onto its closed span. Write $P\phi=\sum_i\phi(v_i)g_i$ with $v_i\in Z$ by reflexivity. Set $B_i=\{t:g_i(t)\ne0\}$ modulo null sets and $u_i=\one_{B_i}v_i$. For every finite set $F$ and $x\in Z$,
+\[
+ \Big\|\sum_{i\in F}g_i(x)u_i\Big\|_Z\le\|P\|\|x\|_Z .
+\]
+Indeed average $M_s P^* M_s$ over $s=\sum_{i\in F}\eps_i\one_{B_i}$, where $M_s$ denotes multiplication on $Z$. Only the terms indexed by $F$ can act on $M_s x$, and averaging removes the off-diagonal terms. Applying the bound to $\one_{\bigcup_{i>m}B_i}x$ shows that all finite tails tend to zero uniformly by absolute continuity of the norm. Since $g_i(u_j)=\delta_{ij}$, the resulting series defines a bounded projection onto the closed span of the disjoint sequence $(u_i)$ in $Z$. This contradiction proves \Cref{basisresult}. \qed
+
+% ========================================================================
+% R7    Unnumbered question after Proposition 4.2 of de Hevia and Tradacete
+\answer{R7}{sec:attain}{Almost contractive complementation}
+
+In \Cref{first} we obtained projection norms arbitrarily close to one by allowing the
+space to depend on $\eps$. Here we fix $E$ and ask whether the best possible constant
+is attained. De Hevia and Tradacete call $E$ \emph{almost contractively complemented}
+if, for every $\eps>0$, there are a Banach lattice $L_\eps$, an isomorphic embedding
+$T_\eps:E\to L_\eps$ and a projection $P_\eps$ onto $T_\eps(E)$ such that
+\[
+ \|T_\eps\|\|T_\eps^{-1}\|\le 1+\eps,\qquad \|P_\eps\|\le 1+\eps .
+\]
+In Proposition~4.2 of \cite{DT} they prove that $E$ then admits an isometric,
+contractively complemented embedding into a Banach lattice provided there is a
+contractive projection from $E^{**}$ onto $E$. Immediately after the proof, on
+\survey{15}, they ask whether this hypothesis can be omitted. They point to the result of
+Alspach and Benyamini \cite[Theorem~0.2]{AB} for $C(K)$-spaces, where one can
+pass from projection norms arbitrarily close to one to a contractive projection.
+
+To see where the bidual enters, write $\delta_E:E\to\FBL[E]$ for the canonical
+isometry. As in \cite[Proposition~3.1]{DT}, we can replace the varying lattices
+$L_\eps$ by a single free lattice. Extend $T_\eps$ to a lattice homomorphism
+$\widehat T_\eps:\FBL[E]\to L_\eps$ of the same norm. Then
+\[
+ B_\eps:=T_\eps^{-1}P_\eps\widehat T_\eps:\FBL[E]\to E,
+ \qquad B_\eps\delta_E=\id_E,\qquad \|B_\eps\|\le (1+\eps)^2.
+\]
+A contractive left inverse $B$ would give the desired projection $\delta_E B$.
+Conversely, an isometric embedding with a contractive projection would give such
+a left inverse by the same formula.
+
+Let $J_E:E\to E^{**}$ be the canonical embedding. Taking a pointwise weak-star
+limit along a free ultrafilter $\mathcal U$ on $\N$ gives
+\[
+ Az:=\mathop{\mathrm{w}^*\!-\!\lim}_{n\to\mathcal U} J_E B_{1/n}z
+ \qquad (z\in\FBL[E]).
+\]
+Weak-star compactness of bounded closed balls in $E^{**}$ gives a well-defined
+linear map $A$ with $\|A\|\le1$ and $A\delta_E=J_E$. The difficulty is that
+$Az$ need not lie in $J_E(E)$. This is precisely where a contraction
+$Q:E^{**}\to E$ with $QJ_E=\id_E$ suffices, since $(QA)\delta_E=\id_E$.
+The example below shows that the infimum can fail to be attained without this
+hypothesis, even when each $T_\eps$ maps onto $L_\eps$.
+
+\begin{theorem}\label{thm:attain}
+There is a separable real Banach space $E$ which, for every $\eps>0$, is $(1+\eps)$-isomorphic to a Banach lattice, but which is not linearly isometric to the range of a contractive projection on any Banach lattice. In particular,
+\[
+ \inf\big\{\|B\|:B:\FBL[E]\to E\ \text{bounded and linear},\
+                   B\delta_E=\id_E\big\}=1
+\]
+and the infimum is not attained.
+\end{theorem}
+
+\begin{proof}
+The construction uses three-dimensional spaces whose norms approach the Euclidean norm. At each finite coordinate a contractive projection imposes a restriction on how the three coordinate vectors can overlap in the ambient lattice. We rotate the coordinates so that this restriction is incompatible with the limit at infinity.
+
+\smallskip
+\noindent\emph{The space.}
+Choose finitely many rotations $V_1,\ldots,V_q$ of $\R^3$ and $c>0$ such that
+\begin{equation}\label{eq:attain-cover}
+ h_r(t):=\min_{1\le i\le 3}|(V_rt)_i|,\qquad
+ \sum_{r=1}^q h_r(t)\ge c\|t\|_2\qquad(t\in\R^3).
+\end{equation}
+Indeed, every unit vector can be rotated to $(1,1,1)/\sqrt3$. Take a finite subcover of the Euclidean sphere by the open sets on which the corresponding minimum is positive, and minimize the sum on the sphere.
+
+Let $(U_n)$ repeat the list $V_1,\ldots,V_q$ periodically and set $p_n=2+1/n$. Define
+\[
+ E=\big\{x=(x_n)_{n\ge1}:x_n\in\R^3,\ 
+             (U_n^{\mathsf T}x_n)_{n\ge1}\ \text{converges in }\R^3\big\},
+ \qquad \|x\|_E=\sup_n\|x_n\|_{p_n}.
+\]
+Write $\Lambda x=\lim_n U_n^{\mathsf T}x_n$ and $u(t)=(U_nt)_{n\ge1}$. Then $\Lambda u(t)=t$. For $m\ge1$, equip $E$ with the norm
+\[
+ \|x\|_{(m)}=\max\big\{\max_{n\le m}\|x_n\|_{p_n},
+                         \sup_{n>m}\|U_n^{\mathsf T}x_n\|_2\big\}.
+\]
+Use the coordinate order on $x_n$ for $n\le m$ and on $U_n^{\mathsf T}x_n$ for $n>m$. This gives a separable Banach lattice $L_m$, the supremum sum of finitely many coordinate lattices and the space of convergent $\ell_2^3$-valued sequences. The inequalities
+\[
+ \|x\|_E\le\|x\|_{(m)}
+ \le 3^{1/2-1/p_{m+1}}\|x\|_E
+\]
+show that $E$ is a separable Banach space and the identity maps between $E$ and $L_m$ give the required approximations.
+
+\smallskip
+\noindent\emph{The restriction at one coordinate.}
+Suppose there are contractions $J:E\to L$ and $R:L\to E$ with $RJ=\id_E$ for some Banach lattice $L$. This is equivalent to the existence of the isometric complemented copy in question, since then $J$ is an isometry and $JR$ is a contractive projection.
+
+Fix $n$, put $p=p_n$, and let $\iota_n x$ denote the sequence supported at $n$ with value $x\in\R^3$. Write $z_n(t)=u(t)-\iota_n U_nt$ and $R_n y=(Ry)_n$. For $x\ne0$ and $\|t\|_2<\|x\|_p$ we have
+\[
+ \|\iota_n x+z_n(t)\|_E=\|x\|_p,\qquad
+ R_n J(\iota_n x+z_n(t))=x,
+\]
+since $\|U_kt\|_{p_k}\le\|t\|_2$ for every $k$.
+
+Let $e_1,e_2,e_3$ be the coordinate vectors in $\R^3$. Take the principal ideal of $L$ generated by
+\[
+ w=\sum_{i=1}^3\big(|J\iota_n e_i|+|Jz_n(e_i)|\big).
+\]
+With its order-unit norm $\inf\{\lambda\ge0:|y|\le\lambda w\}$ this ideal is an AM-space with unit. Identify it with $C(K)$ by Kakutani's theorem, with $w$ corresponding to $\one$. Its inclusion in $L$ is bounded because $\|y\|_L\le\lambda\|w\|_L$ whenever $|y|\le\lambda w$. In these coordinates write
+\[
+ J(\iota_n x+z_n(t))(s)=a(s)\cdot x+d(s)\cdot t,\qquad
+ R_n y=\int_K y(s)b(s)\,d\mu(s).
+\]
+Here $a,d$ are continuous $\R^3$-valued functions. For $R_n$ take $\mu$ to be the sum of the variations of the three representing measures and $b_i$ their densities. Thus $\sum_i|b_i|=1$ almost everywhere.
+
+For $x\in\R^3$ put $j_p(x)_i=\operatorname{sgn}(x_i)|x_i|^{p-1}$. If $v=J(\iota_n x+z_n(t))$ with $\|t\|_2<\|x\|_p$, then
+\begin{align*}
+ \|x\|_p^p
+ &=\int_K v\, (b\cdot j_p(x))\,d\mu\\
+ &\le\int_K |v|\,|b\cdot j_p(x)|\,d\mu
+ =\sup_{\substack{g\in C(K)\\\|g\|_\infty\le1}}
+          \la R_n(g|v|),j_p(x)\ra
+ \le \|x\|_p^p .
+\end{align*}
+The equality with the supremum is the total variation formula. The last inequality uses $|g|\,|v|\le|v|$, contractivity in the original norm of $L$, and $\|j_p(x)\|_{p/(p-1)}=\|x\|_p^{p-1}$. Equality throughout forces
+\begin{equation}\label{eq:attain-sign}
+ (a\cdot x+d\cdot t)(b\cdot j_p(x))\ge0
+ \qquad\big(\|t\|_2<\|x\|_p\big)
+\end{equation}
+pointwise outside one null set. Indeed first use a countable dense set of admissible pairs and then continuity in $x,t$.
+
+Fix a point where \eqref{eq:attain-sign} holds and $b\ne0$. At any nonzero $x$ with $b\cdot j_p(x)=0$, varying a coordinate for which $b_i\ne0$ gives both signs arbitrarily close to $x$. Hence $a\cdot x+d\cdot t=0$ for every $\|t\|_2<\|x\|_p$. Such $x$ exist since $j_p$ is a homeomorphism and $b^\perp$ is a plane. It follows that $d=0$ and $a$ annihilates the entire zero set of $b\cdot j_p$.
+
+In particular $a_i=0$ if $b_i=0$, by testing $e_i$. If all $b_i$ are nonzero, the invertible change of variables $y_i=\operatorname{sgn}(b_i)|b_i|^{1/(p-1)}x_i$ takes the zero set to $\sum_i\operatorname{sgn}(y_i)|y_i|^{p-1}=0$. This set contains
+\[
+ e_1-e_2,\qquad e_2-e_3,\qquad (1,1,-2^{1/(p-1)}).
+\]
+They span $\R^3$ since $p\ne2$, so in this case $a=0$. In all cases $a$ has at most two nonzero coordinates almost everywhere.
+
+\smallskip
+\noindent\emph{The obstruction at infinity.}
+Set $v_i=Ju(e_i)$ and for $1\le r\le q$ define in $L$
+\[
+ H_r=\bigwedge_{i=1}^3\left|\sum_{k=1}^3 (V_r)_{ik}v_k\right|.
+\]
+The $v_i$ belong to the principal ideal above for every $n$, and their pointwise vector of values in that representation is $U_n^{\mathsf T}a+d$. Whenever $U_n=V_r$, we therefore have $H_r=\min_i|a_i|=0$ $\mu$-almost everywhere. Consequently every $y\in L$ with $|y|\le H_r$ belongs to this ideal and satisfies $R_n y=0$. Since $U_n=V_r$ infinitely often and $Ry\in E$, we obtain
+\[
+ \Lambda Ry=0\qquad (|y|\le H_r).
+\]
+
+Apply \eqref{eq:attain-cover} pointwise to $(v_1,v_2,v_3)$ in any one of the principal ideal representations. This gives $c|v_1|\le\sum_r H_r$ in $L$. By the Riesz decomposition property, each of $cv_1^+$ and $cv_1^-$ is a sum of positive vectors dominated respectively by $H_1,\ldots,H_q$. Thus $\Lambda Rv_1=0$, contradicting $\Lambda RJu(e_1)=e_1$.
+
+\smallskip
+\noindent\emph{Failure of attainment.}
+Write $T_m:E\to L_m$ for the identity on the underlying vector space. Its free lattice extension $\widehat T_m:\FBL[E]\to L_m$ satisfies $\widehat T_m\delta_E=T_m$ and $\|\widehat T_m\|=\|T_m\|$ by the universal property recalled in \cite[Section 3]{DT}. Hence $B_m=T_m^{-1}\widehat T_m$ retracts $\delta_E$ with norm at most $3^{1/2-1/p_{m+1}}\to1$. Every such left inverse has norm at least one since $\delta_E$ is isometric. One of norm one would give the forbidden pair $J=\delta_E$, $R=B$ on $L=\FBL[E]$. This proves the claim.
+\end{proof}
+
+\clearpage
+\pdfbookmark[0]{Weak compact generation of free lattices}{answers-free}
+
+% ========================================================================
+% F1    The converse for lattice generation
+\answer{F1}{sec:converse}{The converse for lattice generation}
+
+A Banach space is \emph{weakly compactly generated} (WCG) if a weakly compact subset has dense linear span. A Banach lattice $X$ is \emph{weakly compactly generated as a lattice} (LWCG) if there is a weakly compact subset $K$ such that $X=\overline{\LAT}(K)$, where $\LAT(K)$ is the vector sublattice generated by $K$. The difference is that we can now use lattice operations before taking the closure.
+
+If $E$ is WCG, applying the canonical linear isometry $\delta$ to a weakly compact
+generating set gives a weakly compact set generating $\Fp[E]$ as a lattice.
+Oikhberg, Taylor, Tradacete and Troitsky \cite[Remark~9.11]{OTTT} ask whether the
+converse holds. We propose the following counterexample.
+
+\begin{theorem}\label{main}
+There is a Banach space $E$ which is not WCG but for which $\FBL[E]$ is WCG. In fact $E$ has an unconditional decomposition into uniformly Hilbertian separable blocks. For the same $E$, $\FBL^{(p)}[E]$ is WCG for all $1\le p\le\infty$.
+\end{theorem}
+
+For the construction we begin with $p=1$. In the concrete model of \cite{ART}, $\delta_x$ is the function $x^*\mapsto x^*(x)$ on $E^*$ and the lattice operations are pointwise. Every bounded operator $T:E\to X$ into a Banach lattice has a unique lattice homomorphism extension $\widehat T:\FBL[E]\to X$ of the same norm.
+
+We use $\Fp[B]$ for the free $p$-convex Banach lattice over a real Banach space $B$. Here $p$-convexity with constant one means
+\[
+ \left\|\left(\sum_j|z_j|^p\right)^{1/p}\right\|
+ \le \left(\sum_j\|z_j\|^p\right)^{1/p}
+\]
+for finite lists, with the usual suprema for $p=\infty$. The same extension property holds for targets satisfying this inequality. For $p=1$ we recover the ordinary free Banach lattice. For $p=\infty$ the targets are AM-spaces. See \cite[Section 2]{OTTT}.
+
+\subsection{A space which is not weakly compactly generated}\label{sec:construction}
+
+Write $\N=\{1,2,\ldots\}$ and $\Gamma=\N^\N$. For a string $s\in\seq$, let $\cyl{s}$ be the set of all infinite extensions of $s$, with $\cyl{\varnothing}=\Gamma$. Its children are $\cyl{s\ct n}$ for $n\in\N$. Put $V=\ell_2(\{0,1,\ldots\})$, with coordinate vectors $e_i$, and for $r\ge1$ define
+\begin{equation}\label{pairs}
+ \lambda_r=2^{-r},\qquad
+ d_{2r-2}=e_r^*+\lambda_r e_0^*,\qquad
+ d_{2r-1}=e_r^*-\lambda_r e_0^* .
+\end{equation}
+At a node $s$, we evaluate $d_{|s|}$ on the blocks in each child and sum the resulting suprema. More precisely, for $x=(x_\gamma)_{\gamma\in\Gamma}\in c_{00}(\Gamma,V)$ set
+\begin{align}
+ p_s(x)&=2^{-|s|}\sum_{n\ge1}
+       \sup_{\gamma\in\cyl{s\ct n}}|d_{|s|}(x_\gamma)|,\label{nodes}\\
+ \|x\|_E&=\max\Big\{\sup_\gamma\|x_\gamma\|_V,\ \sup_{s\in\seq}p_s(x)\Big\}.
+ \label{Enorm}
+\end{align}
+Let $E$ be the completion. Each coordinate restriction onto a set of blocks is contractive and changing signs of whole blocks is isometric. In particular the net of finite block truncations tends strongly to the identity. If $J_\gamma v$ denotes the vector with value $v$ at $\gamma$ and zero elsewhere, then
+\[
+ \|v\|_V\le\|J_\gamma v\|_E\le\tfrac32\|v\|_V .
+\]
+These bounds use $\|d_k\|\le3/2$. The norm treats a block as a unit when changing signs. We do not require invariance under independent changes of signs \emph{within} each block.
+
+\begin{lemma}\label[lemma]{small}
+Let $K\subset E$ be weakly compact. For every $s\in\seq$ and $\eta>0$, only finitely many $n$ admit $\gamma\in\cyl{s\ct n}$ and $x\in K$ such that
+\[
+ |d_{|s|}(x_\gamma)|\ge\eta.
+\]
+\end{lemma}
+\begin{proof}
+Otherwise take distinct $n_j$ and corresponding $\gamma_j,x^j$. By \eqref{nodes} the operator
+\[
+ x\longmapsto \big(d_{|s|}(x_{\gamma_j})\big)_{j\ge1}
+\]
+is bounded into $\ell_1$, with norm at most $2^{|s|}$. This holds first on finite block vectors and hence on the completion, with the same coordinate formula. Its image of $K$ is norm compact by the Schur property and the Eberlein--\v Smulian theorem. The coordinates tend uniformly to zero on any norm compact subset of $\ell_1$, in contradiction to the $j$th coordinate of the image of $x^j$.
+\end{proof}
+
+\begin{prop}\label[prop]{notwcg}
+The space $E$ is not WCG.
+\end{prop}
+\begin{proof}
+Let $K$ be weakly compact in $E$ and put
+\[
+ A_m=\{\gamma\in\Gamma:\text{there is }x\in K
+              \text{ with }|e_0^*(x_\gamma)|>1/m\}.
+\]
+If $K$ spans densely, these sets cover $\Gamma$. We show that each is nowhere dense. Given a cylinder $\cyl{t}$, extend $t$ to a string $s$ of even length $2r-2$. Apply \Cref{small} at $s$ with $\eta=\lambda_r/m$ to find a child $s\ct n$ on which the displayed inequality of that lemma always fails. Apply it at $s\ct n$ with the same threshold to find a further child $s\ct n\ct l$. For every $\gamma$ in this last cylinder and $x\in K$,
+\[
+ 2\lambda_r |e_0^*(x_\gamma)|
+ \le |d_{2r-2}(x_\gamma)|+|d_{2r-1}(x_\gamma)|
+ <2\lambda_r/m.
+\]
+Thus we have found a subcylinder disjoint from $A_m$. The Baire category theorem in $\N^\N$ now excludes the proposed cover.
+\end{proof}
+
+The obstruction is the identity $d_{2r-2}-d_{2r-1}=2\lambda_r e_0^*$. A linear vector killed by both functionals has zeroth coordinate zero. In the free lattice, a single positive element can be dominated by the moduli of two different linear vectors, one in each kernel. This will allow us to approximate a zeroth coordinate generator.
+
+\subsection{Weakly compact generators of the free lattice}\label{sec:weak}
+A bounded indexed family $(z_i)_{i\in I}$ in a Banach space is \emph{weakly null off finite sets} if for every continuous linear functional $f$ and $\eta>0$, only finitely many $i$ satisfy $|f(z_i)|\ge\eta$. The range of such a family together with zero is weakly compact, being the continuous image of the one-point compactification of the discrete index set when $I$ is infinite. Countably many such families suffice for weak compact generation if their union spans densely. Scale the $m$th family by a positive constant so that its norms are at most $2^{-m}$.
+
+\begin{lemma}\label[lemma]{choices}
+Given distinct $\gamma_j\in\cyl{t}$, pass to a subsequence and relabel so that one of the following holds.
+\begin{enumerate}
+ \item There is a branch $\gamma$ such that $\gamma_j$ and $\gamma$ agree on their first $j$ coordinates.
+ \item There is a finite extension $s$ of $t$, possibly $t$ itself, such that the $\gamma_j$ lie in distinct children of $\cyl{s}$.
+\end{enumerate}
+In the first case, for all bounded $(v_j)\subset V$, and in the second case for all bounded $(v_j)\subset\ker d_{|s|}$, we have
+\begin{equation}\label{signed}
+ \Big\|\sum_{j\in F}\eps_j J_{\gamma_j}v_j\Big\|_E
+ \le \tfrac32\sup_j\|v_j\|_V
+ \quad\text{for all finite }F\subset\N,\quad \eps_j\in\{-1,1\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Starting at $t$, if infinitely many children are occupied, select the second alternative. Otherwise pass to an infinite family in a single child and repeat. If the procedure never stops, a diagonal selection gives the first alternative.
+
+In the first case at most $k+1$ children of any node of length $k$ meet the selected family, since the terms with $j\ge k+1$ agree through coordinate $k+1$. Use $(k+1)2^{-k}\le1$ in \eqref{nodes}. In the second case at most one child of any node other than $s$ is occupied. The seminorm at $s$ vanishes by the kernel assumption.
+\end{proof}
+
+\begin{lemma}\label[lemma]{rad}
+Suppose $w_j$ belong to a Banach space $B$ and $\|\sum_{j\in F}\eps_j w_j\|\le C$ for every finite set and every choice of signs. Then $|\delta_{w_j}|$ is weakly null in $\FBL[B]$. So is every sequence $0\le z_j\le|\delta_{w_j}|$.
+\end{lemma}
+\begin{proof}
+For a scalar Rademacher sum $S=\sum_{j\in F}\eps_j a_j$ one has $\E S^4\le3(\E S^2)^2$. H\"older's inequality gives $(\sum|a_j|^2)^{1/2}\le\sqrt3\,\E|S|$. Applying this to $a_j=x^*(w_j)$ and then Cauchy--Schwarz to $\sum|a_j|$ gives the lattice inequality
+\[
+ \sum_{j\in F}|\delta_{w_j}|
+ \le \sqrt{3|F|}\,\E\Big|\delta_{\sum_{j\in F}\eps_j w_j}\Big|.
+\]
+The right side has norm at most $C\sqrt{3|F|}$. If $|f(z_j)|\ge\eta>0$ on an infinite set, apply $|f|$ to the inequality for arbitrarily large finite subsets of that set. This would give $\eta|F|\le\|f\| C\sqrt{3|F|}$.
+\end{proof}
+
+\subsection{The truncations}
+Write $X=\FBL[E]$ and $z_{\gamma,r}=\delta_{J_\gamma e_r}$, $r\ge0$. We construct countably many families, holding the indicated sign and prefix fixed in each.
+
+For $r\ge1$, $\sigma\in\{-1,1\}$ and $|t|=2r$, take
+\begin{equation}\label{positive}
+  (\sigma z_{\gamma,r})^+,\qquad \gamma\in\cyl{t}.
+\end{equation}
+For $N\ge1$ put $y_N=\sum_{r\ge N}\lambda_r e_r\in V$. For $\sigma\in\{-1,1\}$ and $|t|=2N-2$ take
+\begin{equation}\label{trunc}
+  b_{\gamma,N}^{\sigma}=
+  \big(\sigma z_{\gamma,0}-|\delta_{J_\gamma y_N}|\big)^+,
+  \qquad \gamma\in\cyl{t}.
+\end{equation}
+
+\begin{prop}\label[prop]{generators}
+Each family in \eqref{positive} and \eqref{trunc} is weakly null off finite sets. Their union generates $X$ as a closed sublattice.
+\end{prop}
+\begin{proof}
+If one family is not weakly null off finite sets, there are distinct indices detected above a fixed positive threshold by a single functional. Apply \Cref{choices} to these indices. For \eqref{positive}, in both cases $w_j=J_{\gamma_j}e_r$ satisfies \eqref{signed} because every possible splitting node has length $k\ge2r$ and $d_k(e_r)=0$. Now \Cref{rad} gives a contradiction.
+
+For \eqref{trunc}, in the first case simply use $0\le b_{\gamma_j,N}^{\sigma}\le|z_{\gamma_j,0}|$. In the second case write $k=|s|\ge2N-2$, so $d_k=e_r^*+\tau\lambda_r e_0^*$ for some $r\ge N$ and $\tau=\pm1$. Then
+\[
+ d_k(y_N)=\lambda_r,\qquad
+ w=\sigma e_0-\sigma\tau y_N\in\ker d_k .
+\]
+Since $|\delta_{J_\gamma y_N}|\ge\sigma\tau\delta_{J_\gamma y_N}$, we obtain, throughout this cylinder,
+\[
+ 0\le b_{\gamma,N}^{\sigma}
+ \le(\sigma z_{\gamma,0}-\sigma\tau\delta_{J_\gamma y_N})^+
+ \le |\delta_{J_\gamma w}|.
+\]
+The sign $\tau$ is chosen \emph{after} selecting the splitting node. The element $b_{\gamma,N}^{\sigma}$ was defined before the selection and works for either choice. Use \eqref{signed} and \Cref{rad} once more.
+
+Finally, for every fixed $\gamma$,
+\[
+ \big\|b_{\gamma,N}^{\sigma}-(\sigma z_{\gamma,0})^+\big\|
+ \le\|\delta_{J_\gamma y_N}\|\le\tfrac32\|y_N\|_2\longrightarrow0.
+\]
+Taking differences of positive and negative parts recovers all $z_{\gamma,r}$, including $r=0$. Their linear span is dense in $\delta(E)$, which generates $X$ as a closed sublattice.
+\end{proof}
+
+\subsection{From positive generators to linear generation}
+The following observation explains why the construction gives more than LWCG.
+
+\begin{lemma}\label[lemma]{upgrade}
+Suppose a Banach lattice is generated as a closed sublattice by countably many bounded families of positive elements, each weakly null off finite sets. Then it is WCG.
+\end{lemma}
+\begin{proof}
+By rescaling take a single bounded family $(u_i)_{i\in I}$ with this property. For every rational lattice polynomial $h$ in $k$ variables without constant term put
+\[
+ h^\circ(t)=\sum_{A\subset\{1,\ldots,k\}}(-1)^{k-|A|} h(t_A),
+\]
+where $t_A$ sets the entries outside $A$ to zero. The function $h^\circ$ vanishes if any entry is zero. Since it is Lipschitz, $|h^\circ(t)|\le C_h\min_j t_j$ for $t_j\ge0$. The corresponding lattice inequality holds by the lattice functional calculus.
+
+Fix $h$. If $|f(h^\circ(u_{i_1},\ldots,u_{i_k}))|\ge\eta>0$, then $C_h |f|(u_{i_j})\ge\eta$ for every $j$. Thus only finitely many tuples are possible. These families are bounded and weakly null off finite sets of tuples. Summing the components for all coordinate faces gives $h$ by inclusion--exclusion, so the countably many families obtained from all rational polynomials span densely. Rescaling once more and adjoining zero gives a weakly compact linear generating set.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{main}]
+Combine \Cref{notwcg,generators} with \Cref{upgrade}. For each $1\le p\le\infty$ the canonical homomorphism $\FBL[E]\to\FBL^{(p)}[E]$ is bounded and has dense range \cite[Remark 9.10]{OTTT}. Explicitly this is the contraction $Q_p$ taking $\delta_x$ to $\delta_x^{(p)}$. Its range contains every lattice polynomial in the target generators, also for $p=\infty$. Thus if $K$ is the weakly compact linear generating set just constructed, then $Q_p K$ is weakly compact and
+\[
+ \overline{\lin}(Q_p K)=\overline{Q_p(\FBL[E])}=\FBL^{(p)}[E].
+\]
+Surjectivity of $Q_p$ is unnecessary.
+\end{proof}
+
+\subsection{Complementation and the canonical generators}\label{sec:direct}
+In fact $E$ is not isomorphic to a complemented subspace of \emph{any} Banach lattice. Otherwise there would be operators $J:E\to L$, $R:L\to E$ with $L$ a Banach lattice and $RJ=\id_E$. Then $R\widehat J:\FBL[E]\to E$ would be a bounded surjection from a WCG space, contradicting \Cref{notwcg}. More generally the same extension shows that every complemented subspace of a Banach lattice which is not WCG has a free lattice which is not WCG.
+
+The sufficient condition in \cite[Theorem 7]{ATV} for ordinary WCG is therefore not necessary. Indeed, the condition requires a linearly dense set $G\subset E$ such that $|\delta_{x_j}|$ is weakly null whenever $(x_j)$ consists of distinct members of $G$. Scalar evaluations then give $x^*(x_j)\to0$ for all $x^*\in E^*$. Thus $G\cup\{0\}$ is already weakly compact in $E$. The counterexample needs the nonlinear truncations of \eqref{trunc}.
+
+For comparison, $\ell_2(\Gamma)$ itself is WCG for uncountable $\Gamma$, but $\FBL[\ell_2(\Gamma)]$ is LWCG and not WCG \cite{ART,ATV}. Taking the direct sum of $E$ with $\ell_2(\Gamma)$ gives a space $B$ such that neither $B$ nor $\FBL[B]$ is WCG while $\FBL[B]$ is LWCG. Indeed $\FBL[B]$ has $\FBL[\ell_2(\Gamma)]$ as a quotient by the induced coordinate projection. The two canonical inclusions induce lattice homomorphisms into $\FBL[B]$, and the union of the images of the two weakly compact lattice generating sets generates $\FBL[B]$ as a lattice.
+
+% ========================================================================
+% F8    Weakly Lindel\"of determined free lattices
+\answer{F8}{sec:wld}{Weakly Lindel\"of determined free lattices}
+
+We ask when $\FBL[E]$ is weakly Lindel\"of determined (WLD). We use the
+characterization of a WLD space $Y$ by the existence of a bounded linearly dense
+set $D$ which \emph{countably supports} $Y^*$. This means that for every $f\in Y^*$
+the set $\{d\in D:f(d)\ne0\}$ is countable \cite[Section~5]{AGLRT}.
+
+Every WCG space $Y$ admits a weakly compact Markushevich basis \cite[Section~1]{FMZ}.
+The basis vectors together with zero form a weakly compact set, and each basis
+vector is isolated in that set by its biorthogonal functional. For every $f\in Y^*$
+and $\eta>0$ the vectors on which $|f(d)|\ge\eta$ therefore form a compact discrete
+set and hence a finite set. Thus the basis vectors are weakly null off finite sets
+in the sense of \Cref{sec:weak}. In particular every WCG space is WLD.
+
+Write $X=\FBL[E]$ and let $\delta:E\to X$ be the canonical isometry.
+Given $f\in X^*_+$, complete
+the quotient of $X$ by the kernel of the seminorm $z\mapsto f(|z|)$ in that seminorm.
+The norm is additive on the positive cone, so Kakutani's representation theorem
+identifies the completion with an $L_1(\mu)$-space, as in the proof of
+\cite[Theorem~9.20]{OTTT}. The quotient map followed by this identification is a
+bounded lattice homomorphism $Q:X\to L_1(\mu)$ satisfying
+\begin{equation}\label{wld:quotient}
+ \|Qz\|_1=f(|z|)\qquad(z\in X).
+\end{equation}
+
+\begin{theorem}\label{wld}
+For a Banach space $E$ the following conditions are equivalent.
+\begin{enumerate}
+\item $\FBL[E]$ is WLD.
+\item $E$ is WLD and every bounded operator $T:E\to L_1(\mu)$ has separable range, for every measure space.
+\item There exists a bounded linearly dense set $G\subset E$ such that every bounded operator $T:E\to L_1(\mu)$ vanishes on all but countably many members of $G$.
+\end{enumerate}
+In particular condition (2) is necessary for $\FBL[E]$ to be WCG.
+\end{theorem}
+
+We give the elementary projection argument that is needed to recover information about the generator. First recall why the countable support condition passes to closed subspaces. Suppose $Y$ has a bounded linearly dense set $D$ countably supporting $Y^*$ and $Z\subset Y$ is a closed subspace. We may take $D$ of size at most the density of $Y$ by retaining only the elements used in approximations to a dense set. For every rational linear combination $v$ from $D$, fix two norm-one or smaller functionals, one norming $v$, the other annihilating $Z$ and attaining $\mathrm{dist}(v,Z)$ at $v$. Call $D_0\subset D$ closed under these choices if it contains both countable supports whenever the combination uses only $D_0$.
+
+Such a set gives a contractive projection $P$ onto $\clspan D_0$ killing $D\setminus D_0$. Indeed for $v\in\clspan D_0$ and $w\in\clspan(D\setminus D_0)$ the chosen functionals, by approximation, give
+\[
+ \|v\|\le\|v+w\|,\qquad
+ \mathrm{dist}(v,Z)\le\mathrm{dist}(v+w,Z).
+\]
+The second inequality gives $PZ\subset Z$. To prove inheritance, induct on the density $\kappa$ of $Y$, the separable case being immediate. Well order $D$ and exhaust it by a continuous increasing chain $(D_\alpha)_{\alpha\le\kappa}$ of sets closed under these choices, with $D_0=\varnothing$ and $|D_\alpha|<\kappa$ for $\alpha<\kappa$. Add one enumerated element at each successor and close by countably many iterations. The corresponding projections commute, with product the smaller projection, and are strongly continuous at limits by density. Each $(P_{\alpha+1}-P_\alpha)Z$ is a closed subspace of the lower-density space generated by $D_{\alpha+1}\setminus D_\alpha$, itself with the countable support property by Hahn--Banach. By induction take a linearly dense countably supporting set in its unit ball. Their union spans $Z$ densely by continuity of the chain. It countably supports $Z^*$, since an extension to $Y$ is nonzero on at most countably many of the difference spaces.
+
+\begin{proof}[Proof of \Cref{wld}]
+Suppose (1) holds. Choose bounded linearly dense sets $D$ in $X$ and $G$ in $E$ with the countable support property, using inheritance for the latter. Fix a positive functional $f\in X^*$. We claim that
+\begin{equation}\label{count}
+ f(|\delta_g|)=0\quad\text{for all but countably many }g\in G .
+\end{equation}
+It would not suffice just to apply the countable support property of $D$, since $|\delta_g|$ need not be in $D$.
+
+Choose countable $D_0\subset D$ and $G_0\subset G$ as follows. Start $D_0$ with the support of $f$ in $D$. For each member of $D_0$ include in $G_0$ the countably many generators needed to approximate it by lattice polynomials in $\delta_g$. For each rational linear combination of elements of $G_0$ include in $G_0$ the support in $G$ of a norming functional of norm at most one. For each rational lattice polynomial $v$ in the $\delta_g$ with $g\in G_0$, choose $u\in B_{E^*}$ such that
+\[
+ |v(u)|\ge\tfrac12\sup_{w\in B_{E^*}}|v(w)|.
+\]
+Include the support of $u$ on $G$ in $G_0$ and that of evaluation at $u$ on $D$ in $D_0$. Repeat these operations countably many times and take the unions.
+
+As above there is a contractive projection $P$ onto $\clspan G_0$ killing $G\setminus G_0$. The induced lattice projection $\overline P$ on $X$ sends $\delta_x$ to $\delta_{Px}$. It fixes $D_0$. Its range is the closed sublattice generated by the $\delta_g$ with $g\in G_0$, and the selected evaluations separate points of this range. Indeed the inequality defining them extends to a bound on the supremum norm on $B_{E^*}$ by approximation. For $d\in D\setminus D_0$ all selected evaluations vanish on $d$. They also vanish on $\overline P d$, since $P^*u=u$ for the selected $u$ and $(\overline P d)(u)=d(P^*u)$. Thus $\overline P d=0$. It follows that $f=f\overline P$ by testing on $D$, which proves \eqref{count}. For a bounded operator $T:E\to L_1(\mu)$, let $\widehat T$ be its lattice homomorphism
+extension to $X$. Take $f(z)=\int\widehat Tz\,d\mu$. Then
+$f(|\delta_g|)=\|Tg\|_1$, so \eqref{count} gives (3).
+
+Condition (3) immediately implies (2), using scalar-valued operators for the WLD assertion. Conversely, under (2), take any bounded linearly dense $G$ countably supporting $E^*$. For each $T$ there is a countable set of functionals separating the points of the closure of $T(E)$ by separability. Pull them back and take the union of their supports. This gives (3).
+
+Finally, suppose (3) holds. Take all rational lattice polynomials in \emph{distinct} generators $\delta_g$, $g\in G$, whose formal expressions vanish whenever any one input is set to zero. They span densely. In fact, for a polynomial $v$ in $m$ inputs its component indexed by $A\subset\{1,\ldots,m\}$ is
+\[
+ v_A(t)=\sum_{B\subset A}(-1)^{|A|-|B|}v(\one_B t),
+\]
+where $\one_B t$ sets the coordinates outside $B$ to zero. This depends on $A$ alone, vanishes when any input in $A$ is zero, and $\sum_A v_A=v$. The empty component vanishes. Given $f\in X^*_+$, take $Q$ from \eqref{wld:quotient} and apply (3) to
+$T:=Q\delta:E\to L_1(\mu)$. If a polynomial $v$ in our family has an input
+$\delta_g$ with $Tg=0$, then $Qv=0$ because $Q$ preserves lattice operations.
+Thus $|f(v)|\le f(|v|)=0$. Only countably many polynomials use exclusively
+generators from the countable support of $T$ on $G$. Taking differences of
+positive functionals and normalizing each nonzero polynomial proves (1).
+\end{proof}
+
+\clearpage
+\pdfbookmark[0]{Approximation and duality}{answers-approximation}
+
+% ========================================================================
+% A1    Metric approximation without positive approximation
+\answer{A1}{sec:map}{Metric approximation without positive approximation}
+
+A Banach space has the \emph{approximation property} (AP) if the identity
+can be approximated uniformly on compact sets by bounded finite-rank
+operators. Requiring the approximating operators to have uniformly bounded
+norms gives the bounded approximation property (BAP), and requiring them
+to be contractions gives the metric approximation property (MAP).
+For a Banach lattice, requiring positivity in the definition of the AP
+or the BAP gives the positive approximation property (PAP) or the
+bounded positive approximation property (BPAP), respectively.
+
+Nielsen \cite[p.~99]{Nielsen} discussed whether the AP implies the PAP and
+suggested that the answer might be affirmative for superreflexive spaces.
+The bounded version asks whether the BAP implies the BPAP, allowing
+a change in the bound. Oikhberg discusses this question in
+\cite[Section~3]{Oikhberg} (see also the \paper{2303.05209}{12}{preprint, p.~12}).
+We give a negative answer to both questions.
+
+\begin{theorem}\label{ap:thm:main}
+For every $2<p<\infty$ there are a probability space $(\Omega,\mu)$
+and a separable closed sublattice $X$ of $\ell^p(L^2(\mu))$ with the
+following properties.
+\begin{enumerate}
+\item There is a sequence of finite-rank contractions on $X$ converging
+pointwise in norm to the identity.
+\item There are a compact set $K\subset X_+$ and a constant $c>0$ such that
+\[
+   \sup_{f\in K}\norm{Sf-f}_X\ge c
+\]
+for every positive compact operator $S$ on $X$.
+\end{enumerate}
+In particular, $X$ is uniformly convex and has the MAP but fails the PAP.
+\end{theorem}
+
+Indeed, every finite-rank operator is compact. The lower bound in (2) therefore excludes
+the PAP even if the approximants have no common norm bound. In particular it excludes
+the BPAP, while the contractions in (1) give the MAP and hence the BAP and the AP.
+The same obstruction rules out a uniformly bounded net of positive finite-rank operators
+converging pointwise to the identity, since such convergence is uniform on compact sets
+by a finite net argument.
+
+Szankowski \cite{Szankowski} constructed a uniformly convex Banach lattice
+without the AP. We adapt the diagonal sums used in his construction
+(see also \cite[Section~5]{BVL}). On a product of finite probability spaces,
+let $\PP_n$ be the partition obtained by fixing coordinates $0,\ldots,n$ and set
+\[
+ D_n(S):=\sum_{I\in\PP_n}\int_I S\one_I\,d\mu.
+\]
+For the identity operator, $D_n(\id_X)=1$ at every level. For every finite-rank operator $S$, $D_n(S)\to0$. For a positive operator, $D_{n-1}(S)-D_n(S)$
+is a sum of nonnegative terms $\int_J S\one_I\,d\mu$, where $I$ and $J$
+are distinct members of $\PP_n$ contained in the same member of $\PP_{n-1}$.
+
+We cover these ordered pairs by rectangles $A\times B$ with $A\cap B=\varnothing$.
+The rectangles can overlap since all the terms are nonnegative.
+We make integration over $B$ small in the dual norm by putting
+a large weight on the $L^2$ norm over $B$. The sets $A$ are chosen so that
+their indicators still have small norm. Summing over the rectangles
+then bounds the total decrease of $D_n(S)$ by the approximation error
+on a single compact set.
+
+The difficulty is to retain the MAP with these weights. At stage $n$ we
+average out the coordinates after $n$ and apply a Fourier multiplier in
+coordinate $n$. Each set $B$ at this stage is defined by prescribing
+a label in coordinate $n-1$ and the sign of a character in coordinate $n$.
+The multiplier almost commutes with multiplication by that sign. We also
+choose the labels for stage $n+1$ so that the squared modulus of the
+output has the same average on every label. This controls the weights at
+the next stage. All later weights involve only coordinates that have
+already been averaged out.
+
+\subsection{The finite groups and the labels}
+Let $d_n:=2^{N+n}$ and $G_n:=\Ftwo^{\,d_n/2}$ for $n\ge0$, where $N$ is
+a sufficiently large integer. Each $G_n$ carries normalized counting
+measure. We identify its dual with the space $G_n^*$ of linear forms
+over $\Ftwo$ by writing $\chi_\xi(x):=(-1)^{\xi(x)}$.
+
+For each $n$, choose $d_n$ nonzero linear forms $b_{n,1},\ldots,b_{n,d_n}$
+on $G_n$ such that
+\begin{equation}\label{ap:eq:distance}
+ \#\{j:b_{n,j}(x)\ne b_{n,j}(y)\}\ge d_n/16
+ \qquad (x,y\in G_n,\ x\ne y).
+\end{equation}
+To see that this is possible, write $d=d_n$ and choose the forms
+independently and uniformly in $G_n^*$. For each nonzero $z\in G_n$,
+the number taking the value one at $z$ has distribution
+$\operatorname{Bin}(d,1/2)$. Since
+\begin{equation}\label{ap:eq:count}
+ \sum_{i=0}^{d/16}\binom di\le 8^{d/16}(1+1/8)^d<2^{3d/8},
+\end{equation}
+the probability that \eqref{ap:eq:distance} fails is at most
+$2^{d/2}2^{-d}2^{3d/8}=2^{-d/8}$, by taking $z=x-y$.
+The probability that some form is zero is at most $d2^{-d/2}$.
+
+The forms span $G_n^*$ by \eqref{ap:eq:distance}. For $\xi\in G_n^*$, let
+$|\xi|_n$ be the least number of these forms whose sum is $\xi$, with
+$|0|_n=0$. In particular,
+\begin{equation}\label{ap:eq:length}
+ |\xi+\eta|_n\le|\xi|_n+|\eta|_n,\qquad
+ \big|\,|\xi+b_{n,j}|_n-|\xi|_n\,\big|\le1 .
+\end{equation}
+We call $|\xi|_n$ the \emph{degree} of $\chi_\xi$ and set $r_n:=d_n/128$.
+
+For $n\ge1$, put
+\[
+ \JJ_n:=\{1,\ldots,d_n\}\times\{-1,1\},\qquad
+ H_n:=\Ftwo^{\,d_{n-1}/16},\qquad q_n:=|H_n|=2^{d_{n-1}/16}.
+\]
+For $t=(j,s)\in\JJ_n$, write $\sigma_{n,t}:=s\chi_{b_{n,j}}$.
+We will assign a separate label map to each of the two signs of a
+given character.
+
+\begin{lemma}\label[lemma]{ap:lem:labels}
+For each $n\ge1$ there are linear maps $\pi_{n,t}:G_{n-1}\to H_n$,
+$t\in\JJ_n$, with the following properties.
+\begin{enumerate}
+\item For uniform $x\in G_{n-1}$, the variables $\pi_{n,t}(x)$ are
+uniform and pairwise independent.
+\item If $0\ne\eta\in H_n^*$, then
+$|\pi_{n,t}^*\eta|_{n-1}>2r_{n-1}$, where $\pi_{n,t}^*\eta=\eta\circ\pi_{n,t}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write $d=d_{n-1}$ and choose the maps independently and uniformly
+among linear maps. For fixed $t$ and $\eta\ne0$, the form
+$\pi_{n,t}^*\eta$ is uniform in $G_{n-1}^*$. By \eqref{ap:eq:count},
+at most $2^{3d/8}$ forms have degree at most $2r_{n-1}=d/64$.
+Thus the probability of a failure in (2) is at most
+$2d_nq_n2^{-d/8}$. A collision
+$\pi_{n,t}^*\eta=\pi_{n,t'}^*\eta'$ with $t\ne t'$ and
+$\eta,\eta'\ne0$ has probability $2^{-d/2}$ for fixed indices.
+The sum of the two bounds
+\[
+ 2d_nq_n2^{-d/8}+(2d_nq_n)^2 2^{-d/2}
+\]
+is less than one for large $N$, since $d_n=2d$ and $q_n=2^{d/16}$.
+Avoiding the first event makes each adjoint injective. Avoiding both makes
+the adjoint of every joint map $(\pi_{n,t},\pi_{n,t'})$, $t\ne t'$,
+injective. The joint maps are therefore onto, proving (1).
+\end{proof}
+
+We record the consequence of (2) that will be used below. If $g$ on
+$G_{n-1}$ has Fourier support in degree at most $r_{n-1}$, then for every
+$t\in\JJ_n$ and $u\in H_n$,
+\begin{equation}\label{ap:eq:flat}
+ \int_{\{\pi_{n,t}=u\}}|g|^2=\frac{1}{q_n}\int_{G_{n-1}}|g|^2.
+\end{equation}
+Indeed, $|g|^2$ has Fourier support in degree at most $2r_{n-1}$ by
+\eqref{ap:eq:length}, whereas
+\[
+ \one_{\{\pi_{n,t}=u\}}=\frac1{q_n}\sum_{\eta\in H_n^*}
+       \chi_\eta(u)\chi_{\pi_{n,t}^*\eta}.
+\]
+Only the constant term contributes to the integral.
+
+\subsection{The lattice}
+Let $(\Omega,\mu):=\prod_{n\ge0}G_n$ with product probability measure,
+and write $x=(x_0,x_1,\ldots)$. We use $\PP_n$ for the partition
+obtained by fixing $x_0,\ldots,x_n$. For $n\ge1$, $t\in\JJ_n$, and $u\in H_n$,
+set
+\begin{align*}
+ E_{n,t,u}&:=\{x:\pi_{n,t}(x_{n-1})=u\},\\
+ A_{n,t,u}&:=E_{n,t,u}\cap\{x:\sigma_{n,t}(x_n)=1\},\\
+ B_{n,t,u}&:=E_{n,t,u}\cap\{x:\sigma_{n,t}(x_n)=-1\}.
+\end{align*}
+Thus $A_{n,t,u}$ and $B_{n,t,u}$ divide $E_{n,t,u}$ into two sets of
+equal measure. When we sum over $t,u$ at level $n$, the sum runs over
+the $2d_nq_n$ members of $\JJ_n\times H_n$.
+
+We will use two features of these sets. First, for all indices,
+\begin{equation}\label{ap:eq:intersection}
+ \mu(A_{n,t,u}\cap B_{m,v,w})\le \frac1{q_nq_m}.
+\end{equation}
+If $m\ne n$, it suffices to keep only the two label conditions,
+which involve different coordinates. If $m=n$ and $t\ne v$, we use
+the pairwise independence in \Cref{ap:lem:labels}. In the remaining case
+the sets are disjoint.
+
+Second, suppose $I,J\in\PP_n$ are distinct and contained in the same
+member of $\PP_{n-1}$. Then
+\begin{equation}\label{ap:eq:cover}
+ \#\{(t,u): I\subset A_{n,t,u},\ J\subset B_{n,t,u}\}\ge d_n/16 .
+\end{equation}
+Indeed, the two values of $x_n$ are distinguished by at least $d_n/16$
+forms by \eqref{ap:eq:distance}. For each such form, choose the sign so that
+$\sigma_{n,t}$ is one on $I$ and minus one on $J$. Since $x_{n-1}$ is
+the same on $I$ and $J$, the resulting label $u$ agrees as well.
+
+Fix $2<p<\infty$. For a cylinder function $f$, that is, a function
+depending on finitely many coordinates, define
+\begin{equation}\label{ap:eq:norm}
+ \norm{f}_X^p:=\norm{f}_2^p+
+  \sum_{n\ge1}d_n^{p/2}\sum_{t,u}
+            \norm{\one_{B_{n,t,u}}f}_2^p .
+\end{equation}
+Here and below, $\norm{\cdot}_2$ denotes the norm in $L^2(\mu)$.
+The norm is finite on cylinder functions since
+\begin{equation}\label{ap:eq:tail}
+ L:=1+\sum_{n\ge1}2d_n^{1+p/2}q_n^{1-p/2}<\infty,
+ \qquad \norm{f}_2\le\norm{f}_X\le L^{1/p}\norm{f}_\infty .
+\end{equation}
+This is where it is useful to have exponentially many labels as a
+function of $d_n$.
+
+Let $X$ be the completion in \eqref{ap:eq:norm}. The map
+\[
+ f\longmapsto \big(f,(\sqrt{d_n}\,\one_{B_{n,t,u}}f)_{n,t,u}\big)
+\]
+identifies $X$ isometrically with a closed sublattice of
+$\ell^p(L^2(\mu))$. Indeed, it preserves absolute values, and in the
+closure each component is still determined by the first, since
+multiplication by a fixed indicator is continuous on $L^2(\mu)$.
+We therefore regard $X$ as a lattice of functions on $\Omega$.
+It is separable. For vectors $a,b$ in a Hilbert space, the parallelogram
+identity gives
+\[
+ \left\|\frac{a+b}{2}\right\|^p+
+ \left\|\frac{a-b}{2}\right\|^p
+ \le \left(\frac{\norm{a}^2+\norm{b}^2}{2}\right)^{p/2}
+ \le \frac{\norm{a}^p+\norm{b}^p}{2}.
+\]
+Summing over the components proves uniform convexity.
+
+The two estimates that we will use for positive operators are
+\begin{equation}\label{ap:eq:asymmetry}
+ \norm{\one_{A_{n,t,u}}}_X\le \frac{L^{1/p}}{\sqrt{q_n}},
+ \qquad
+ \int_{B_{n,t,u}}|f|\,d\mu\le\frac{\norm{f}_X}{\sqrt{d_nq_n}} .
+\end{equation}
+For the first estimate, substitution in \eqref{ap:eq:norm} and
+\eqref{ap:eq:intersection} give
+\[
+ \norm{\one_{A_{n,t,u}}}_X^p
+ \le q_n^{-p/2}+\sum_{m\ge1}d_m^{p/2}(2d_mq_m)(q_nq_m)^{-p/2}
+ = Lq_n^{-p/2}.
+\]
+The second estimate follows from Cauchy--Schwarz and the single term in
+\eqref{ap:eq:norm} corresponding to $B_{n,t,u}$.
+
+\subsection{Finite-rank contractions}\label{ap:contractions}
+For $n\ge1$, define the Fourier multiplier $W_n$ on $L^2(G_n)$ by
+\[
+ W_n\chi_\xi=\left(1-\frac{|\xi|_n}{r_n}\right)_+\chi_\xi .
+\]
+It is a contraction fixing constants. We also write $W_n$ for its
+action on the $n$th coordinate of $L^2(\mu)$. Let $P_n$ denote averaging
+over all coordinates after $n$ and put $T_n:=W_nP_n$. Its range lies in
+the finite-dimensional space of functions constant on the members of
+$\PP_n$. It fixes every function constant on the members of $\PP_{n-1}$.
+We show that
+\begin{equation}\label{ap:eq:map}
+ \norm{T_n}_{X\to X}\le 1+o(1).
+\end{equation}
+
+For $t=(j,s)\in\JJ_n$, let $M_{n,t}$ denote multiplication by
+$\one_{\{\sigma_{n,t}(x_n)=-1\}}=(1-s\chi_{b_{n,j}}(x_n))/2$.
+Multiplication by $\chi_{b_{n,j}}$ translates frequency $\xi$ to
+$\xi+b_{n,j}$. The two multiplier values differ by at most $1/r_n$
+by \eqref{ap:eq:length}. Since $P_n$ commutes with $M_{n,t}$, Parseval's
+identity gives
+\begin{equation}\label{ap:eq:comm}
+ \norm{M_{n,t}T_n-T_nM_{n,t}}_{2\to2}\le \frac1{2r_n}.
+\end{equation}
+We first estimate the terms in \eqref{ap:eq:norm} with $m\le n$ for
+$T_nf$. If $m<n$, multiplication by $\one_{B_{m,v,w}}$ commutes with
+$T_n$, so that each corresponding norm decreases or stays the same.
+For $m=n$ we have
+\[
+ \one_{B_{n,t,u}}T_nf
+ =T_n(\one_{B_{n,t,u}}f)
+  +\one_{E_{n,t,u}}(M_{n,t}T_n-T_nM_{n,t})f .
+\]
+The first term has $L^2$ norm at most $\norm{\one_{B_{n,t,u}}f}_2$.
+For the second term it is important to sum over $u$ before estimating
+the commutator. For fixed $t$, the sets $E_{n,t,u}$ partition $\Omega$,
+so
+\[
+ \bigg(\sum_{u\in H_n}\norm{\one_{E_{n,t,u}}h}_2^p\bigg)^{1/p}
+ \le \bigg(\sum_{u\in H_n}\norm{\one_{E_{n,t,u}}h}_2^2\bigg)^{1/2}
+ =\norm{h}_2 .
+\]
+It follows from \eqref{ap:eq:comm} and the triangle inequality in the
+$\ell^p$-sum that
+\begin{align}
+ &\bigg(\norm{T_nf}_2^p+
+  \sum_{m=1}^n d_m^{p/2}\sum_{v,w}\norm{\one_{B_{m,v,w}}T_nf}_2^p
+  \bigg)^{1/p}\notag\\
+ &\hspace{35mm}\le \norm{f}_X+
+     \frac{\sqrt{d_n}(2d_n)^{1/p}}{2r_n}\norm{f}_2 .
+ \label{ap:eq:first}
+\end{align}
+The coefficient of $\norm{f}_2$ is $64\cdot 2^{1/p}d_n^{1/p-1/2}$,
+which tends to zero since $p>2$.
+
+For $m>n$ we claim that
+\begin{equation}\label{ap:eq:future}
+ \norm{\one_{B_{m,v,w}}T_nf}_2^2=\frac1{2q_m}\norm{T_nf}_2^2.
+\end{equation}
+When $m\ge n+2$, both coordinates defining the set are independent of
+$T_nf$. When $m=n+1$, fix $x_0,\ldots,x_{n-1}$. As a function of $x_n$,
+the output has Fourier support in degree at most $r_n$. Applying
+\eqref{ap:eq:flat} to the label $\pi_{n+1,v}(x_n)$ gives the factor
+$1/q_{n+1}$. The sign condition in coordinate $n+1$ gives the other
+factor $1/2$. This proves \eqref{ap:eq:future}.
+
+The remaining terms in \eqref{ap:eq:norm} for $T_nf$ are thus bounded in
+sum by
+\[
+   \norm{f}_2^p\sum_{m>n}2d_m^{1+p/2}q_m^{1-p/2}.
+\]
+Together with \eqref{ap:eq:tail} and \eqref{ap:eq:first}, this proves
+\eqref{ap:eq:map}. As $T_n$ fixes constants, its norm tends to one.
+Thus the finite-rank contractions $R_n:=T_n/\norm{T_n}_{X\to X}$ converge
+to the identity on cylinder functions, hence on all of $X$ by density.
+The convergence is uniform on each compact set by a finite net argument.
+
+\subsection{The obstruction to positive approximation}
+Recall that $D_n(S)=\sum_{I\in\PP_n}\int_I S\one_I\,d\mu$ for a bounded
+operator $S$ on $X$. We first verify that
+\begin{equation}\label{ap:eq:compact}
+ \lim_{n\to\infty}D_n(S)=0\qquad\text{for every compact }S.
+\end{equation}
+For independent random signs $\varepsilon_I$, put
+$h:=\sum_{I\in\PP_n}\varepsilon_I\one_I$. Expanding the product yields
+\[
+ D_n(S)=\E\int_\Omega h\,Sh\,d\mu,\qquad
+ |D_n(S)|\le \norm{\one}_X\norm{S}_{X\to X},
+\]
+since $|h|=\one$ and $\norm{Sh}_2\le\norm{Sh}_X$.
+If $Sf=\varphi(f)g$ has rank one, then
+\[
+ |D_n(S)|\le
+ \bigg(\sum_{I\in\PP_n}|\varphi(\one_I)|\bigg)
+       \max_{I\in\PP_n}\left|\int_I g\,d\mu\right|
+ \le \norm{\varphi}\norm{\one}_X\norm{g}_2\,|\PP_n|^{-1/2}.
+\]
+For the last inequality we choose scalars of modulus one to align the
+values of $\varphi$ and use that the partition has equal measures.
+This proves \eqref{ap:eq:compact} for finite-rank operators. For compact
+$S$, we have $\norm{R_jS-S}_{X\to X}\to0$ by \Cref{ap:contractions}.
+The uniform bound on $D_n$ now gives \eqref{ap:eq:compact}.
+
+Let $S$ be positive. Expanding each indicator in $\PP_{n-1}$ as the
+sum of the indicators of its parts in $\PP_n$ gives
+\[
+ D_{n-1}(S)-D_n(S)=
+ \sum_{F\in\PP_{n-1}}\ 
+ \sum_{\substack{I,J\in\PP_n,\ I\ne J\\I,J\subset F}}
+           \int_J S\one_I\,d\mu .
+\]
+By \eqref{ap:eq:cover}, each term appears at least $d_n/16$ times when
+we expand $\sum_{t,u}\int_{B_{n,t,u}}S\one_{A_{n,t,u}}\,d\mu$ in the
+same way. Positivity ensures that all additional terms are nonnegative.
+We obtain
+\begin{equation}\label{ap:eq:drop}
+ 0\le D_{n-1}(S)-D_n(S)
+ \le \frac{16}{d_n}\sum_{t,u}
+           \int_{B_{n,t,u}}S\one_{A_{n,t,u}}\,d\mu .
+\end{equation}
+
+We can now give the compact set in \Cref{ap:thm:main}. Put
+$a_n:=\sqrt{q_n}\,d_n^{-1/4}$ for $n\ge1$ and set
+\[
+ K:=\{0\}\ \cup\
+   \{\sqrt{|\PP_0|}\,\one_I:I\in\PP_0\}\ \cup\
+   \bigcup_{n\ge1}\{a_n\one_{A_{n,t,u}}:t\in\JJ_n,\ u\in H_n\}.
+\]
+Each level is finite, and \eqref{ap:eq:asymmetry} gives
+$\norm{a_n\one_{A_{n,t,u}}}_X\le L^{1/p}d_n^{-1/4}$.
+Consequently $K$ is compact.
+
+Suppose $S$ is positive and compact, and set
+$\delta:=\sup_{f\in K}\norm{Sf-f}_X$.
+For $I\in\PP_0$, we have
+\[
+ \left|\int_I(S\one_I-\one_I)\,d\mu\right|
+ \le \mu(I)^{1/2}\frac{\delta}{\sqrt{|\PP_0|}}
+ =\frac{\delta}{|\PP_0|},
+\]
+so that $D_0(S)\ge1-\delta$. For $A=A_{n,t,u}$ and $B=B_{n,t,u}$,
+disjointness and \eqref{ap:eq:asymmetry} give
+\[
+ \int_B S\one_A\,d\mu
+ =\frac1{a_n}\int_B \big(S(a_n\one_A)-a_n\one_A\big)\,d\mu
+ \le\frac{\delta}{a_n\sqrt{d_nq_n}}
+ =\frac{\delta}{q_nd_n^{1/4}}.
+\]
+There are $2d_nq_n$ summands in \eqref{ap:eq:drop}. It follows from
+\eqref{ap:eq:compact} that
+\[
+ 1-\delta\le D_0(S)=\sum_{n\ge1}\big(D_{n-1}(S)-D_n(S)\big)
+ \le 32\delta\sum_{n\ge1}d_n^{-1/4}.
+\]
+This proves \Cref{ap:thm:main} with
+$c=(1+32\sum_{n\ge1}d_n^{-1/4})^{-1}$. No bound on the norm of $S$
+was used in the estimate of the approximation error.
+\qed
+
+% ========================================================================
+% A2    A positive nuclear operator with negative trace
+\answer{A2}{sec:trace}{A positive nuclear operator with negative trace}
+
+Keep the lattice $X$, the partitions $\PP_n$ and the contractions $R_j$ from \Cref{sec:map}.
+Nielsen's trace characterization of the PAP \cite[Theorem~1.3]{Nielsen}
+suggests another way to express the obstruction. Here positivity refers to the action of the operator on
+the positive cone of $X$.
+
+\begin{cor}\label[cor]{ap:trace}
+There is a positive nuclear operator $U$ on $X$ with $\operatorname{tr}U=-1$.
+\end{cor}
+\begin{proof}
+For a measurable set $C$ write $\varphi_C(f):=\int_C f\,d\mu$,
+and let $(\varphi\otimes g)f:=\varphi(f)g$. Define
+\[
+ U:=\sum_{n\ge1}\frac{16}{d_n}\sum_{t,u}
+       \varphi_{B_{n,t,u}}\otimes\one_{A_{n,t,u}}
+       -\sum_{I\in\PP_0}\varphi_I\otimes\one_I .
+\]
+By \eqref{ap:eq:asymmetry}, the sum of the products of the norms at level
+$n$, including the coefficient $16/d_n$, is at most
+$32L^{1/p}d_n^{-1/2}$. Thus the series is nuclear.
+For $f\in X_+$ and $\varphi\in X^*_+$, apply \eqref{ap:eq:drop} to
+$S=\varphi\otimes f$ and sum over $n$. By \eqref{ap:eq:compact},
+\[
+ \varphi(Uf)=\sum_{n\ge1}\frac{16}{d_n}\sum_{t,u}
+      \int_{B_{n,t,u}}S\one_{A_{n,t,u}}\,d\mu-D_0(S)\ge0.
+\]
+This proves positivity. Since $X$ has the MAP, the nuclear trace can be
+computed from any nuclear representation. Indeed, if
+$U=\sum_i\psi_i\otimes g_i$ with $\sum_i\norm{\psi_i}\norm{g_i}_X<\infty$,
+then $\operatorname{tr}(R_jU)=\sum_i\psi_i(R_jg_i)\to\sum_i\psi_i(g_i)$
+by dominated convergence. In our representation all terms of the first
+sum have trace zero by disjointness. The second sum contributes
+$-\sum_{I\in\PP_0}\mu(I)=-1$.
+\end{proof}
+
+% ========================================================================
+% A3    Banach space isomorphisms and lattice preduals
+\clearpage
+\answer{A3}{sec:preduals}{Banach space isomorphisms and lattice preduals}
+
+We work over the real scalars. Suppose a Banach lattice is isometric, as a Banach space,
+to a dual space. Must it be isomorphic, as a Banach space, to the dual of some Banach
+lattice? Garc\'ia-S\'anchez and Tradacete discuss the question of lattice preduals in the
+introduction to \cite[p.~2]{GST}. The separable case is affirmative by Talagrand's theorem
+\cite{Tal}, since separable duals have the Radon--Nikod\'ym property. We give a negative
+answer in general, allowing the isomorphism in the conclusion to change both the norm and
+the order.
+
+\begin{theorem}\label{pre:theorem}
+There is a nonseparable real Banach lattice $X$, linearly isometric to the dual of a
+Banach space, such that no bounded linear bijection with bounded inverse exists from $X$
+onto $Y^*$ for any real Banach lattice $Y$.
+\end{theorem}
+
+The proof uses a family of copies of a single space $E=F^*$. For each of a collection of
+positive functions $h\in F$, we want to control the seminorm $p_h(x)=|x|(h)$ on one copy
+of $E$. An arbitrary change of norm or order on just one copy gives us no such control. We
+use a coloring of pairs of indices to make the following comparison possible. On some sets
+of $n$ indices the norm dominates the $\ell^3$ sum of the seminorms $p_h$. On other sets
+it equals the $\ell^4$ sum of the original norms. The ratio $n^{1/12}$ can exceed any
+fixed isomorphism constant.
+
+We use the comparison twice. First we isolate a copy which is a band in the proposed dual
+lattice and on which the transported band projections are dominated in the original order.
+Then we control weak-star limits on that same copy. The two conclusions together
+contradict a property of the extreme points of the positive unit ball of $E$.
+
+\subsection{The space used in each coordinate}
+
+Write $\mathbb N=\{1,2,\ldots\}$, let $\Delta=\{0,1\}^{\mathbb N}$, and form the disjoint topological union
+\[
+ K_0=(\mathbb N\cup\{\infty\})\ \sqcup\ \Delta .
+\]
+Here the first summand is the one-point compactification of $\mathbb N$. Put $I=[0,1]$ and
+$K=K_0^I$ with the product topology. Both $K_0$ and $K$ are compact Hausdorff.
+
+In this subsection $i,j$ index the coordinates of $K$. For $m\ge1$, form the finite set
+$G_m=\{1,\ldots,m\}\sqcup\{0,1\}^m$. For a finite subset $J$ of $I$, extend a real
+function on $G_m^J$ to a continuous function on $K$ by ignoring the coordinates outside
+$J$ and using the following rule in each coordinate of $J$.
+
+\begin{itemize}
+\item An integer at most $m$ stays fixed.
+\item An element of $\Delta$ is replaced by its first $m$ bits.
+\item An integer greater than $m$, or $\infty$, is replaced by a uniformly distributed word of length $m$.
+\end{itemize}
+
+The choices are independent, and the extension is the expectation of the function on the
+resulting finite grid. The extension is constant on the pieces of a finite clopen
+partition. Denote the resulting space by $F_{J,m}$. Every grid value occurs without
+averaging at some point of $K$, so this identifies the finite $\ell^\infty$ space
+isometrically and in order with $F_{J,m}$. The lattice operations here are those on the
+grid.
+
+These subspaces increase when $J$ or $m$ increases. For $n\ge m$, pass from the finer grid
+to the coarser one by keeping the first $m$ bits of each word and averaging newly admitted
+integers over all $m$-bit words. A uniform $n$-bit word has uniform $m$-bit prefix, so
+extending in two steps gives the original extension. Put
+\[
+ F=\overline{\bigcup_{J,m}F_{J,m}}\subset C(K),\qquad E=F^* .
+\]
+We use the supremum norm on $F$ and the dual order on $E$ coming from pointwise positivity
+on $F$. Let $H$ consist of all functions $0\le h\le\mathbf1$ in the union of the finite
+stages. It includes the constant $\mathbf1$. Positive functions in $F$ are uniformly
+approximable by positive stage functions, by adding small positive constants to
+approximants. Thus $H$ determines the order of $E$.
+
+\begin{claim}\label[claim]{pre:order}
+The space $E$ is a Banach lattice with $\|x\|=|x|(\mathbf1)$. For $h\in H$, the seminorm
+$p_h(x)=|x|(h)$ is lower semicontinuous for $\sigma(E,F)$.
+\end{claim}
+\begin{proof}
+Index the stages by $\lambda=(J,m)$, ordered by inclusion in the first variable and the
+usual order in the second. Write $x_\lambda=x|_{F_\lambda}$ and
+$R_{\gamma\lambda}:F_\gamma^*\to F_\lambda^*$ for restriction when $\gamma\ge\lambda$.
+Each finite dual is an $\ell^1$ space. The restrictions are positive and preserve the
+value at $\mathbf1$. For fixed $\lambda$ the net $R_{\gamma\lambda}|x_\gamma|$ is
+increasing, by positivity of restriction, and its norms are $\|x_\gamma\|\le\|x\|$. It has
+a norm limit in the finite-dimensional space $F_\lambda^*$. These limits agree under
+restriction by passing to common tails. Their common bound $\|x\|$ gives a bounded
+functional on the union of the stages, which extends to $z\in E$.
+
+Clearly $z\ge\pm x$. If $w\ge\pm x$, then $w_\gamma\ge|x_\gamma|$ at each stage.
+Restricting and taking limits gives $w\ge z$. Hence $z=|x|$ and
+$|x|(\mathbf1)=\lim_\gamma\|x_\gamma\|=\|x\|$ by density. This also proves monotonicity of
+the norm. In particular the norm is additive on positives, so $E$ is an AL-space. For
+$h\in H\cap F_\lambda$ we have $p_h(x)=\sup_{\gamma\ge\lambda}|x_\gamma|(h)$, a supremum
+of weak-star continuous functions.
+\end{proof}
+
+\begin{claim}\label[claim]{pre:atoms}
+The positive atoms of norm one in $E$ are precisely the evaluations $\delta_s$ at
+$s\in(\mathbb N\sqcup\Delta)^I$, with distinct points giving distinct evaluations.
+\end{claim}
+\begin{proof}
+Recall that a positive nonzero vector $a$ is an atom if $[0,a]$ consists of multiples of
+$a$. In an AL-space the norm-one atoms are exactly the nonzero extreme points of the
+positive unit ball. Indeed, a splitting into two nonproportional positive parts gives a
+convex decomposition after normalization, and the converse follows from the definition.
+
+The positive unit ball of $E$ is the weak-star closed convex hull of the compact set
+$\{0\}\cup\{\delta_s:s\in K\}$. Both have support function $f\mapsto\max(0,\max_K f)$ on
+$F$. By Milman's converse to the Krein--Milman theorem every extreme point belongs to the
+generating set. If $s_i=\infty$, evaluation at $s$ is the average of the two states
+obtained by replacing coordinate $i$ by a fair infinite bit sequence conditioned to start
+with zero or one, respectively. The identity holds on all stages and hence on $F$. The
+states differ on the test for the first bit, so $\delta_s$ is not extreme.
+
+If no coordinate is infinite, then on a cofinal family of stages every integer in the
+selected coordinates is at most $m$. The restriction is a point mass on the grid, an
+extreme point of its positive dual ball. Any midpoint decomposition is therefore trivial
+on a cofinal family and hence on $F$. The grid functions separate the indicated points.
+\end{proof}
+
+We fix a positive functional $b\in E$ of norm one by taking expectations on the stages
+under independent integer coordinates with probabilities $2^{-k}$ at $k\in\mathbb N$. Only
+finite product laws are needed for this definition. For distinct $i_1,\ldots,i_l\in I$ and
+$k\in\mathbb N$, the following function belongs to $H$ and has the expectation shown
+below.
+\begin{equation}\label{pd:eq:1}
+ h_l(s)=1-\prod_{j=1}^l(1-\mathbf1_{\{s_{i_j}=k\}}),\qquad b(h_l)=1-(1-2^{-k})^l .
+\end{equation}
+Indeed, use $m\ge k$. At a tail value, the test for equality with $k$ vanishes under the averaging rule.
+
+\subsection{A coloring and a norm}
+
+Choose a regular cardinal $\lambda>\max(\aleph_1,|E|,|H|)$, and let $\kappa=\lambda^+$. We
+use Shelah's strong coloring theorem in the form
+$\mathrm{Pr}_0(\kappa,\kappa,\kappa,\omega)$. See \cite[Definition~1 and Section~4,
+Corollary~(a)]{Shelah} and the explicit statement in \cite[Theorem~2, p.~4269]{SS}.
+
+After mapping the colors onto $H\cup\{\star\}$, where $\star$ is a new symbol, we obtain a
+coloring $c$ of the unordered pairs of ordinals below $\kappa$ with this property. Given
+$\kappa$ pairwise disjoint sets of the same positive finite size $r$, list each in
+increasing order. Given any $r$ by $r$ matrix of colors, there are two sets in the family
+such that the colors between their enumerations are exactly the prescribed matrix.
+
+Call a finite set an $h$-clique if all its pairs have color $h$. We use two consequences for every positive integer $n$.
+
+\begin{itemize}
+\item From any set of size $\kappa$ we can choose an $n$-element clique of any prescribed color.
+\item From any family of $\kappa$ pairwise disjoint ordered pairs $(i,j)$ with $i\ne j$ we
+can choose $n$ pairs whose first entries form a $\star$-clique and whose second entries
+form a $\mathbf1$-clique.
+\end{itemize}
+
+To prove the second assertion, start with single pairs and repeatedly double the size of a
+group of pairs. Given $\kappa$ disjoint groups of size $2^r$ having the required colors
+inside each group, thin to $\kappa$ groups whose increasing enumerations have the same
+pattern of first and second entries. Prescribe color $\star$ across first entries and
+$\mathbf1$ across second entries, with the remaining colors arbitrary. The theorem
+combines two groups into one of size $2^{r+1}$. Repeat $\kappa$ times on unused groups,
+since at any earlier step fewer than $\kappa$ groups have been used. Truncation gives the
+desired size. The first assertion follows identically starting with singletons.
+
+For an array $x=(x_i)_{i<\kappa}$ in $E$ define
+\begin{equation}\label{pd:eq:2}
+ \|x\|_X=\sup_{\mathcal A}
+ \left(\sum_{(A,h)\in\mathcal A}
+       \left(\sum_{i\in A}p_h(x_i)^3\right)^{4/3}\right)^{1/4}.
+\end{equation}
+Here $\mathcal A$ runs over finite families of nonempty pairwise disjoint finite sets $A$,
+each labeled by $h\in H$ for which $A$ is an $h$-clique. Singletons may always be labeled
+$\mathbf1$. The color $\star$ is never an allowed label. Let $X$ consist of all arrays of
+finite norm with coordinate order. For $i<\kappa$, write $\iota_i:E\to X$ for inclusion in
+coordinate $i$ and $\pi_i:X\to E$ for evaluation there. Each $\iota_i$ is isometric since
+$p_{\mathbf1}(x_i)=\|x_i\|$. Distinct copies of any fixed unit vector are at distance at
+least one, so $X$ is nonseparable.
+
+The triangle inequality follows by two applications of Minkowski's inequality. Coordinate
+restriction is contractive. For a finite array,
+\begin{equation}\label{pd:eq:3}
+ \left(\sum_i\|x_i\|^4\right)^{1/4}\le\|x\|_X
+ \le\left(\sum_i\|x_i\|^3\right)^{1/3}.
+\end{equation}
+For vectors $v_1,\ldots,v_n$ of disjoint coordinate supports, joining almost norming families on their supports gives
+\begin{equation}\label{pd:eq:4}
+ \left\|\sum_{j=1}^n v_j\right\|_X^4\ge\sum_{j=1}^n\|v_j\|_X^4 .
+\end{equation}
+Every element of $X$ is a norm limit of finite restrictions. Otherwise one could choose
+successively disjoint finite restrictions with norms bounded away from zero, contradicting
+\eqref{pd:eq:4}. Completeness follows by taking coordinatewise norm limits of a Cauchy
+sequence and testing each finite family in \eqref{pd:eq:2}. Thus $X$ is a Banach lattice.
+
+Moreover, $X$ is isometrically a dual Banach space. By \Cref{pre:order} its ball is a closed subset
+of the product of the weak-star compact balls of $E$, hence compact. Let $G\subset X^*$ be
+the norm-closed span of the coordinate functionals $x\mapsto x_i(f)$ with $f\in F$. They
+separate points, and their closed span acts continuously on this compact ball by uniform
+approximation. The image of the ball in $G^*$ is weak-star compact, convex and balanced,
+with polar exactly the unit ball of $G$. The bipolar theorem therefore gives a surjective
+isometry $X\to G^*$.
+
+We record the two estimates responsible for the choice of norm. On a $\star$-clique the
+norm is exactly the $\ell^4$ norm of the coordinate norms. On an $h$-clique $A$ of size
+$n$, for an array supported there with $\|x_i\|\le M$ and $p_h(x_i)\le a$, we have
+\begin{equation}\label{pd:eq:5}
+ \left(\sum_{i\in A}p_h(x_i)^3\right)^{1/3}
+ \le\|x\|_X\le\left(n^{4/3}a^4+nM^4\right)^{1/4}.
+\end{equation}
+For the upper bound cut each test set down to the support. Every remaining nonsingleton
+must have label $h$, and the sum of the $4/3$ powers of their sizes is at most $n^{4/3}$.
+Singletons give the other term. The lower bound holds even in the presence of other
+coordinates.
+
+\subsection{Finding coordinate bands without assuming any order preservation}
+
+Suppose there is a Banach lattice $Y$ and a surjective linear isomorphism $T:X\to Y^*$.
+Write $D=\|T\|\|T^{-1}\|$. Put $A_i=T\iota_i:E\to Y^*$ and $V_i=A_i E$. We call a set of
+indices small if it has size less than $\kappa$. Such a set has size at most $\lambda$, so
+a union of at most $\lambda$ small sets is small.
+
+For independent symmetric signs, the following inequality holds in any Banach lattice.
+\begin{equation}\label{pd:eq:6}
+ \mathbb E\left|\sum_{j=1}^n\varepsilon_j v_j\right|
+ \ge \frac{1}{\sqrt{3n}}\sum_{j=1}^n |v_j|.
+\end{equation}
+In the scalar case the fourth moment of the sum is at most three times the square of its
+second moment. Interpolation between the first and fourth moments gives the bound by the
+Euclidean norm divided by $\sqrt3$, and Cauchy--Schwarz gives \eqref{pd:eq:6}. By Kakutani's
+representation theorem for AM-spaces with unit, the lattice inequality follows pointwise
+in the $C(L)$ representation of the principal ideal generated by $\sum_j|v_j|$, with its
+order-unit norm.
+
+We recall that a dual Banach lattice is Dedekind complete. In particular, every band has a
+band projection. A band projection and its complement preserve disjointness and have norm
+at most one. We will need two countability facts.
+
+\begin{claim}\label[claim]{pre:order-continuity}
+Every disjoint sequence in $[0,z]\subset Y^*$ for $z\ge0$ converges to zero in norm.
+\end{claim}
+\begin{proof}
+Let $u_n$ be such a sequence and put $v_n=T^{-1}u_n$. Every finite signed sum of the $v_n$
+has norm bounded by $\|T^{-1}\|\|z\|$, since the modulus of the corresponding sum of $u_n$
+is at most $z$. For each $i$ we have $\|\pi_i v_n\|\to0$. Otherwise apply \eqref{pd:eq:6} in
+$E$ to arbitrarily many terms of norm at least some $\varepsilon>0$ and evaluate at
+$\mathbf1$. This gives a lower bound $\varepsilon\sqrt{n/3}$ for the expected norm of a
+sum of $n$ such terms.
+
+If a subsequence of $v_n$ had norms bounded below by $\eta>0$, approximate a further
+subsequence by vectors with disjoint finite coordinate supports and errors less than $\eta
+2^{-j-2}$ at step $j$. This is possible since the restriction to the union of the
+preceding finite supports tends to zero, and finite restrictions approximate every vector.
+Now \eqref{pd:eq:4} makes partial sums of the approximating vectors unbounded. Since the
+errors are summable, this contradicts boundedness of the partial sums of the chosen
+subsequence.
+\end{proof}
+
+\begin{claim}\label[claim]{pre:few}
+Each $V_i$ is disjoint from all but a small set of the other $V_j$. Two subspaces are
+disjoint here if every vector in one is disjoint from every vector in the other.
+\end{claim}
+\begin{proof}
+First fix $y\in Y_+$. At most countably many $i$ have $|A_i x|(y)>0$ for some $x\in E$.
+Otherwise there are arbitrarily many distinct indices with unit vectors $x_i$ giving
+values above a common $\varepsilon>0$. By \eqref{pd:eq:6} evaluated at $y$, and then
+\eqref{pd:eq:3},
+\[
+ \varepsilon\sqrt{n/3}\le
+ \|y\|\,\mathbb E\left\|\sum_i\varepsilon_i A_i x_i\right\|
+ \le \|y\|\|T\| n^{1/3},
+\]
+a contradiction.
+
+For each $z\in Y^*_+$ there are countably many $y_j\in Y_+$ detecting every nonzero vector
+in $[0,z]$, meaning that some $y_j$ takes a strictly positive value on it. Here is a
+direct construction. For $y\in Y_+$ the null ideal
+\[
+ N_y=\{u\in Y^*: |u|(y)=0\}
+\]
+is a band, since increasing order-bounded nets of positive functionals have pointwise
+suprema on $Y_+$. Start with $z_0=z$. While $z_{j-1}\ne0$ choose $y_j\in Y_+$ of norm one
+with $z_{j-1}(y_j)>\|z_{j-1}\|/2$ and let $z_j$ be the projection of $z_{j-1}$ onto
+$N_{y_j}$. The differences $z_{j-1}-z_j$ are disjoint in $[0,z]$ and have norms at least
+$\|z_{j-1}\|/2$. \Cref{pre:order-continuity} implies $\|z_j\|\to0$ if the process continues. Any vector in
+$[0,z]$ missed by all these tests is bounded by every $z_j$ and hence is zero.
+
+Apply this to $z=|A_i x|$ for each $x\in E$. If $|A_j v|\wedge z>0$, some detecting $y_k$
+satisfies $|A_j v|(y_k)>0$. By the first paragraph there are only countably many possible
+$j$ for each fixed $x$. Taking the union over $x\in E$ proves the claim.
+\end{proof}
+
+Join distinct indices when their subspaces are not disjoint. Each connected component has
+size at most $\lambda$ by \Cref{pre:few}, since paths are finite. For a component $C$, let $X_C$
+be the subspace supported on $C$. The spaces $TX_C$ and $TX_{\kappa\setminus C}$ are
+disjoint by finite approximation and continuity of the lattice operations. They sum to
+$Y^*$, so they are complementary bands. Indeed each is the disjoint complement of the
+other, as is seen by decomposing any element into its two disjoint parts.
+
+\begin{claim}\label[claim]{pre:band}
+Outside a small set of indices, $V_i$ itself is a band.
+\end{claim}
+\begin{proof}
+Suppose there are $\kappa$ nonsingleton components. We first show that in each such
+component some band projection has a nonzero off-diagonal entry.
+
+If every band projection supported on a component preserves each $V_i$ there, each $V_i$
+is an ideal. In fact, for $v\in V_i$, the elements of $[-|v|,|v|]$ are norm limits of
+linear combinations of band projections applied to $v$. To see this, first obtain $|v|$ by
+taking the difference of the projections of $v$ onto the bands of $v^+$ and $v^-$. For
+$0\le u\le |v|$, use the projections onto the bands generated by $(u-k|v|/n)^+$ for $1\le
+k<n$. Their successive differences, with endpoints the identity and zero, give a step
+approximation with error bounded by $|v|/n$ in order. The estimate is proved in \Cref{pre:recover}. This proves the ideal property since $V_i$ is norm closed.
+
+Distinct $V_i$ and $V_j$ have zero intersection by injectivity of $T$. If both are ideals
+then $|u|\wedge|v|$ lies in this intersection whenever $u\in V_i$ and $v\in V_j$, so they
+are lattice disjoint. Thus a nonsingleton component admits a band projection $P_C$,
+distinct indices $i_C,j_C$ in it and a unit $x_C\in E$ with
+\[
+ \|\pi_{j_C}T^{-1}P_C A_{i_C}x_C\|>0 .
+\]
+
+On $\kappa$ components we may assume a common lower bound $\varepsilon>0$. Select $n$
+pairs by the second coloring property. Sum the corresponding $P_C$ to make a single band
+projection $P$ of norm at most one. The input $\sum_C\iota_{i_C}x_C$ has norm $n^{1/4}$
+since the sources form a $\star$-clique. For each selected component, $P_C$ vanishes on
+all the other selected components. Since the targets form a $\mathbf1$-clique, the output
+under $T^{-1}PT$ has norm at least $\varepsilon n^{1/3}$. This contradicts $\varepsilon
+n^{1/3}\le D n^{1/4}$ for large $n$. The union of the nonsingleton components is therefore
+small, proving \Cref{pre:band}.
+\end{proof}
+
+\subsection{Three consequences of the coloring}
+
+We now work with the singleton components. The corresponding bands $V_i$ are pairwise
+disjoint, and a band projection of one of them extends by zero on its disjoint complement.
+
+\smallskip\noindent\textbf{Band projections.} Outside a small set we have
+\begin{equation}\label{pd:eq:7}
+ |A_i^{-1} P A_i x|\le D |x|
+ \quad (x\in E,\ P\text{ a band projection on } V_i).
+\end{equation}
+If \eqref{pd:eq:7} fails, the order-determining property of $H$ gives a witness $h\in H$ to a
+strict failure after evaluation at $h$. If there are $\kappa$ indices at which
+\eqref{pd:eq:7} fails, we can choose a common $h$, a common unit vector $x$ and a common
+margin $\varepsilon>0$ on $\kappa$ of them, since $|H|,|E|\le\lambda$. The projections
+$P_i$ can vary with $i$. On an $n$-element $h$-clique among these indices, sum the
+extended projections. Apply $T^{-1}(\sum_i P_i)T$ to $\sum_i\iota_i x$. By \eqref{pd:eq:5},
+with $a=p_h(x)$,
+\[
+ n^{1/3}(Da+\varepsilon)
+ \le D\left(n^{4/3}a^4+n\right)^{1/4}.
+\]
+Division by $n^{1/3}$ and passage to the limit give a contradiction.
+
+\smallskip\noindent\textbf{Weak-star closure.} Write $W_i$ for the weak-star closure of
+$A_i B_E$ in $Y^*$. We claim that $W_i\subset V_i$ outside a small set. For any finite
+choice of distinct indices, $w_i\in W_i$, and signs $\varepsilon_i$,
+\begin{equation}\label{pd:eq:8}
+ \left\|\sum_i\varepsilon_i w_i\right\|
+ \le \|T\|\sup_{x_i\in B_E}\left\|\sum_i\iota_i x_i\right\|_X.
+\end{equation}
+This follows by taking the product of the finitely many approximating nets and using
+weak-star lower semicontinuity of the norm on $Y^*$.
+
+Fix a target $j$. Only a small set of $i$ can have $\pi_j T^{-1}W_i\ne\{0\}$. Indeed, $E$
+has a norming family in $B_{E^*}$ of cardinality at most $\lambda$, obtained by choosing
+one norming functional per unit vector. Otherwise a common functional and a common
+positive margin would give $f(\pi_j T^{-1}w_i)>\varepsilon$ for arbitrarily many distinct
+$i$. Summing and using \eqref{pd:eq:8} and \eqref{pd:eq:3} gives $n\varepsilon\le D n^{1/3}$.
+
+If there are $\kappa$ indices with points in $W_i$ outside $V_i$, choose $\kappa$ pairwise
+disjoint ordered pairs $(i,j_i)$ and $w_i\in W_i$ with $\|\pi_{j_i}T^{-1}w_i\|>0$ and
+$j_i\ne i$. At each step exclude the previously used indices and all sources that can
+reach a previously used target or source. Only a small set is excluded by the preceding
+paragraph. Thin to a common lower bound $\varepsilon>0$ and select $n$ pairs with
+$\star$-colored sources and $\mathbf1$-colored targets.
+
+Put $v=\sum_i\varepsilon_i T^{-1}w_i$ with independent symmetric signs. By \eqref{pd:eq:8},
+$\|v\|_X\le D n^{1/4}$. On the other hand $\mathbb E\|\pi_{j_i}v\|\ge\|\mathbb
+E(\varepsilon_i\pi_{j_i}v)\|>\varepsilon$. Thus
+\[
+ D n^{1/4}\ge\mathbb E\|v\|_X
+ \ge\left(\sum_i(\mathbb E\|\pi_{j_i}v\|)^3\right)^{1/3}
+ \ge \varepsilon n^{1/3}.
+\]
+This proves $W_i\subset V_i$ outside a small set. For each of these remaining indices,
+$V_i$ is weak-star closed by the Krein--\v Smulian theorem. Indeed, the closure of its
+intersection with the unit ball lies in $\|T^{-1}\|W_i$ and also in that ball.
+
+\smallskip\noindent\textbf{Weak-star limits.} Outside one more small set we have,
+simultaneously for $h\in H$ and all bounded nets in $E$,
+\begin{equation}\label{pd:eq:9}
+ A_i x_\alpha\longrightarrow A_i x\ \text{weak-star}
+ \quad\Longrightarrow\quad p_h(x)\le D\liminf_\alpha p_h(x_\alpha).
+\end{equation}
+Otherwise at $\kappa$ indices choose a common $h$, a common norm bound $M$, and common
+positive rationals $a,\varepsilon$ with nets satisfying $p_h(x_{i,\alpha})\le a$
+throughout and $p_h(x_i)>Da+\varepsilon$ at the limits. This is possible by first choosing
+a strict threshold above each liminf and passing to a subnet. On $n$ of these indices
+forming an $h$-clique, sum the images of the nets over the product directed set. Weak-star
+lower semicontinuity in $Y^*$ and \eqref{pd:eq:5} give
+\[
+ n^{1/3}(Da+\varepsilon)\le
+ D\left(n^{4/3}a^4+nM^4\right)^{1/4}.
+\]
+This is impossible for large $n$. We fix a single index satisfying all the conclusions, and write $A=A_i$, $V=V_i$.
+
+\subsection{Recovering a lattice isomorphism on the selected coordinate}\label{pre:recover}
+
+Put $R=A^{-1}:V\to E$. If $u,v\in V$ are disjoint, take the projection onto the band of $|u|$ in $V$. By \eqref{pd:eq:7} we have
+\[
+ |Ru|\le D|Ru+tRv|\qquad(t\in\mathbb R).
+\]
+In the $C(L)$ representation of the principal ideal of $|Ru|+|Rv|$, at any point where
+$Rv$ is nonzero choose $t$ to make the right side zero there. Thus $Ru$ and $Rv$ are
+disjoint.
+
+We give the details of passing from this disjointness preserving map to a lattice
+isomorphism. For $u,v\ge0$ in $V$, set $w=u+v$. For $n\ge2$ let $P_0$ be the identity and
+$P_n=0$. For $1\le k<n$, let $P_k$ project onto the band generated by $(u-kw/n)^+$. These
+projections decrease and $Q_k=P_k-P_{k+1}$ for $0\le k<n$ are pairwise disjoint band
+projections summing to the identity. We have
+\[
+ \frac{k}{n}Q_kw\le Q_ku\le\frac{k+1}{n}Q_kw .
+\]
+Indeed $P_k$ annihilates the negative part of $u-kw/n$ and the complement of $P_{k+1}$
+annihilates the positive part of $u-(k+1)w/n$. The endpoint inequalities follow from $0\le
+u\le w$.
+
+Thus $u_n=\sum_{k=0}^{n-1}(k/n)Q_kw$ satisfies $0\le u-u_n\le w/n$. The vectors $RQ_kw$
+are disjoint, so $|Ru_n|+|R(w-u_n)|=|Rw|$. Passage to the limit gives additivity of
+$u\mapsto |Ru|$ on $V_+$. Its linear extension $L:V\to E$ satisfies
+\[
+ |Lu|=L|u|=|Ru|\qquad(u\in V)
+\]
+by disjointness of $Ru^+$ and $Ru^-$. Consequently $L$ is bounded and bounded below. For
+$x\ge0$ take $u$ with $Ru=x$ to get $L|u|=x$. Thus $L$ is a surjective lattice
+isomorphism.
+
+Let $U=L^{-1}:E\to V\subset Y^*$ and give $E$ the topology $\tau$ induced by $U$ from the
+weak-star topology of $Y^*$. If $x_\alpha\to x$ in $\tau$ and the net is norm bounded,
+apply \eqref{pd:eq:9} to $R U x_\alpha$ and $R U x$. Since $|R U x|=|x|$, this gives
+\begin{equation}\label{pd:eq:10}
+ p_h(x)\le D\liminf_\alpha p_h(x_\alpha)
+ \qquad(h\in H).
+\end{equation}
+This step does not require any sign change to be weak-star continuous.
+
+\subsection{The compact set of atoms}
+
+For $y\in Y$ define $Jy\in E^*$ by $(Jy)(x)=(Ux)(y)$. Taking the supremum over both unit
+balls in this identity gives $\|J\|=\|U\|$. Since $U$ is a lattice isomorphism onto an
+ideal, $J$ is a lattice homomorphism. Indeed, for $x\ge0$,
+\[
+ |Jy|(x)=\sup_{|v|\le x}(Uv)(y)
+ =\sup_{|a|\le Ux} a(y)=(Ux)(|y|)=(J|y|)(x).
+\]
+Here $U[-x,x]=[-Ux,Ux]$, and the final supremum is the dual modulus formula, or follows by
+Hahn--Banach with the seminorm $y'\mapsto (Ux)(|y'|)$.
+
+The space $E^{**}$ is an AL-space. To see this, $\omega(x)=x(\mathbf1)$ is an order unit
+in $E^*$ with unit ball $[-\omega,\omega]$, by \Cref{pre:order}. Hence positive members of $E^{**}$
+have norm given by evaluation at $\omega$. In particular the extreme points of its
+positive unit ball are zero and the positive atoms of norm one.
+
+We recall why the positive atoms in a dual Banach lattice are exactly the nonzero scalar
+lattice homomorphisms on the predual. If $a$ is such a homomorphism and $0\le d\le a$,
+then $|d(y)|\le a(|y|)=|a(y)|$, so $d$ vanishes on $\ker a$. Conversely, if $a$ takes
+strictly positive values on disjoint $u,v\ge0$, extend the functional $\alpha u+\beta
+v\mapsto\alpha a(u)$ from their span by Hahn--Banach under the sublinear bound $y\mapsto
+a(y^+)$. The extension lies between zero and $a$ but is not a multiple of $a$. Applying
+this to $y^+,y^-$ shows that an atom satisfies $a(|y|)=|a(y)|$.
+
+Write $B$ for the positive unit ball of $E^{**}$ and $M=\|U\|\|U^{-1}\|$. Since
+$J^*:E^{**}\to Y^*$ is weak-star continuous and agrees with $U$ on $E$, Goldstine's
+theorem and weak-star closedness of $V$ give $J^*(E^{**})\subset V$. Furthermore $J^*$
+sends each extreme point of $B$ to zero or a positive atom of $Y^*$, by composition with
+the lattice homomorphism $J$.
+
+Consider
+\[
+ C=U^{-1}\big(V\cap\|U\| B_{Y^*}^+\big),\qquad
+ D_0=\{0\}\cup\{x\in C:x\text{ is an atom of }E\},
+\]
+where $B_{Y^*}^+$ denotes the positive part of the unit ball. Then $C$ is $\tau$-compact
+and $\|x\|\le M$ on $C$. Since $V$ is an ideal, its atoms are precisely the atoms of $Y^*$
+lying in $V$. The lattice homomorphism equations are weak-star closed, so $D_0$ is compact
+as well.
+
+We have $\|J^*\|=\|U\|$, so $U^{-1}J^*$ maps $B$ into $C$ and its extreme points into
+$D_0$. The canonical image of $b$ in $E^{**}$ belongs to $B$. By Krein--Milman and the
+continuous map $U^{-1}J^*$ from $B$ to $(C,\tau)$, the point $b$ lies in the $\tau$-closed
+convex hull of $D_0$. Hence there is a Radon probability $\rho$ on $D_0$ with barycenter
+$b$ for this topology. Indeed, take a net of finite convex combinations converging to $b$
+and a weak-star convergent subnet of the corresponding probabilities in $C(D_0)^*$. Its
+limit satisfies
+\begin{equation}\label{pd:eq:11}
+ (Ub)(y)=\int_{D_0}(Ux)(y)\,d\rho(x)\qquad (y\in Y).
+\end{equation}
+
+\subsection{The contradiction from a missing integer}
+
+By \Cref{pre:atoms} each point of $D_0$ other than zero is $x=t\delta_s$ with $0<t\le M$ and
+$s\in(\mathbb N\sqcup\Delta)^I$. For each $i\in I$ we show that the map on
+$D_0\setminus\{0\}$ recording $s_i$, with the entire Cantor component recorded as one
+symbol, is continuous into the discrete space $\mathbb N\sqcup\{\diamond\}$.
+
+If $s_i=k\in\mathbb N$, use $h=\mathbf1_{\{s_i=k\}}\in H$. By \eqref{pd:eq:10}, a net with a
+different symbol cannot converge to $x$, since its $p_h$ values vanish and $p_h(x)=t$. If
+$s_i\in\Delta$, choose $m$ so large that $DM2^{-m}<t$. At the single-coordinate stage of
+depth $m$, take the test equal to one at the word given by the first $m$ bits of $s_i$,
+and zero on the rest of the grid. Its extension equals one at $s$ and is at most $2^{-m}$
+on all integer values of that coordinate. By \eqref{pd:eq:10}, no net of points with integer
+labels there can converge to $x$. This proves the asserted continuity. This is why the
+averaging rule uses words of increasing length. Whatever the distortion $D$, one can make
+$DM2^{-m}$ smaller than the mass of the prospective limit atom.
+
+By inner regularity choose a compact set $A_0\subset D_0\setminus\{0\}$ such that
+\[
+ \rho\big(D_0\setminus(A_0\cup\{0\})\big)<1/(2M).
+\]
+Only finitely many integers occur at each coordinate on $A_0$. Choose a missing integer at
+every coordinate. Uncountability of $I$ gives distinct $i_1,i_2,\ldots$ with a common
+missing integer $k$. For these choices the functions $h_l$ of \eqref{pd:eq:1} vanish at all
+the labels represented in $A_0$. In particular $p_{h_l}$ vanishes on $A_0\cup\{0\}$.
+
+For clarity, \eqref{pd:eq:11} only tests against $Y$, and we have no reason to assume $h_l$
+belongs to this predual. Instead let $a$ be the barycenter of the restriction of $\rho$ to
+$A_0$, placing the remaining mass at zero. This is a $\tau$-limit of finite convex
+combinations of points in $A_0\cup\{0\}$. Indeed, integrate the evaluations in
+\eqref{pd:eq:11} over $A_0$ to obtain a member of $Y^*$ in the weak-star closed convex hull
+of $U(A_0)\cup\{0\}$, by separation, and apply $U^{-1}$. The approximants belong to $C$,
+so \eqref{pd:eq:10} implies $p_{h_l}(a)=0$ for every $l$. On the other hand, \eqref{pd:eq:11}
+gives
+\[
+ \|b-a\|\le \|U^{-1}\|\,\|U\|\,\rho\big(D_0\setminus(A_0\cup\{0\})\big)<\tfrac12.
+\]
+This contradicts
+\[
+ 1-(1-2^{-k})^l=b(h_l)=(b-a)(h_l)\le\|b-a\| \qquad(l\ge1).
+\]
+Thus no such linear isomorphism $T$ exists, proving \Cref{pre:theorem}. \qed
+
+\clearpage
+\phantomsection\label{refs}
+\makeatletter\def\toclevel@section{0}\makeatother
+\markboth{References}{References}
+\begin{thebibliography}{99}
+\footnotesize\raggedright
+\setlength{\itemsep}{1.8pt}
+
+\bibitem{NP} A. Acuaviva, \emph{The class of Banach lattices is not primary}, Forum Math. Sigma \textbf{14} (2026), e41. \href{https://doi.org/10.1017/fms.2026.10181}{Published article}, \arxiv{2508.21018}.
+\bibitem{AB} D. E. Alspach and Y. Benyamini, \href{https://doi.org/10.1007/BF02787222}{\emph{A geometrical property of $C(K)$ spaces}}, Israel J. Math. \textbf{64} (1988), 179--194.
+\bibitem{AGLRT} A. Avil\'es, A. J. Guirao, S. Lajara, J. Rodr\'iguez and P. Tradacete, \href{https://doi.org/10.4064/sm8513-5-2016}{\emph{Weakly compactly generated Banach lattices}}, Studia Math. \textbf{234} (2016), 165--183. \arxiv{1512.08628}.
+\bibitem{AMRT} A. Avil\'es, G. Mart\'inez-Cervantes, A. Rueda Zoca and P. Tradacete, \emph{Linear versus lattice embeddings between Banach lattices}, \arxiv{2109.00832}, Theorem A.
+\bibitem{ART} A. Avil\'es, J. Rodr\'iguez and P. Tradacete, \emph{The free Banach lattice generated by a Banach space}, J. Funct. Anal. \textbf{274} (2018), 2955--2977. \paper{1706.08147}{16}{Section~5}, \arxiv{1706.08147}.
+\bibitem{ATV} A. Avil\'es, P. Tradacete and I. Villanueva, \emph{The free Banach lattices generated by $\ell_p$ and $c_0$}, Rev. Mat. Complut. \textbf{32} (2019), 353--364. \paper{1806.02553}{7}{Theorem~7 in the preprint}, \arxiv{1806.02553}.
+\bibitem{BVL} A.~V.~Bukhvalov, A.~I.~Veksler, and G.~Ya.~Lozanovskii, \href{https://www.mathnet.ru/eng/rm4045}{\emph{Banach lattices -- some Banach aspects of their theory}}, Russian Math. Surveys \textbf{34} (1979), no.~2, 159--212.
+\bibitem{H} D. de Hevia, G. Mart\'inez-Cervantes, A. Salguero-Alarc\'on and P. Tradacete, \emph{A negative solution to the complemented subspace problem in Banach lattices}, \arxiv{2310.02196v2}.
+\bibitem{DT} D. de Hevia and P. Tradacete, \emph{Complemented subspaces of Banach lattices}, \arxiv{2505.24084v2}.
+\bibitem{FMZ} M. Fabian, V. Montesinos and V. Zizler, \href{https://personales.upv.es/vmontesi/data/articulos/2005/markuOK.pdf\#page=4}{\emph{Biorthogonal systems in weakly Lindel\"of spaces}}, Section 1.
+\bibitem{GST} E.~Garc\'ia-S\'anchez and P.~Tradacete, \href{https://arxiv.org/pdf/2210.09225\#page=2}{\emph{Free dual spaces and free Banach lattices}}, J. Math. Anal. Appl. \textbf{532} (2024), no.~2, Paper No.~127931.
+\bibitem{G} W. T. Gowers, \emph{A solution to Banach's hyperplane problem}, Bull. London Math. Soc. \textbf{26} (1994), 523--530. \href{https://doi.org/10.1112/blms/26.6.523}{doi:10.1112/blms/26.6.523}.
+\bibitem{LT} J. Lindenstrauss and L. Tzafriri, \emph{Classical Banach Spaces II. Function Spaces}, Springer, 1979.
+\bibitem{MP} A. Manoussakis and A. Pelczar-Barwacz, \emph{Operators in tight by support Banach spaces}, \arxiv{1504.02701v2}, pp.~7--8.
+\bibitem{Nielsen} N.~J.~Nielsen, \href{https://imada.sdu.dk/~njn/Publications/positiveap.pdf}{\emph{The positive approximation property of Banach lattices}}, Israel J. Math. \textbf{62} (1988), no.~1, 99--112.
+\bibitem{OTTT} T. Oikhberg, M. A. Taylor, P. Tradacete and V. G. Troitsky, \emph{Free Banach lattices}, J. Eur. Math. Soc. \textbf{28} (2026), 4387--4514. \href{https://ems.press/content/serial-article-files/53326?nt=1\#page=78}{Remark~9.11}, \href{https://ems.press/content/serial-article-files/53326?nt=1\#page=81}{Theorem~9.20}, \arxiv{2210.00614}.
+\bibitem{Oikhberg} T.~Oikhberg, \href{https://doi.org/10.1016/j.jfa.2024.110351}{\emph{Geometry of unit balls of free Banach lattices, and its applications}}, J. Funct. Anal. \textbf{286} (2024), no.~8, Paper No.~110351.
+\bibitem{PS} G. Plebanek and A. Salguero-Alarc\'on, \emph{The complemented subspace problem for $C(K)$-spaces. A counterexample}, Adv. Math. \textbf{426} (2023), 109103. \arxiv{2111.13860}.
+\bibitem{Shelah} S.~Shelah, \href{https://shelah.logic.at/files/95245/327.pdf}{\emph{Strong negative partition relations below the continuum}}, Acta Math. Hungar. \textbf{58} (1991), 95--100.
+\bibitem{SS} S.~Shelah and O.~Spinas, \href{https://shelah.logic.at/files/95865/468.pdf\#page=13}{\emph{Gross spaces}}, Trans. Amer. Math. Soc. \textbf{348} (1996), 4257--4277.
+\bibitem{Szankowski} A.~Szankowski, \href{https://doi.org/10.1007/BF02834763}{\emph{A Banach lattice without the approximation property}}, Israel J. Math. \textbf{24} (1976), 329--337.
+\bibitem{Tal} M.~Talagrand, \href{https://doi.org/10.1007/BF02760972}{\emph{La structure des espaces de Banach r\'eticul\'es ayant la propri\'et\'e de Radon-Nikodym}}, Israel J. Math. \textbf{44} (1983), 213--220.
+
+\end{thebibliography}
+\end{document}

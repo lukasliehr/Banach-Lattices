@@ -1,0 +1,149 @@
+% Standalone statements. Run make pdf from the repository root.
+\documentclass[11pt]{article}
+\newcommand{\edition}{Statements}
+\input{blueprint/src/macros/print}
+\input{blueprint/src/macros/common}
+\newcommand{\result}[3]{%
+  \par\addvspace{14pt}\noindent
+  {\sffamily\bfseries\color{sea}\makebox[2.15em][l]{#1}%
+  \color{ink}#2}\hfill{\footnotesize\ttfamily\color{sea}#3}\par
+  \nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\parttitle}[1]{\clearpage\markboth{#1}{}%
+  \noindent{\sffamily\bfseries\LARGE\color{ink}#1}\par
+  \vspace{8pt}\hrule\medskip}
+\fancyfoot[R]{\sffamily\footnotesize\color{sea}Statement guide}
+\setlength{\parindent}{0pt}
+\begin{document}
+\heading{STATEMENT GUIDE \quad / \quad 1 OF 3}{Complementation in real Banach spaces}
+The twelve targets follow the numbering in the manuscript of 27 December
+2026. Lean has verified all twelve results. Green names identify the main
+theorems. See \texttt{Showcase.lean} for their formal statements.
+
+\medskip
+A complemented embedding of $E$ into $X$ consists of bounded linear maps
+$T:E\to X$ and $R:X\to E$ with $RT=\id_E$. Its cost is $\|T\|\|R\|$.
+A Banach lattice is a real Banach space with a vector lattice order and a
+solid norm, so $|x|\le|y|$ implies $\|x\|\le\|y\|$. In an AM-space,
+$\|x\vee y\|=\max(\|x\|,\|y\|)$ for $x,y\ge0$. All $C(K)$ spaces below
+use the uniform norm on compact Hausdorff $K$.
+
+\result{Q1}{An unbounded cost through AM-spaces}{BL.Q1.main}
+There is a sequence $(E_N)_{N\ge1}$ of $\mathcal L_{\infty,2}$-spaces.
+Each admits a complemented embedding into a Banach lattice of cost at
+most $\sqrt2$. Every complemented embedding of $E_N$ into any AM-space
+has cost at least
+\[
+  \frac{\sqrt N}{4\sqrt2(1+\sqrt2)} .
+\]
+The $c_0$-sum of the $E_N$ is an $\mathcal L_\infty$-space complemented
+in a Banach lattice and in no AM-space. Here $\mathcal L_{\infty,\lambda}$
+means every finite-dimensional subspace lies in a finite-dimensional
+subspace at Banach--Mazur distance at most $\lambda$ from a cube.
+For $\mathcal L_\infty$ some common finite $\lambda$ suffices.
+
+\result{Q5}{A complemented AM-space}{BL.Q5.main}
+There are an AM-space $X$ and a compact Hausdorff $K$ such that $X$
+admits a complemented embedding into $C(K)$, but for every compact
+Hausdorff $L$ there is no Banach space isomorphism $X\to C(L)$.
+
+\result{Q7}{An obstruction from countable order completeness}{BL.Q7.main}
+No Dedekind $\sigma$-complete Banach lattice contains a complemented
+copy of $C[0,1]$. Thus a separable lattice with the metric approximation
+property may fail to embed complementably in every rearrangement invariant
+function or sequence space in the sense of a Banach ideal of measurable
+functions modulo almost everywhere equality.
+
+\result{Q8}{Disjoint spans}{BL.Q8.main}
+There exists a separable reflexive Banach function lattice $X$ on
+$[0,1]$ in which no infinite sequence of nonzero pairwise disjoint
+vectors has complemented closed linear span. Disjoint means
+$|x_i|\wedge|x_j|=0$ for $i\ne j$.
+
+\parttitle{Orders, bases and free lattices}
+\result{Q3}{Positive finite codimension}{BL.Q3.main}
+For the same $X$ as constructed for Q8, every Banach lattice linearly
+isomorphic to $X$ is atomless. Consequently no closed subspace of $X$
+of finite positive codimension is linearly isomorphic to a Banach
+lattice. An atom is a vector $a>0$ for which every $0\le x\le a$ is
+a scalar multiple of $a$.
+
+\result{Q6}{A basis in the ambient space}{BL.Q6.main}
+There is a separable reflexive Banach function lattice $Z$ on $[0,1]$
+which admits a complemented embedding into a Banach space with a
+$1$-unconditional basis, while $Z$ has no unconditional basis.
+Unconditionality requires a Schauder expansion for every vector with
+convergence independent of the order of summation. The constant one
+means all changes of signs are isometries.
+
+\medskip
+\noindent\textbf{Free lattices.}
+Write $\Fp[E]$ for the free $p$-convex Banach lattice over $E$, with
+canonical linear isometry $\delta_E$. Its image generates a dense vector
+sublattice. Every operator from $E$ into a $p$-convex lattice with
+constant one extends uniquely to a lattice homomorphism of the same
+norm. The lattice itself satisfies this convexity condition
+\[
+ \left\|\left(\sum_i|z_i|^p\right)^{1/p}\right\|
+ \le\left(\sum_i\|z_i\|^p\right)^{1/p}
+\]
+for finite families, with maxima for $p=\infty$. Write $\FBL[E]$
+when $p=1$.
+
+\result{R7}{An unattained infimum}{BL.R7.main}
+There is a separable Banach space $E$ which for each $\eps>0$ is
+isomorphic onto a Banach lattice by a map of norm times inverse norm
+at most $1+\eps$. No linear isometry identifies $E$ with the range of
+a contractive projection on any Banach lattice. In particular
+\[
+ \inf\{\|B\|: B:\FBL[E]\to E\ \text{bounded linear},\ B\delta_E=\id_E\}=1
+\]
+and no left inverse realizes this value.
+
+\result{F1}{One example for all exponents}{BL.F1.main}
+There exists one Banach space $E$ with an unconditional decomposition
+into uniformly Hilbertian separable blocks such that $E$ is not weakly
+compactly generated (WCG), yet $\Fp[E]$ is WCG as a Banach space for
+every $1\le p\le\infty$. WCG means that some weakly compact set has
+dense linear span. It implies generation as a closed vector sublattice
+by a weakly compact set.
+
+\parttitle{Generation, approximation and duality}
+\result{F8}{A criterion for the ordinary free lattice}{BL.F8.main}
+For every Banach space $E$ the following are equivalent.
+\begin{enumerate}
+\item $\FBL[E]$ is weakly Lindel\"of determined (WLD).
+\item $E$ is WLD and every operator $E\to L_1(\mu)$ has separable
+range for every measure space.
+\item There is a bounded set $G\subset E$ with dense linear span such
+that every operator $E\to L_1(\mu)$, for every measure space, vanishes
+on all but countably many elements of $G$.
+\end{enumerate}
+Here WLD means the existence of a bounded linearly dense set on which
+each continuous linear functional has countable support. Condition (2)
+is necessary for $\FBL[E]$ to be WCG.
+
+\result{A1}{Positive compact approximation fails}{BL.A1.main}
+For each $2<p<\infty$ there are a probability space $(\Omega,\mu)$ and
+a separable closed sublattice $X\subset\ell^p(L^2(\mu))$ with a sequence
+of finite-rank contractions converging in norm at each vector to the
+identity. There are a norm compact $K\subset X_+$ and $c>0$ such that
+every positive compact operator $S:X\to X$ satisfies
+\[
+ \sup_{f\in K}\|Sf-f\|_X\ge c .
+\]
+Thus $X$ is uniformly convex and has the metric approximation property,
+yet positive finite-rank maps fail to approximate the identity uniformly
+on compact sets, even without a common norm bound.
+
+\result{A2}{A negative nuclear trace}{BL.A2.main}
+On the same $X$ constructed for each $p$ in A1 there is a positive
+nuclear operator $U$ with $\operatorname{tr}U=-1$. Here nuclear means
+$Ux=\sum_i\psi_i(x)g_i$ with $\sum_i\|\psi_i\|\|g_i\|<\infty$.
+The trace is $\sum_i\psi_i(g_i)$ for every such representation.
+
+\result{A3}{An isometric dual with no lattice predual up to isomorphism}{BL.A3.main}
+There exist a nonseparable Banach lattice $X$, a Banach space $F$ and
+a surjective linear isometry $X\to F^*$. For every real Banach lattice
+$Y$ there is no bounded linear bijection $X\to Y^*$ with bounded inverse.
+The exclusion allows arbitrary changes of order and equivalent norm.
+\end{document}

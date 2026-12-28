@@ -1,0 +1,1831 @@
+\section{Q8. Disjoint sequences with complemented span}
+
+We work over $\R$. A block is a nonzero finitely supported vector, and
+$u<v$ means $\max\supp u<\min\supp v$. We call a sequence seminormalized
+if its norms have a positive lower bound and a finite upper bound.
+Equivalence of sequences means two-sided comparison of the norms of all
+finite sums with the same coefficients. Write $A\lesssim B$ for
+$A\le C B$ with one finite constant independent of all the varying
+indices and vectors in the estimate. Write $B\gtrsim A$ for the same
+bound and $A\asymp B$ for both inequalities.
+
+\subsection{An unconditional sequence space with coded supports}
+
+We give a variant of the construction of
+\href{https://doi.org/10.1112/blms/26.6.523}{Gowers}.
+The useful one-sided assertion is modeled on
+\href{https://arxiv.org/pdf/1504.02701v2\#page=8}{Manoussakis and Pelczar-Barwacz, Fact 2.3(a)}.
+We prove it here. Using sparse arities lets us stop a finite tree at a
+prescribed depth. All comparisons below concern our own norm.
+
+\begin{definition}[Arities and codes]\label{q8:codes}\lean{BL.Q8.codes}
+Let $m_1=2$, $m_{s+1}=m_s^2$, $D_s=2\log_2 m_s\in\N$, $n_0=1$.
+Choose strictly increasing integers $n_s$ with
+\[
+ H_s=(1+n_{s-1})^{D_s+2},\qquad
+ n_s\ge \max\{2^{m_{s+2}},\,m_s^2 H_s\}.
+\]
+For each odd $J$ fix a positive multiple $r_1(J)$ of four with
+$m_{r_1(J)}\ge n_J^2$. Choose an injection $\sigma$ from pairs consisting
+of an odd $J$ and a nonempty finite list of pairs $(r,S)$ of a positive
+integer and a finite subset of $\N$, into positive integers congruent to
+two modulo four. Require the value to exceed every $r$ in the list.
+Enumerate this countable domain and choose the least unused admissible
+value at each step.
+\end{definition}
+
+\begin{definition}[Norming trees]\label{q8:trees}\lean{BL.Q8.trees}
+\uses{q8:codes}
+Use finite rooted ordered trees. Each tree evaluates to a finitely
+supported nonnegative row $f$. A leaf is a coordinate row.
+An internal vertex of index $s\ge1$ has
+$1\le d\le n_s$ children with nonzero successive rows $f_1,\ldots,f_d$.
+Its row is the restriction to any set of coordinates of
+$m_s^{-1}\sum_{l=1}^d f_l$. We allow the zero row at the root.
+For even $s$ there is no further condition. For odd $s=J$ the children
+must have even root indices $r_l$, with
+\[
+ r_1=r_1(J),\qquad
+ r_{l+1}=\sigma\big(J,((r_i,\supp f_i))_{1\le i\le l}\big).
+\]
+Here the child rows include their own restrictions and are recorded
+\emph{before} restricting the parent. A further restriction of an
+internal root changes only its final mask. A leaf may be kept or
+discarded. For $x\in c_{00}(\N)$ put
+$\|x\|_G=\sup_f f(|x|)$ over the trees, and let $G$ be the completion.
+\end{definition}
+
+\begin{lemma}[Free sums and finite blocks]\label{q8:free}\lean{BL.Q8.free}
+\uses{q8:trees}
+This defines a Banach sequence lattice with normalized $1$-unconditional
+coordinate basis. For any $k$ successive blocks $x_i$,
+\[
+ \left\|\sum_{i=1}^k x_i\right\|_G
+ \ \ge\ \frac{1}{4\log_2(k+1)}\sum_{i=1}^k\|x_i\|_G.
+\]
+Every tail of every normalized positive block sequence contains, for
+each $r\ge1$, successive normalized positive combinations
+$b_1,\ldots,b_r$ of its vectors satisfying
+\[
+ \tfrac12\sum_i|a_i|\le \left\|\sum_i a_i b_i\right\|_G\le\sum_i|a_i|.
+\]
+\end{lemma}
+\begin{proof}
+\uses{q8:codes,q8:trees}
+Tree entries belong to $[0,1]$ by disjointness of siblings. Each
+$x\mapsto f(|x|)$ is a seminorm. Their supremum is between the sup
+and sum norms and is monotone in absolute value. Coordinate masks of
+modulus at most one contract it. Initial
+projections converge to the identity on the completion by density, so
+the continuous coordinates separate points. The completed order and
+modulus are coordinatewise, by truncation. For the least even $s$ with
+$n_s\ge k$, combine near-norming rows restricted to the individual
+supports under a free root. This gives the lower bound with divisor
+$m_s$. For $s=2$ this is four, and otherwise
+$\log_2 k>\log_2 n_{s-2}\ge m_s$.
+
+If the finite-block conclusion failed for some $r>1$, every such
+$r$-tuple would admit a convex combination of norm $<1/2$, by
+unconditionality. Start with $r^d$ vectors, make such a combination
+in each group of $r$ and normalize. After each round the coefficient
+mass relative to the original vectors exceeds twice the preceding
+minimum. After $d$ rounds a unit vector has mass $>2^d$, while the
+lower bound just proved bounds it by $4\log_2(r^d+1)$, a contradiction
+for large $d$. For $r=1$ take one vector.
+\end{proof}
+
+\begin{definition}[Long averages]\label{q8:average}\lean{BL.Q8.average}
+\uses{q8:trees}
+A block sequence $(v_i)$ consists of long averages with bound $C$ if
+$v_i=k_i^{-1}\sum_{a=1}^{k_i} v_{ia}$, where $k_i\to\infty$,
+$\|v_{ia}\|_G\le C$ and the nonzero summands are successive. Zero
+summands may occupy any positions. When explicitly allowing zero
+vectors in a sequence, successiveness refers to its nonzero terms.
+\end{definition}
+
+\begin{lemma}[Stopping a norming tree]\label{q8:stop}\lean{BL.Q8.stop}
+\uses{q8:trees}
+Fix $s\ge1$, $B,L\ge0$ and $N=n_s$ successive positive blocks $z_i$
+of norms at most $B$. Suppose that for every tree row $f$ with root index at least $s$
+and every subset $A\subseteq\{1,\ldots,N\}$,
+\[
+ f\left(\sum_{i\in A} z_i\right)\le L |A|+B.
+\]
+Then every row $g$ satisfies
+\[
+ g\left(\sum_i z_i\right)\le N L+2 B N/m_s^2.
+\]
+If its root index is $t<s$, the term $NL$ may be replaced by $NL/m_t$.
+\end{lemma}
+\begin{proof}
+\uses{q8:codes,q8:trees}
+Assign all indices to the root. Stop a branch at depth $D_s$, at a
+leaf, or at the first vertex of index $\ge s$, whichever occurs first.
+At a vertex expanded, disregard its mask for an upper bound. An assigned
+block meeting just one child's support goes to that child. One
+meeting none contributes zero. Charge a block meeting at least two
+children its full norm at this vertex and do not pass it on.
+There are at most $d-1$ such blocks, since each crosses a boundary
+between consecutive child ranges and block ranges are disjoint.
+At a stopped leaf at most one assigned block contributes. Multiply
+each estimate by the product of reciprocal weights above the vertex.
+
+The visited vertices number at most $(1+n_{s-1})^{D_s+1}$ by the
+branching bound. All boundary charges, leaf charges and additive $B$
+terms at high vertices together cost at most $H_s B$.
+At depth $D_s$ one may instead charge the assigned blocks their
+norms times $2^{-D_s}$, costing at most $BN/m_s^2$ in total.
+The linear terms at high vertices cost at most $NL$ since the assigned
+index sets there are disjoint. They have the extra factor $1/m_t$
+if the root was expanded. Now $H_s\le N/m_s^2$.
+\end{proof}
+
+\begin{lemma}[A scaled sum at a chosen index]\label{q8:batch}\lean{BL.Q8.batch}
+\uses{q8:average}
+Given positive long averages $(v_i)$ of bound $C>0$, any tail and any
+$s$, one can choose $n_s$ terms in that tail, indexed by $A$, for which
+\[
+ z=\frac{m_s}{n_s}\sum_{i\in A} v_i,\qquad
+ \|z\|_G\le 4C,\qquad
+ f(z)\le
+ \begin{cases}
+ 4C/m_t & t<s,\\
+ 4C/m_s & t>s
+ \end{cases}
+\]
+for each internal row of root index $t\ne s$.
+\end{lemma}
+\begin{proof}
+\uses{q8:stop,q8:average,q8:codes}
+Write the selected terms as $x_i$, $1\le i\le n_s$, and start with
+$h_1=s+1$. Choose $x_i$ of averaging length $k\ge n_{h_i}$ and then
+$h_{i+1}>h_i$ with $|\supp x_i|/m_{h_{i+1}}\le m_s^{-2}$.
+For $t<h_i$ a row of index $t$ satisfies $f(x_i)\le2C/m_t$.
+Indeed, count pairs of a summand and a child row whose supports meet.
+There are at most $k+n_t-1$ pairs since the ordered pairs of positions
+are nondecreasing in both coordinates, with a strict increase in at
+least one at each step. Each pairing costs at most $C$ before division
+by $k m_t$. For $t\ge h_{i+1}$ the entries of $f$ are at most $1/m_t$
+and $\|x_i\|_\infty\le C$, so $f(x_i)\le C/m_s^2$.
+For fixed $t$ at most one $i$ has $h_i\le t<h_{i+1}$, costing $C$.
+
+Thus the stopping lemma applies with $B=C$, $L=2C/m_s$. After
+scaling it gives the norm estimate and the estimate for $t<s$, using
+$m_t\le m_s$. For $t>s$ use the same direct count with
+$2C/m_t\le 2C/m_s^2$ on all but the possible exceptional index.
+Scaling gives at most $2C/m_s+C m_s/n_s\le 4C/m_s$.
+\end{proof}
+
+\begin{theorem}[One-sided separation]\label{q8:onesided}\lean{BL.Q8.onesided}
+\uses{q8:average}
+Let $(u_i)$ and $(v_i)$ be seminormalized block sequences in $G$ whose
+unions of supports are disjoint. If $(v_i)$ consists of long averages,
+there is no $K<\infty$ with
+\[
+ \left\|\sum a_i u_i\right\|_G\le K\left\|\sum a_i v_i\right\|_G
+\]
+for every finite family $a_i\ge0$.
+\end{theorem}
+\begin{proof}
+\uses{q8:free,q8:batch,q8:stop,q8:codes,q8:trees}
+Let $C$ bound the summands of the long averages $v_i$. Replace all
+blocks and summands by their moduli, which preserves the norms of
+these sums since the summands within each average are disjoint.
+Fix $0<c<\inf_i\|u_i\|_G$. Choose rows $p_i$
+supported in $\supp u_i$ with $p_i(u_i)\ge c$ by restriction.
+For each odd $J$ set $N=n_J$ and inductively construct $N$ successive
+finite index sets $A_l$. At the current even index $r_l$ prescribed
+by the odd-root rule, apply Lemma~\ref{q8:batch} in the remaining tail
+with $s=r_l$. Define
+\[
+ z_l=\frac{m_{r_l}}{n_{r_l}}\sum_{i\in A_l}v_i,\qquad
+ f_l=\frac{1}{m_{r_l}}\sum_{i\in A_l}p_i .
+\]
+This is a free row, so its support determines the next code. The odd
+row $m_J^{-1}\sum_l f_l$ evaluates to at least $c$ on the $u$-version
+of
+\[
+ z=\frac{m_J}{N}\sum_{l=1}^N z_l .
+\]
+
+We apply Lemma~\ref{q8:stop} at $J$ to the $z_l$, with $B=4C$.
+For a root of index $t>J$ at most one $r_l$ equals $t$. All other
+terms cost at most $B/m_J^2$ each by Lemma~\ref{q8:batch}.
+For a root of index $J$ ignore its mask and write its children as
+$g_a$ of indices $s_a$. Each $m_{s_a},m_{r_l}$ is at least $N^2$.
+Pairs with $s_a\ne r_l$ therefore cost at most $B/N^2$ each before
+division by $m_J$. If $s_a=r_l$, either both positions are first,
+or code injectivity forces $a=l$ and equality of all preceding
+recorded supports. Take the last matching position, if any. All earlier
+children then have supports in the union of the $u_i$ supports, so
+evaluate to zero on all $z_l$. There is at most one contributing
+matched pair, costing $B$. The same bounds hold for any subset of the
+$z_l$, giving at most $2B/m_J\le B$ for a root of index $J$.
+Thus $L=B/m_J^2$ works. The stopping estimate gives
+$\|z\|_G\le 3B/m_J\to0$, whereas its companion has norm at least $c$.
+\end{proof}
+
+\begin{corollary}[Disjoint supports and equivalence]\label{q8:tight}\lean{BL.Q8.tight}
+\uses{q8:trees}
+No two seminormalized block sequences with disjoint unions of supports
+are equivalent. No block sequence is equivalent to the $\ell_1$ basis.
+\end{corollary}
+\begin{proof}
+\uses{q8:free,q8:onesided}
+For purported equivalent sequences pass to moduli and normalize the
+second sequence, rescaling the first identically. In successive tails
+of the second take the means of $j$ normalized blocks supplied by
+Lemma~\ref{q8:free}. Their norms lie in $[1/2,1]$. Apply the same
+linear combinations to the first sequence. They are seminormalized
+by equivalence, contradicting Theorem~\ref{q8:onesided}. An $\ell_1$
+block sequence would have equivalent odd and even subsequences.
+\end{proof}
+
+\subsection{Two dyadic norms}
+
+The tree parameters $m_s,n_s,D_s,H_s$ above were local to the proof
+of separation. From here on only $G$ and its proved estimates are used.
+
+\begin{definition}[Dyadic coordinates]\label{q8:coordinates}\lean{BL.Q8.coordinates}
+\uses{q8:free}
+Use Lebesgue measure $|A|$ on $[0,1]$ and identify functions equal
+almost everywhere. Let $\D_n$ be the level $n$ dyadic partition,
+using half-open intervals with $1$ included in the last cell, and put
+$E_n f=\sum_{I\in\D_n}\one_I |I|^{-1}\int_I f$ for $n\ge0$.
+In the norm use only $n\ge1$. Order cells by level and then left to
+right. Set
+\[
+ \alpha=\tfrac14,\quad \gamma=\tfrac18,\quad
+ \eta=\alpha-\gamma,\quad a_n=n^{-1/2-\gamma},\qquad
+ N_1=2,\quad N_{j+1}=N_j^4 .
+\]
+Group levels into $[1,2)$ and $[N_j,N_{j+1})$. For a group $[N,M)$
+with $d$ cells in total, apply Lemma~\ref{q8:free} to a fresh tail of
+the coordinate basis with $r=dN$. In order give each cell $I$ its own
+$N$ consecutive blocks, and let $w_I$ be their mean. The $w_I$ are
+successive positive blocks, and within each group
+\[
+ \tfrac12\sum_I |c_I|\le\left\|\sum_I c_I w_I\right\|_G\le\sum_I|c_I|.
+\]
+This follows by repeating $c_I/N$ on each of the $N$ blocks.
+\end{definition}
+
+\begin{definition}[Local seminorms and completions]\label{q8:norm}\lean{BL.Q8.norm}
+\uses{q8:coordinates}
+For the second construction fix $1<p_1<p_2<\cdots\uparrow p<2$,
+for instance $p_n=3/2-1/(4n)$. For $I\in\D_n$ define
+\[
+ \begin{split}
+ \rho^X_I(x)&=\frac{1}{|I|}\int_I|x|
+ +\frac{n^\alpha}{|I|}
+   \sup_{\substack{A\subseteq I\ \mathrm{measurable}\\ |A|\le e^{-n}|I|}}
+       \int_A |x|,\\
+ \rho^Z_I(x)&=\left(\frac1{|I|}\int_I |x|^{p_n}\right)^{1/p_n}.
+ \end{split}
+\]
+In each construction write $E=X$ or $E=Z$, suppress the superscript
+on $\rho$, and set
+\[
+ b_I(x)=a_n |I|^{1/2}\rho_I(x),\qquad
+ W_F(x)=\sum_{n\in F}\sum_{I\in\D_n} b_I(x)^2 w_I,\qquad
+ \|x\|_E=\|W(x)\|_G^{1/2}
+\]
+where $W$ uses all positive levels. Take the completion of bounded
+measurable functions. The following lemmas justify these definitions.
+\end{definition}
+
+\begin{lemma}[Quadratic coordinate map]\label{q8:quadratic}\lean{BL.Q8.quadratic}
+\uses{q8:norm}
+The completion $H$ of finite cell arrays with
+$\|c\|_H=\|\Phi(c)\|_G^{1/2}$, $\Phi(c)=\sum_I c_I^2 w_I$, is a
+sequence lattice. The series defining $\Phi$ converges on $H$, with
+\[
+ \|\Phi(c)-\Phi(d)\|_G\le(\|c\|_H+\|d\|_H)\|c-d\|_H .
+\]
+On bounded functions $\|\cdot\|_E$ is a lattice norm,
+$\|x\|_1\lesssim\|x\|_E\lesssim\|x\|_2$,
+$\|b(x)-b(y)\|_H\le\|x-y\|_E$, and
+\[
+ \|W(x)-W(y)\|_G\le(\|x\|_E+\|y\|_E)\|x-y\|_E .
+\]
+The same last estimate holds for every $W_F$.
+\end{lemma}
+\begin{proof}
+\uses{q8:trees,q8:free,q8:coordinates}
+For finite arrays the norm is the supremum over tree rows $f$ of the
+weighted Euclidean seminorms $(\sum_I c_I^2 f(w_I))^{1/2}$. These
+separate points because $\|w_I\|_G\ge1/2$. Apply Cauchy--Schwarz to
+the weights $f(w_I)$ and the factors $|c_I-d_I|,|c_I+d_I|$ to get the
+displayed bound. Truncation, as in Lemma~\ref{q8:free}, identifies
+the completion with arrays, and the bound gives convergence and the
+formula for $\Phi$ on the completion.
+
+Both $\rho_I$ are subadditive and monotone in absolute value, by the
+integral triangle inequality and Minkowski. For $X$ Cauchy--Schwarz
+on each allowed $A$, and for $Z$ comparison of powers on normalized
+measure, give
+\[
+ \rho_I(x)\le(1+n^\alpha e^{-n/2})
+ \left(\frac1{|I|}\int_I|x|^2\right)^{1/2}.
+\]
+Thus $\sum_{I\in\D_n} b_I(x)^2\lesssim a_n^2\|x\|_2^2$, so the
+arrays converge in $H$ by summability of $a_n^2$. Both means dominate
+the mean of $|x|$. Level one has only two cells and
+$b_I(x)\le\sqrt2\|b(x)\|_H$, giving the $L_1$ estimate. The lattice
+triangle inequality follows from that of $H$ and coordinatewise
+subadditivity. Now $|b_I(x)-b_I(y)|\le b_I(x-y)$ proves the Lipschitz
+bound. Apply the estimate for $\Phi$ after any desired masking.
+\end{proof}
+
+\begin{lemma}[Windows of levels]\label{q8:window}\lean{BL.Q8.window}
+\uses{q8:norm}
+For $m\ge1$ put $h_m(x)=E_m|x|$ for $X$ and
+$h_m(x)=(E_m|x|^{p_m})^{1/p_m}$ for $Z$. On bounded functions
+\[
+ \sum_{m\le n<2m}\sum_{I\in\D_n} b_I(x)^2\le4\|x\|_E^2,\qquad
+ \|h_m(x)\|_2\lesssim m^\gamma\|x\|_E.
+\]
+For $Z$ also $\|x\|_{p_m}\le\|h_m(x)\|_2$.
+\end{lemma}
+\begin{proof}
+\uses{q8:coordinates,q8:quadratic}
+A window meets at most two groups since successive group starts at
+least double. Each group's contribution is bounded by $2\|W(x)\|_G$
+by the lower estimate in the group and positive restriction. In both
+cases $\|h_n(x)\|_2$ increases. Indeed, increasing the exponent on
+one partition increases the local means, and for fixed exponent $r$
+refining the partition increases the integral of the power $2/r$ of
+the local averages of $|x|^r$ by finite Jensen. For $X$ take $r=1$.
+Thus the window bounds
+$\|h_m(x)\|_2^2\sum_{m\le n<2m}a_n^2$ from above, and the sum of
+weights is at least $m(2m)^{-1-2\gamma}$. In $Z$ use
+$\|x\|_{p_m}=\|h_m(x)\|_{p_m}\le\|h_m(x)\|_2$.
+\end{proof}
+
+\begin{lemma}[Realization by functions]\label{q8:functions}\lean{BL.Q8.functions}
+\uses{q8:norm}
+Both completions are separable infinite-dimensional Banach function
+lattices, with $L_2\hookrightarrow E\hookrightarrow L_1$ continuously,
+dyadic step functions dense, and
+$\|\one_A x\|_E\to0$ as $|A|\to0$ for each fixed $x$. The formulas
+and inequalities of Lemmas~\ref{q8:quadratic} and~\ref{q8:window}
+extend to the completions, with the upper $L_2$ estimate on $L_2$
+inputs.
+\end{lemma}
+\begin{proof}
+\uses{q8:quadratic,q8:window,core:lattice}
+A Cauchy sequence has a limit $x$ in $L_1$ and, for $Z$, also in
+each $L_{p_m}$ with the same $L_1$ image. In $X$ each $b_I$ is
+Lipschitz in $L_1$ with constant $a_n |I|^{-1/2}(1+n^\alpha)$.
+In $Z$ use $a_n |I|^{1/2-1/p_n}$ times the $L_{p_n}$ norm.
+Consequently the limit array in $H$ is $b(x)$. If $x=0$ it vanishes,
+so the completed map to $L_1$ is injective. This also extends the
+norm formula and the inequalities by limits. A measurable multiplier
+of modulus at most one extends contractively and still acts by
+multiplication, by $L_1$ continuity. If $|y|\le|x|$ take the multiplier
+$y/x$ off the zero set and zero elsewhere. This proves the ideal
+property and norm monotonicity.
+
+Truncation gives the continuous inclusion of $L_2$, with dense image
+since it contains the initial space. Dyadic step functions with
+rational values are dense in $L_2$. For detail, measurable sets can
+be approximated in measure by finite unions of dyadic cells. The
+class so approximable contains the dyadic algebra, is closed under
+complements and countable unions by first taking a finite union up to
+small measure, and contains null modifications. The algebra generates
+the Borel sets since relative opens are countable unions of cells.
+Approximate bounded functions by quantizing their values, then the
+level sets as above, and truncate arbitrary $L_2$ functions. This
+also gives $E_n f\to f$ in $L_2$ for $f\in L_2$, by finite Jensen
+and eventual equality on step functions. Disjoint cell indicators
+give arbitrarily large independent families. Finally approximate $x$
+in $E$ by a bounded $v$ and use
+$\|\one_A x\|_E\le\|x-v\|_E+C\|v\|_\infty |A|^{1/2}$.
+\end{proof}
+
+\begin{lemma}[Small sets and fixed cells]\label{q8:small}\lean{BL.Q8.small}
+\uses{q8:norm}
+For $0<|A|\le1$ one has
+\[
+ \int_A |x|\lesssim
+ \begin{cases}
+  (\log(e/|A|))^{-\eta}\|x\|_X & (x\in X),\\
+  |A|^{1-1/p_1}\|x\|_Z & (x\in Z).
+ \end{cases}
+\]
+On any bounded sequence in either space, convergence to zero in
+measure is equivalent to convergence to zero in $L_1$ and implies
+$b_I(x_j)\to0$ for every fixed cell.
+\end{lemma}
+\begin{proof}
+\uses{q8:functions,q8:window}
+For $X$ and $\log(1/|A|)\ge8$ let $m=\lfloor\log(1/|A|)/4\rfloor$.
+For $m\le n<2m$ one has $|A\cap I|\le e^{-n}|I|$ since
+$(1+\log 2)n\le4m$. In this window Cauchy--Schwarz gives
+\[
+ \sum_{I\in\D_n} b_I(x)^2
+ \ge a_n^2 n^{2\alpha}\sum_{I\in\D_n}
+      \frac{(\int_{A\cap I}|x|)^2}{|I|}
+ \ge a_n^2 n^{2\alpha}\left(\int_A |x|\right)^2 .
+\]
+Sum in $n$ and use the window estimate, noting that the weights sum
+to at least a constant times $m^{2\eta}$. For larger sets use the
+$L_1$ inclusion. For $Z$ use H\"older and the $L_{p_1}$ inclusion.
+Split at any fixed small height and use these bounds on the exceptional
+set to get $L_1$ convergence. The converse is Markov's inequality.
+Fixed coordinates in $X$ are continuous in $L_1$. For $Z$ split at
+height $\delta>0$ and use
+\[
+ \int |x_j|^{p_n}\le\delta^{p_n}+
+ \|x_j\|_{p_{n+1}}^{p_n}
+ |\{|x_j|>\delta\}|^{1-p_n/p_{n+1}} .
+\]
+Let $j$ tend to infinity and then $\delta$ to zero.
+\end{proof}
+
+\begin{lemma}[Moving chains]\label{q8:chain}\lean{BL.Q8.chain}
+\uses{q8:norm}
+Uniformly over nested $I_n\in\D_n$ one has
+\[
+ \sum_{n\ge m} b_{I_n}(x)^2\lesssim
+ \begin{cases}
+ m^{-1+2\alpha}\|x\|_X^2 & (x\in X),\\
+ m^{-1}\|x\|_Z^2 & (x\in Z).
+ \end{cases}
+\]
+Consequently for bounded $x_j$ tending to zero in measure the sum of
+$b_I(x_j)^2$ over all cells crossing a boundary of any interval $J_j$
+tends to zero. A crossing means positive measure on both sides.
+\end{lemma}
+\begin{proof}
+\uses{q8:window,q8:functions,q8:small}
+Here is a finite estimate avoiding a maximal operator. Let
+$1\le r\le p<2$, $h\ge0$ in $L_2$ and $m\le n<2m$. Partition
+$I_m$ into $B_l=I_l\setminus I_{l+1}$ for $m\le l<2m$ and
+$B_{2m}=I_{2m}$. Put $d_l=\|\one_{B_l}h\|_2$.
+The triangle inequality in $L_r$ and H\"older give
+\[
+ |I_n|^{1/2-1/r}\|\one_{I_n}h\|_r
+ \le\sum_{l=n}^{2m} 2^{-(l-n)(1/p-1/2)}d_l.
+\]
+The $\ell_2$ norm in $n$ of the right side is at most
+$(1-2^{-(1/p-1/2)})^{-1}\|h\|_2$ by summing shifted arrays.
+
+Take $h=h_{2m}(x)$. For $Z$ use $r=p_{2m}$, increase the exponent
+on $I_n$ and observe $\int_{I_n}|x|^r=\int_{I_n} h^r$.
+For $X$ use $r=1$ and bound $\rho_{I_n}$ by $1+n^\alpha$ times the
+mean of $h$. Multiplying the squared estimate by $a_m^2$ and using
+Lemma~\ref{q8:window} proves the two asserted bounds on $[m,2m)$,
+with the extra factor $(1+(2m)^\alpha)^2$ for $X$.
+Sum the geometric estimates on the successive doubled windows.
+Crossing cells lie on at most two chains, one through each endpoint,
+with cells ending at an endpoint harmless. Use the uniform tail
+estimate first and Lemma~\ref{q8:small} on the finitely many remaining
+levels.
+\end{proof}
+
+\subsection{Subsequences and the dual}
+
+\begin{lemma}[Removing small sets]\label{q8:disjointize}\lean{BL.Q8.disjointize}
+Let $V$ be a Banach function ideal on a finite measure space, containing
+$\one$, with $\|\one_A v\|_V\to0$ as $|A|\to0$ for each $v$.
+Given finitely many sequences $v_i^a$ tending to zero in measure and
+any errors $\eps_j>0$, there are increasing $i_j$ and pairwise disjoint
+sets $B_j$ with $\|v_{i_j}^a-\one_{B_j}v_{i_j}^a\|_V<\eps_j$ for every $a$.
+\end{lemma}
+\begin{proof}
+Choose $\delta_j>0$ with $\delta_j\|\one\|_V<\eps_j/2$.
+Having selected indices before $j$ and tolerances $\tau_l$ for $l<j$,
+choose the next index so that
+$A_j=\bigcup_a\{|v_{i_j}^a|>\delta_j\}$ has measure
+$<2^{-j}\min(1,\tau_1,\ldots,\tau_{j-1})$. Choose $\tau_j>0$
+so that removing any set smaller than $\tau_j$ costs less than
+$\eps_j/2$ for the current vectors. Put
+$B_j=A_j\setminus\bigcup_{l>j} A_l$. The union removed from $A_j$ has
+measure below $\tau_j$ and outside $A_j$ the vectors have modulus at
+most $\delta_j$.
+\end{proof}
+
+\begin{lemma}[Transfer to successive blocks]\label{q8:transfer}\lean{BL.Q8.transfer}
+\uses{q8:norm}
+Let $(x_i)$ in $E=X$ or $Z$ be seminormalized and tend to zero in
+measure. After selection and relabeling one may find disjoint $z_j$
+and successive finite level intervals $F_j$ such that
+\[
+ \sum_j\big(\|x_j-z_j\|_E+
+      \|b(z_j)\one_{F_j^c}\|_H+
+      \|W(x_j)-W_{F_j}(x_j)\|_G\big)
+\]
+is arbitrarily small. For all finite scalar families one has
+\[
+ \left\|\sum_j c_j x_j\right\|_E^2
+ \asymp\left\|\sum_j |c_j|^2 u_j\right\|_G,\qquad
+ u_j=W_{F_j}(x_j).
+\]
+The same conclusion holds for replacements of $u_j$ by positive
+successive blocks with sufficiently small total error. Any finite
+number of input sequences can use the same subsequence and $F_j$.
+\end{lemma}
+\begin{proof}
+\uses{q8:disjointize,q8:functions,q8:small,q8:quadratic}
+Use Lemma~\ref{q8:disjointize} with small summable errors. These
+restrictions remain bounded and null in measure. Given the end of the
+last interval, first select a later term with arbitrarily small
+$H$-norm on all earlier levels, by fixed-cell convergence. Then take
+enough new levels to make the tail as small as desired. Apply this
+recursion with summable budgets and common choices for the finitely
+many sequences. The omitted $W$ terms are small in sum since their
+norms for $z_j$ are the squares of the omitted array norms, and
+Lemma~\ref{q8:quadratic} bounds the change back to $x_j$.
+
+For $c$ of finite support let $d=\sum_j |c_j| b(z_j)\one_{F_j}$.
+Disjointness in the function variable gives
+\[
+ 0\le b\left(\sum c_j z_j\right)-d
+ \le\sum_j|c_j| b(z_j)\one_{F_j^c}
+\]
+coordinatewise. Also $\Phi(d)=\sum_j|c_j|^2 W_{F_j}(z_j)$ because
+the level intervals are disjoint. If $a=\inf_j\|x_j\|_E>0$, small
+budgets ensure $\|d\|_H\ge(a/2)\max_j|c_j|$ by each retained array.
+The difference between $\|\sum c_jx_j\|_E$ and $\|d\|_H$ is bounded
+by $\max|c_j|$ times the sum of the first two error terms, so take
+this sum below $a/4$. Changing the blocks by $e_j$ changes the norm
+of the squared combination by at most
+$\max|c_j|^2\sum\|e_j\|_G$. Take this last sum below $a^2/8$, including
+the change from $z_j$ to $x_j$ via Lemma~\ref{q8:quadratic}. This
+proves all the comparisons.
+\end{proof}
+
+\begin{lemma}[Bounds on disjoint sums]\label{q8:disjointsums}\lean{BL.Q8.disjointSums}
+\uses{q8:norm}
+Any seminormalized disjoint sequence in $E$ has a subsequence $(x_j)$
+with
+\[
+ \left\|\sum c_j x_j\right\|_E\lesssim\left(\sum |c_j|^2\right)^{1/2},
+ \qquad
+ \left\|\sum_{j=1}^k x_j\right\|_E
+ \gtrsim\sqrt{k/\log_2(k+1)} .
+\]
+\end{lemma}
+\begin{proof}
+\uses{q8:transfer,q8:free}
+Disjoint supports have measures tending to zero. The retained blocks
+are seminormalized by the small errors. Use the triangle inequality
+in $G$ for the first bound and its free-sum inequality for the second.
+\end{proof}
+
+\begin{proposition}[Function dual and reflexivity]\label{q8:reflexive}\lean{BL.Q8.reflexive}
+\uses{q8:norm}
+Each $E$ is reflexive. Its dual consists isometrically of measurable
+densities $f$ for which
+\[
+ \|f\|_{E^*}=\sup_{\|x\|_E\le1}\int |xf|<\infty .
+\]
+It is a separable Banach function ideal containing $\one$, continuously
+included in $L_1$, with norm absolutely continuous on small sets.
+Every bounded sequence in $E$ tending to zero in measure is weakly null.
+\end{proposition}
+\begin{proof}
+\uses{q8:functions,q8:small,q8:disjointize,q8:disjointsums,core:dual}
+Restrict a functional to $L_2$ and use Hilbert space duality to get a
+density $f\in L_2$. For $x\in E$ pair the functional with
+$(|x|\wedge R)\operatorname{sign}(f)$, whose norm is at most $\|x\|_E$.
+Monotone convergence bounds $\int|xf|$ by the functional norm times
+$\|x\|_E$. The integral represents the functional by density and the
+reverse norm bound is immediate. The formula gives solidity, agrees
+with the dual order by testing indicators, and implies the claims about
+$\one$ and $L_1$ using the two inclusions for $E$.
+
+If absolute continuity failed for some $f$, there would be sets of
+measure tending to zero carrying unit-ball vectors $x_i$ supported
+there with $\int f x_i\ge c>0$, by restriction and sign choice.
+Pass to disjoint restrictions by Lemma~\ref{q8:disjointize}, keeping
+pairings above $c/2$. These are seminormalized. On a further subsequence
+the first bound in Lemma~\ref{q8:disjointsums} gives a pairing at most
+$C\|f\|_{E^*}\sqrt{k}$ on $k$ terms, contradicting $kc/2$. Hence
+truncated bounded densities are norm dense. For uniformly bounded
+densities tending to zero in measure the dual norm tends to zero,
+by splitting at a small fixed height and applying Lemma~\ref{q8:small}.
+Consequently dyadic steps are dense in the dual using $L_2$
+approximation by $E_n$ of bounded densities, followed by rounding.
+Also any bounded measure-null sequence in $E$ is weakly null by $L_1$
+convergence and density of bounded densities.
+
+Given $\Lambda\in E^{**}$, the set function
+$\mu(A)=\Lambda(\one_A)$ is countably additive since tails of disjoint
+unions are small in $E^*$, and null on Lebesgue null sets. Its variation
+is at most $\|\Lambda\|\|\one\|_{E^*}$ by signs on any finite partition.
+The signed Radon--Nikodym theorem gives a density $y\in L_1$, and
+$\Lambda(f)=\int yf$ for every bounded $f$ by uniform simple
+approximation. Put $y_R=y\one_{\{|y|\le R\}}$. For bounded $f$,
+\[
+ \left|\int y_R f\right|=
+ |\Lambda(f\one_{\{|y|\le R\}})|\le\|\Lambda\|\|f\|_{E^*}.
+\]
+Thus $\|y_R\|_E\le\|\Lambda\|$ by density and Hahn--Banach.
+If these integer truncations were not Cauchy, choose successive
+disjoint integer intervals $(a_j,b_j]$ with
+$\|y_{b_j}-y_{a_j}\|_E\ge c>0$. These differences are disjoint,
+and every finite sum of them is dominated in modulus by $|y_R|$
+for large enough $R$, contradicting the second bound of
+Lemma~\ref{q8:disjointsums}. The truncations therefore converge in
+$E$ to their $L_1$ limit $y$. Its evaluation agrees with $\Lambda$
+on bounded densities and hence on the dual.
+\end{proof}
+
+\begin{lemma}[A sign inequality]\label{q8:signs}\lean{BL.Q8.signs}
+\uses{core:spaces}
+For finitely many real $a_i$, independent uniform signs $\eps_i$
+and $S=\sum\eps_i a_i$,
+\[
+ \left(\sum a_i^2\right)^{1/2}\le\sqrt3\,\E |S|.
+\]
+If $y_i$ lie in a Banach lattice $Y$ and $\phi\in Y^*$ is positive,
+then
+\[
+ \left(\sum \phi(|y_i|)^2\right)^{1/2}
+ \le\sqrt3\,\E\phi\left(\left|\sum\eps_i y_i\right|\right).
+\]
+\end{lemma}
+\begin{proof}\uses{core:signs}
+Apply Lemma~\ref{core:signs} first to scalars, then to the $y_i$.
+The last assertion there bounds the left side by the functional
+on the square function. Apply positivity and linearity to move the
+functional through the finite average.
+\end{proof}
+
+\begin{lemma}[Small images in a lattice]\label{q8:images}\lean{BL.Q8.images}
+\uses{q8:norm,core:spaces}
+If $T:E\to Y$ is any bounded operator to a Banach lattice,
+$\phi\in Y^*$ is positive and $x_j$ is a bounded sequence tending to
+zero in measure in $E$, then $\phi(|Tx_j|)\to0$. In particular
+bounded operators on $E$ preserve convergence to zero in measure on
+bounded sequences.
+\end{lemma}
+\begin{proof}
+\uses{q8:signs,q8:transfer,q8:tight,q8:small}
+Failure gives a subsequence with $\phi(|Tx_j|)\ge c>0$, hence
+seminormalized inputs. Apply transfer and then Lemma~\ref{q8:signs}
+to $a_jTx_j$. For all finite scalar families,
+\[
+ c\left(\sum|a_j|^2\right)^{1/2}
+ \le \sqrt3\|\phi\|\|T\|\E\left\|\sum\eps_j a_j x_j\right\|_E
+ \lesssim \left\|\sum |a_j|^2 u_j\right\|_G^{1/2}.
+\]
+Taking $a_j=\sqrt{|d_j|}$ and using disjoint supports and
+unconditionality gives an $\ell_1$ lower estimate on the $u_j$.
+The triangle inequality gives the upper estimate, contradicting
+Corollary~\ref{q8:tight}. Apply the result with $\phi$ integration on
+$E$ for the last assertion.
+\end{proof}
+
+\begin{lemma}[Small changes of a complemented sequence]\label{q8:perturb}\lean{BL.Q8.perturb}
+Let $(x_j)$ have complemented closed span in a Banach space $V$ and
+bounded biorthogonal functionals $f_j\in V^*$ with
+$\sup_j\|f_j\|=C<\infty$. If $C\sum_j\|e_j\|<1$, then $(x_j+e_j)$
+also has complemented closed span.
+\end{lemma}
+\begin{proof}
+The operator $L=\sum_j f_j(\cdot)e_j$ converges in operator norm with
+$\|L\|<1$. The sum of the geometric series in $-L$ inverts $\id+L$.
+This automorphism takes $x_j$ to $x_j+e_j$. Conjugate the given
+projection by it.
+\end{proof}
+
+\subsection{The cut obstruction}
+
+\begin{lemma}[Separated cells]\label{q8:separated}\lean{BL.Q8.separated}
+\uses{q8:norm}
+Let $x_j,y_j$ be seminormalized and null in measure in $E$. Suppose
+for every $j$ there are disjoint collections of cells $C_j,D_j$
+such that the $G$ norms of the omitted parts of $W(x_j)$ and $W(y_j)$,
+respectively, tend to zero. Then the sequences are inequivalent.
+This holds in particular when $x_j$ is supported in an interval $J_j$
+and $y_j$ in its complement.
+\end{lemma}
+\begin{proof}
+\uses{q8:transfer,q8:chain,q8:tight}
+Use common successive level intervals in the transfer lemma, then
+restrict the two retained blocks to $C_j$ and $D_j$. A cell mask
+here is the coordinate projection on the union of the supports of
+the corresponding $w_I$. Its norm is at most one. On a subsequence
+the further losses are as small in sum as required. Equivalence
+would imply equivalence of the two sequences of blocks, first for
+nonnegative coefficients by taking their square roots in transfer,
+then for all coefficients by unconditionality. Their unions of
+supports are disjoint, contradicting Corollary~\ref{q8:tight}.
+For the interval assertion take the cells contained, up to null sets,
+in the interval and in its complement respectively. The omitted
+nonzero terms are crossing cells and their norms sum to a quantity
+tending to zero by Lemma~\ref{q8:chain}.
+\end{proof}
+
+\begin{proposition}[No projection onto a disjoint span]\label{q8:noprojection}\lean{BL.Q8.noProjection}
+\uses{q8:norm}
+Neither $X$ nor $Z$ admits an infinite disjoint sequence of nonzero
+vectors with complemented closed linear span.
+\end{proposition}
+\begin{proof}
+\uses{q8:functions,q8:separated}
+Normalize such a sequence $x_j$, let $A_j$ be disjoint representatives
+of its supports and $P$ a projection onto its closed span. Restriction
+to $A_j$ maps that span into the closed line $\R x_j$, so
+$\one_{A_j}Pz=f_j(z)x_j$ for bounded linear $f_j$ and $f_j(x_j)=1$.
+For finite $F$ and $z_j$ supported in $A_j$, multiply $\sum_{j\in F}z_j$
+by $\sum_{j\in F}\eps_j\one_{A_j}$, apply $P$ and multiply again by
+the same function. The average retains just the terms with matching
+indices. Thus
+\[
+ \left\|\sum_{j\in F} f_j(z_j)x_j\right\|_E
+ \le\|P\|\left\|\sum_{j\in F}z_j\right\|_E .
+\]
+Absolute continuity on small sets makes
+$t\mapsto f_j(x_j\one_{[0,t]})$ continuous, with endpoint values
+zero and one. Choose $t_j$ giving $1/2$ and set
+$u_j=x_j\one_{[0,t_j]}$, $v_j=x_j-u_j$. Both sequences are dominated
+in all finite sums by $(x_j)$, by disjointness. Taking $z_j=c_j u_j$
+and $z_j=c_j v_j$ in the inequality gives reverse bounds with constant
+$2\|P\|$. Thus both are seminormalized, equivalent and null in measure,
+which violates Lemma~\ref{q8:separated}.
+\end{proof}
+
+\begin{theorem}[Answer to Q8]\label{q8:main}\lean{BL.Q8.main}\leanok
+\uses{q8:norm}
+There is a separable infinite-dimensional reflexive Banach function
+lattice on $[0,1]$ in which no infinite disjoint sequence of nonzero
+vectors spans a complemented closed subspace.
+\end{theorem}
+\begin{proof}\leanok
+\uses{q8:functions,q8:reflexive,q8:noprojection}
+Take $X$. The stated properties were proved in
+Lemma~\ref{q8:functions} and Propositions~\ref{q8:reflexive}
+and~\ref{q8:noprojection}.
+\end{proof}
+
+\section{Q3. Hyperplanes and changes of lattice order}
+
+Use the first norm $X$ of Definition~\ref{q8:norm}. Write $P_I$ for
+multiplication by $\one_I$ on $X$. The next steps distinguish operators
+using long averages, then use an integer index to count the atoms in
+an arbitrary isomorphic lattice.
+
+\subsection{Operators tested on long averages}
+
+\begin{definition}[Test sequences and operators]\label{q3:tests}\lean{BL.Q3.tests}
+\uses{q8:norm,q8:average}
+A test sequence $(x_j)$ is bounded in $X$, tends to zero in measure
+and admits successive nonnegative vectors $v_j$ in $G$ consisting of
+long averages with one common bound, with $\|W(x_j)-v_j\|_G\to0$.
+Here entire zero vectors are allowed and there is no lower norm bound.
+Let $\K$ consist of bounded operators $T$ on $X$ such that
+$\|Tx_j\|_X\to0$ on every test sequence.
+\end{definition}
+
+\begin{lemma}[Stability of tests]\label{q3:stability}\lean{BL.Q3.stability}
+\uses{q3:tests}
+Subsequences and replacements $|z_j|\le |x_j|$ preserve the test
+property. The space $\K$ contains the finite-rank operators, is a
+linear left ideal, and is stable under right multiplication by
+$P_I$. It is also stable under right multiplication by every
+$Q$ with $P_I-Q\in\K$.
+\end{lemma}
+\begin{proof}
+\uses{q8:free,q8:reflexive}
+For each $j$ the multiplier which is
+$b_I(z_j)^2/b_I(x_j)^2$ on $\supp w_I$ when the denominator is
+nonzero, and zero otherwise, takes $W(x_j)$ to $W(z_j)$ and is a
+contraction on $G$. Apply it to every summand of the approximating
+averages. Subsequences are immediate. Test sequences are weakly null
+by Proposition~\ref{q8:reflexive}, so a finite-rank map sends them to
+norm-null sequences. Linearity and the left ideal property follow
+from the definition. Right multiplication by $P_I$ preserves $\K$
+by domination, and $TQ=TP_I+T(Q-P_I)$ proves the final statement.
+\end{proof}
+
+\begin{lemma}[Off-diagonal maps]\label{q3:commutator}\lean{BL.Q3.commutator}
+\uses{q3:tests}
+For every interval $I$ and bounded operator $S$ on $X$,
+$P_I S-S P_I\in\K$.
+\end{lemma}
+\begin{proof}
+\uses{q3:stability,q8:images,q8:transfer,q8:chain,q8:onesided}
+Let $R$ be either $P_I$ or $\id-P_I$. For a test sequence put
+$z_j=R x_j$, $y_j=(\id-R)S z_j$. If the latter are not norm-null,
+pass to a subsequence where $\|y_j\|_X$ is bounded below. Then
+$(z_j)$ is a seminormalized test sequence and $(y_j)$ is seminormalized
+and null in measure by Lemma~\ref{q8:images}. Transfer with common
+$F_j$. Keep for $z_j$ only the cells contained in the side of $R$
+on the retained levels, and for $y_j$ those contained in the opposite
+side. Lemma~\ref{q8:chain} bounds the crossing losses by quantities
+tending to zero. On the input use the same cell masks on the test
+averages approximating $W(z_j)$. The additional error tends to zero
+by contractivity. The masked averages are still averages, with nonzero
+summands successive. Pass to a subsequence to make the total error
+below the tolerance of Lemma~\ref{q8:transfer}. We obtain seminormalized
+blocks $v_j$ for the input and $u_j$ for the output with disjoint
+unions of supports. For $a_j\ge0$ apply transfer with $c_j=\sqrt{a_j}$
+and boundedness of $(\id-R)S$ to get
+$\|\sum a_j u_j\|_G\lesssim\|\sum a_j v_j\|_G$, contrary to
+Theorem~\ref{q8:onesided}. Both off-diagonal maps belong to $\K$,
+and their difference is the asserted commutator.
+\end{proof}
+
+\begin{lemma}[Indicators of thin sets]\label{q3:thin}\lean{BL.Q3.thin}
+\uses{q3:tests,q8:coordinates}
+Fix $b>0$. Put $m_j=N_j^2$, $\delta_j=e^{-b m_j}$ and choose
+$L_j\ge N_{j+1}$ with $L_j^{-2\gamma}\le\delta_j^2$.
+If measurable sets $A_j$ satisfy
+\[
+ |A_j\cap I|\le\delta_j |I|\qquad(I\in\D_{L_j}),
+\]
+then $x_j=\one_{A_j}/(\delta_j m_j^\eta)$ is a test sequence.
+\end{lemma}
+\begin{proof}
+\uses{q8:coordinates,q8:norm,q8:quadratic}
+Abbreviate $N=N_j$, $m=N^2$, $M=N_{j+1}=m^2$, $L=L_j$,
+$A=A_j$ and $\delta=\delta_j$. The density bound passes to every
+coarser cell by summation. Thus for $n\le L$,
+\[
+ R_n=\sum_{I\in\D_n} b_I(\one_A)^2
+ \le n^{-1-2\gamma}(\delta+n^\alpha\min(\delta,e^{-n}))^2 .
+\]
+Above $L$, the $L_2$ estimate in Lemma~\ref{q8:quadratic} gives
+$\sum_{n>L}R_n\lesssim L^{-2\gamma}|A|\le\delta^2$.
+For $n\le L$ the squared first term costs $O(\delta^2)$ in sum.
+Up to $bm$ the squared second term is bounded by
+$\delta^2 n^{-1+2\eta}$ whose sum is $O_b(\delta^2m^{2\eta})$.
+Above $bm$ use $n^{-1+2\eta}\le1$ and sum $e^{-2n}$ to get
+$O(\delta^2)$. In each step use $(s+t)^2\le2s^2+2t^2$.
+In particular $\sum_{n<N} R_n\lesssim\delta^2N^{2\eta}$, and
+$\sum_{n\ge M}R_n\lesssim\delta^2$ once $M>bm$. After division by
+$\delta^2m^{2\eta}$ the full sum is bounded by a constant $C_b$ and
+the sum off $[N,M)$ tends to zero. Since $\|w_I\|_G\le1$,
+$\|W(x_j)-W_{[N,M)}(x_j)\|_G\to0$. Also $|A|\le\delta\to0$.
+
+Expand the retained vector in the normalized constituent blocks of
+the $w_I$. Its coefficient sum is at most $C_b$, and each coefficient
+is at most $C_b/N$. Cut the ordered list after the first cumulative
+sum reaching $l C_b/N$, $1\le l<N$, using the end if the threshold
+is never reached. Use the end for the last cut, and allow repeated
+cuts. Each of the $N$ groups has mass at most $2C_b/N$, since an
+overshoot is at most $C_b/N$. Scaling each group sum by $N$ gives
+successive summands bounded by $2C_b$ with the required mean.
+\end{proof}
+
+\begin{lemma}[Bounded weak-star extraction]\label{q3:weakstar}\lean{BL.Q3.weakStar}
+A uniformly bounded sequence in $L_\infty[0,1]$ has a subsequence
+converging against every $L_1$ function to some $g$ of the same
+uniform bound. If every term lies in $[0,1]$ so does $g$ almost
+everywhere.
+\end{lemma}
+\begin{proof}
+\uses{q8:functions}
+Use a diagonal subsequence for the integrals against rational dyadic
+step functions. The $L_2$ bounds and density extend convergence to
+every $L_2$ function, giving a bounded linear functional represented
+by some $g\in L_2$. Testing indicators of the sets where a claimed
+pointwise bound fails by at least $1/n$ proves the bounds. Truncating
+an $L_1$ function and using the uniform bound now proves convergence
+against it.
+\end{proof}
+
+\begin{lemma}[A dual sum estimate]\label{q3:dualbound}\lean{BL.Q3.dualBound}
+\uses{q8:norm}
+Suppose $\|g_j\|_\infty\le2$ and $\int g_j x\to0$ for each $x\in L_1$.
+There is a subsequence, relabeled, with
+\[
+ \left\|\sum_{j\in F}g_j\right\|_{X^*}\lesssim |F|^{1-\eta}
+ \qquad(0<|F|<\infty).
+\]
+\end{lemma}
+\begin{proof}
+\uses{q8:small,q8:reflexive,q8:functions}
+Starting with $l_0=0$, choose the next index so that
+$\|E_{l_{j-1}} g_j\|_{X^*}<2^{-j}$ by convergence on the finitely
+many cells. Next choose $l_j>l_{j-1}$ with
+$\|g_j-E_{l_j} g_j\|_{X^*}<2^{-j}$ by $L_2$ convergence, uniform
+boundedness in $L_\infty$ and the small-set bound, as in
+Proposition~\ref{q8:reflexive}. Set
+$d_j=E_{l_j}g_j-E_{l_{j-1}}g_j$. Then $|d_j|\le4$ and $d_j$ has
+mean zero on every cell of level $l_{j-1}$.
+
+On each such cell the mean of $\exp(s d_j)$ is at most
+$\cosh(4s)\le\exp(8s^2)$ for every real $s$. Use the chord on
+$[-4,4]$ and $(2k)!\ge2^k k!$ in the power series. For $H=\sum_{j\in F}d_j$
+and $m=|F|$, successively average the last term, since earlier terms
+are constant on the relevant cells. This gives
+$\int e^{sH}\le e^{8ms^2}$. Markov with $s=\pm t/(16m)$ gives
+\[
+ |\{|H|>t\}|\le2e^{-t^2/(32m)},\qquad |H|\le4m.
+\]
+For $\|x\|_X\le1$ integrate $|x H|$ on $|H|\le\sqrt m$, costing
+$O(\sqrt m)$, and on the slices $t<|H|\le 2t$ with
+$t=2^l\sqrt m<4m$, $l\ge0$. Each slice costs at most
+$C t (1+t^2/m)^{-\eta}$ by Lemma~\ref{q8:small}, since
+$1-\log 2>0$. Their sum is bounded by
+$C\sqrt m\sum_{2^l<4\sqrt m}2^{(1-2\eta)l}\lesssim m^{1-\eta}$.
+The errors $g_j-d_j$ are summable in dual norm.
+\end{proof}
+
+\begin{proposition}[Weakly null inputs]\label{q3:weak}\lean{BL.Q3.weak}
+\uses{q3:tests}
+If $T\in\K$ and $z_j\rightharpoonup0$ in $X$, then
+$\|Tz_j\|_1\to0$.
+\end{proposition}
+\begin{proof}
+\uses{q3:weakstar,q3:dualbound,q3:thin,q8:images,q8:functions,q8:reflexive}
+Otherwise pass to $\|Tz_j\|_1\ge c>0$. The inputs are norm bounded
+by uniform boundedness. Extract a weak-star limit $g$ of
+$\operatorname{sign}(Tz_j)$ by Lemma~\ref{q3:weakstar} and put
+$g_j=\operatorname{sign}(Tz_j)-g$. These functions are weak-star
+null and bounded by two, and
+$\int g_j Tz_j\ge c/2$ eventually since the fixed functional given
+by $g$ vanishes in the limit. Write $h_j=T^*g_j$ as densities.
+They are uniformly bounded in $L_2$ by restriction to $L_2$.
+
+We have $\inf_j\|h_j\|_1>0$ after discarding finitely many terms.
+Indeed the $X$ norms of $z_j\one_{\{|z_j|>R\}}$ are bounded and
+their support measures tend to zero uniformly in $j$, using the
+$L_1$ bound. The $L_1$ norms of their images under $T$ therefore
+tend uniformly to zero by Lemma~\ref{q8:images}, since failure would
+give a violating sequence of pairs $(j,R)$ with $R\to\infty$.
+For fixed large $R$ the remaining integral against $h_j$ is at
+least $c/4$ and at most $R\|h_j\|_1$ in absolute value.
+
+Change $g_j,h_j$ simultaneously by a sign so that the positive part
+of $h_j$ has integral at least some fixed $2a>0$. This preserves
+weak-star nullity. Now $B_j=\{h_j\ge a\}$ satisfies
+$a\le\int_{B_j} h_j\le\|h_j\|_2|B_j|^{1/2}$.
+Extract a weak-star limit $h$ of $\one_{B_j}$, with $0\le h\le1$
+and $\int h>0$. Fix $0<\theta<1$ and a set $D$ of positive measure
+where $h\ge\theta$. Pass further to the subsequence of
+Lemma~\ref{q3:dualbound}.
+
+For each large $k$ use Lemma~\ref{q3:thin} with
+$b=\log(4/\theta)$, $m=m_k$, $\delta=\delta_k$ and $L=L_k$.
+The union of cells of level $L$ with $|I\cap D|\ge |I|/2$ has
+measure at least $|D|/2$ since $E_L\one_D\to\one_D$ in $L_2$.
+For all these finitely many cells simultaneously, choose increasing
+indices $j_1,\ldots,j_m$ with
+\[
+ |I\cap D\cap B_{j_1}\cap\cdots\cap B_{j_s}|
+ \ge (\theta/2)^s |I\cap D|\quad(1\le s\le m).
+\]
+At step $s$ each previous intersection $C$ lies in $D$ and
+$|C\cap B_j|\to\int_C h\ge\theta|C|$. The last intersection in
+each selected cell has measure at least
+$(\theta/2)^m |I|/2\ge\delta|I|$.
+Take exactly $\delta|I|$ from it using continuity of
+$t\mapsto |C\cap[0,t]|$. Take nothing from other cells. The resulting
+$A_k$ satisfies $|A_k|\ge\delta|D|/2$ and the density bound of
+Lemma~\ref{q3:thin}. Use empty sets for omitted initial $k$.
+The corresponding $x_k$ form a test sequence, but
+\[
+ C m^{1-\eta}\|T x_k\|_X
+ \ge \left\langle T x_k,\sum_{s=1}^m g_{j_s}\right\rangle
+ = \int x_k\sum_{s=1}^m h_{j_s}
+ \ge \frac{am |A_k|}{\delta m^\eta}
+ \ge \tfrac12 a|D|m^{1-\eta}.
+\]
+This contradicts $T\in\K$.
+\end{proof}
+
+\subsection{The Fredholm argument}
+
+\begin{definition}[Index conventions]\label{q3:freddef}\lean{BL.Q3.fredholmIndex}
+An operator $A:V\to W$ between Banach spaces is upper semi-Fredholm
+if $\ker A$ is finite dimensional and $\operatorname{ran} A$ is closed.
+If in addition $W/\operatorname{ran} A$ is finite dimensional, call
+$A$ Fredholm and put
+$\operatorname{ind} A=\dim\ker A-\dim(W/\operatorname{ran} A)\in\mathbb Z$.
+\end{definition}
+
+\begin{lemma}[Products and index arithmetic]\label{q3:products}\lean{BL.Q3.products}
+\uses{q3:freddef}
+An operator is upper semi-Fredholm exactly when bounded below on some
+closed finite-codimensional subspace. Fredholm indices add on finite
+direct sums and products. If $A:V\to W$ and $B:W\to V$ have both
+products Fredholm, both factors are Fredholm.
+\end{lemma}
+\begin{proof}
+A finite-dimensional kernel has a closed complement by extending
+its coordinate functionals by Hahn--Banach. A closed finite-codimensional
+subspace has a finite-dimensional complement by lifting a quotient
+basis, with continuous projection since the quotient is finite
+dimensional. A closed subspace plus a finite-dimensional one is
+closed by passing to the quotient. For the first assertion use the
+bounded inverse theorem on a kernel complement. Conversely a lower
+bound on a closed finite-codimensional $M$ makes the kernel inject
+into $V/M$ and gives closed image of $M$ by completeness. Adjoin the
+image of a finite-dimensional complement. Direct sums follow by
+splitting kernel and range. If both products are Fredholm each kernel
+is contained in a finite-dimensional kernel and each range contains
+a closed finite-codimensional subspace, proving the last assertion.
+
+For Fredholm $A:V\to W$, $B:W\to H$ let
+$d=\dim(\ker B\cap\operatorname{ran} A)$. The map $A$ takes
+$\ker BA$ onto this intersection with kernel $\ker A$. Also
+$B(\operatorname{ran} A)$ is closed in $\operatorname{ran}B$ because
+its preimage $\operatorname{ran} A+\ker B$ is closed and $B$ is open
+onto its range. Its codimension there equals
+\[
+ \dim\big(W/(\operatorname{ran} A+\ker B)\big)
+ =\operatorname{codim}\operatorname{ran} A-\dim\ker B+d
+\]
+by the quotient isomorphism theorem.
+Add $\operatorname{codim}\operatorname{ran}B$ and subtract the resulting
+codimension from $\dim\ker A+d$.
+\end{proof}
+
+\begin{lemma}[An upper semi-Fredholm path]\label{q3:path}\lean{BL.Q3.path}
+\uses{q3:freddef}
+If $t\mapsto A_t$ is norm continuous on $[0,1]$, every $A_t$ is upper
+semi-Fredholm and $A_0$ is Fredholm of index zero, then every $A_t$
+is Fredholm of index zero.
+\end{lemma}
+\begin{proof}
+\uses{q3:products}
+At a Fredholm operator split the domain as $M\oplus\ker A$ and the
+target as $\operatorname{ran}A\oplus H$ with closed complements.
+For a nearby operator with blocks
+$\left(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\right)$
+the block $a$ remains invertible by the geometric series. Subtract
+$ca^{-1}$ times the first output from the second and change the
+first input to $x-a^{-1}b y$. These invertible changes leave the
+diagonal blocks $a,d-ca^{-1}b$ with zero off-diagonal blocks. Thus
+the index stays $\dim\ker A-\dim H$ by finite-dimensional rank-nullity.
+This proves openness and local constancy.
+
+For closedness let $A$ be a limit along the path of index-zero
+Fredholm operators. Put $k=\dim\ker A$ and take a closed complement
+$M$ of this kernel. The restriction to $M$ is
+bounded below. If the range had infinite codimension, choose $k+1$
+vectors $w_l$ independent modulo it. Then
+$(x,c)\mapsto Ax+\sum_l c_l w_l$ on $M\oplus\R^{k+1}$ is injective
+with closed range, hence bounded below. This persists for a nearby
+operator $A'$ of index zero. The restriction $A'|_M$ is then injective
+of index $-k$ by the product formula with the inclusion. Its range has
+codimension $k$, contradicting the independence of the $k+1$ columns
+modulo that range. So $A$ is Fredholm and has index zero by local
+constancy. Use connectedness of $[0,1]$.
+\end{proof}
+
+\begin{proposition}[Inessential perturbations]\label{q3:fred}\lean{BL.Q3.fred}
+\uses{q3:tests,q3:freddef}
+For every $T\in\K$, $\id+T$ is Fredholm of index zero.
+\end{proposition}
+\begin{proof}
+\uses{q3:weak,q3:stability,q3:products,q3:path,q8:reflexive,q8:transfer,q8:free,q8:quadratic}
+Suppose $\id+T$ is not upper semi-Fredholm. By
+Lemma~\ref{q3:products} it is bounded below on no closed
+finite-codimensional subspace. Take a norm-dense sequence in $X^*$
+from Proposition~\ref{q8:reflexive}. In the common kernel of the
+first $i$ functionals choose a unit vector $z_i$ with
+$\|(\id+T)z_i\|_X<2^{-i}$. Then $z_i\rightharpoonup0$ by density.
+Proposition~\ref{q3:weak} gives $\|Tz_i\|_1\to0$, so $z_i\to0$
+in measure by the $L_1$ inclusion. Transfer, taking summably small
+disjoint restrictions and normalizing them, gives after relabeling
+disjoint unit vectors $z_i$ and successive $F_i$ with
+\[
+ \sum_i\left(\|(\id+T)z_i\|_X+\|b(z_i)\one_{F_i^c}\|_H\right)<\infty,
+ \qquad u_i=W_{F_i}(z_i),\quad \|u_i\|_G\ge\tfrac12 .
+\]
+Indeed normalization changes a restriction by at most its distance
+to the original unit vector, and scalar factors are bounded by two.
+
+For each $j$ in a fresh tail apply Lemma~\ref{q8:free} to
+$u_i/\|u_i\|_G$ to obtain $j$ positive normalized combinations.
+Their mean $v_j=\sum_{i\in H_j}d_i u_i$ has norm between $1/2$ and
+one and $0\le d_i\le2$, by restricting to each individual support.
+The finite sets $H_j$ are successive. Put
+$x_j=\sum_{i\in H_j}\sqrt{d_i}\,z_i$ and
+$c^{(j)}=\sum_{i\in H_j}\sqrt{d_i}\,b(z_i)\one_{F_i}$.
+Then $\Phi(c^{(j)})=v_j$ and
+\[
+ \|b(x_j)-c^{(j)}\|_H
+ \le\sqrt2\sum_{i\in H_j}\|b(z_i)\one_{F_i^c}\|_H\to0
+\]
+by the coordinate comparison in Lemma~\ref{q8:transfer}. The quadratic
+estimate gives $\|W(x_j)-v_j\|_G\to0$. Thus the disjoint $x_j$ are
+a seminormalized test sequence. Yet $\|(\id+T)x_j\|_X\to0$ by
+summability and $\|Tx_j\|_X\to0$ by definition, a contradiction.
+This proves the upper semi-Fredholm property for all $T\in\K$.
+Apply it to $tT$ and use Lemma~\ref{q3:path}.
+\end{proof}
+
+\subsection{Band projections in a new order}
+
+\begin{definition}[Transported operators]\label{q3:transport}\lean{BL.Q3.transport}
+\uses{q8:norm,core:band}
+Fix an isomorphism $U:X\to Y$ onto a Banach lattice. For an operator
+$A$ on $Y$ write $\widehat A=U^{-1}AU$. We use the same letter $B$
+for a band and its band projection when acting on vectors. A sign on
+$Y$ is $S=2B-\id$ for a band projection $B$. An atom is a positive
+nonzero $a$ for which $[0,a]\subset\R a$. Atoms are counted up to
+positive multiples.
+\end{definition}
+
+\begin{lemma}[Order limits and a band measure]\label{q3:bands}\lean{BL.Q3.bands}
+\uses{q3:transport}
+The spaces $Y,Y^*$ are separable and $Y$ is reflexive. Every increasing
+norm-bounded net of positive vectors in $Y$ converges in norm to its
+supremum. The lattice is Dedekind complete. There exist $e\in Y_+$,
+$\phi\in Y^*_+$ with $e^\perp=\{0\}$ and $\phi(y)>0$ for every
+$y>0$. On band projections $\lambda(B)=\phi(Be)$ is finite, strictly
+positive on nonzero bands, and countably additive on disjoint families.
+For each fixed $y\in Y$ one has $\|By\|_Y\to0$ as $\lambda(B)\to0$.
+Every sign is an isometric involution.
+\end{lemma}
+\begin{proof}
+\uses{q8:reflexive,q8:functions,core:lattice,core:dual,core:band}
+Separability transfers by $U$ and its adjoint, and reflexivity by
+$U^{**}$ intertwining the canonical embeddings. A bounded increasing
+positive net has a weak cluster point by weak compactness of the
+closed ball, obtained from weak-star compactness in the bidual.
+Every upper or lower order constraint on a tail survives at the
+cluster point by weak closedness of the closed convex cone. Hence the
+cluster point is the supremum. It lies in the norm closure of the
+convex hull of every tail by Hahn--Banach separation. A finite convex
+combination within $\eps$ of it is dominated by a later member of
+the net. Norm monotonicity on the positive differences gives norm
+convergence. For an arbitrary nonempty set bounded above take finite
+suprema including one fixed member and subtract that member. This
+proves Dedekind completeness.
+
+Choose dense sequences in the two unit balls and let $e,\phi$ be the
+sums of their respective moduli weighted by $2^{-j}$. Disjointness
+from $e$ implies disjointness from a dense set in the unit ball,
+hence from every vector. If $y>0$ some member of the dual sequence
+has nonzero pairing with $y$, so $\phi(y)>0$ by Lemma~\ref{core:dual}.
+For a nonzero band $Be\ne0$ since otherwise the band is disjoint from
+$e$. Finite joins, intersections and complements of bands act by
+$B+C-BC$, $BC$ and $\id-B$, respectively, by commutation and the
+decompositions in Lemma~\ref{core:band}. Arbitrary joins are the
+bands generated by the union. The projections of a positive vector
+on finite joins increase to its projection on the full join. Indeed
+their supremum lies in the join and the remaining difference is
+annihilated by every constituent projection. Norm convergence just
+proved gives countable additivity and also subadditivity on countable
+joins.
+
+If $\lambda(B_i)\to0$ while $\|B_i y\|$ stays above a fixed positive
+number, pass to summable $\lambda(B_i)$. Then $C_j=\bigvee_{i\ge j}B_i$
+satisfies $\phi(C_j e)\to0$. For fixed $y$ the decreasing vectors
+$C_j|y|$ converge in norm by the increasing-net assertion applied to
+their complements. Their limit belongs to every $C_j$, whose
+intersection is zero by strict positivity of $\lambda$. This
+contradicts $|B_j y|\le C_j|y|$. Finally the two parts of a band
+decomposition are disjoint, so $|Sy|=|y|$ and $S^2=\id$.
+\end{proof}
+
+\begin{lemma}[Approximating by disjoint bands]\label{q3:localize}\lean{BL.Q3.localize}
+\uses{q3:transport,q3:bands}
+Suppose finitely many sequences $y_i^a\in Y$ satisfy
+$\phi(|y_i^a|)\to0$ for each $a$. Given $\eps_j>0$, there are
+indices $i_j$ increasing and disjoint bands $B_j$ with
+$\|(\id-B_j)y_{i_j}^a\|_Y<\eps_j$ for every $a$.
+Given arbitrary signs $S_j$ there is one sign $S$ agreeing with
+$S_j$ on $B_j$ for all $j$.
+\end{lemma}
+\begin{proof}
+\uses{core:band,q3:bands}
+For $\delta>0$ let $A$ project on the band of $(|y|-\delta e)^+$.
+Since positive and negative parts are disjoint, $A|y|\ge\delta Ae$
+and $(\id-A)|y|\le\delta e$. Hence
+$\lambda(A)\le\phi(|y|)/\delta$. Choose $\delta_j$ with
+$\delta_j\|e\|<\eps_j/2$. For the next index $i_j$ take the join
+$A_j$ of these exceptional bands over $a$, with
+$\lambda(A_j)<2^{-j}\min(1,\tau_1,\ldots,\tau_{j-1})$. Choose
+$\tau_j>0$ so every band of mass below $\tau_j$ costs less than
+$\eps_j/2$ on the current vectors by Lemma~\ref{q3:bands}.
+Put $B_j=A_j(\id-\bigvee_{l>j} A_l)$. The stated error follows by
+subadditivity of $\lambda$. For $S_j=2C_j-\id$ use the sign of
+$\bigvee_j(B_j C_j)$. Its restriction to $B_i$ is the sign of
+$B_i C_i$ there, since all other joining bands are disjoint from $B_i$.
+\end{proof}
+
+\begin{lemma}[Band-preserving operators]\label{q3:center}\lean{BL.Q3.center}
+\uses{q3:transport,q3:bands}
+If $A$ on $Y$ commutes with every band projection then
+$|Ay|\le\|A\||y|$ for all $y$. If its restriction to a band $R$
+is nonzero, some nonzero subband $B$ of $R$ has $A|_{BY}$ invertible
+onto $BY$.
+\end{lemma}
+\begin{proof}
+\uses{q3:bands,core:band}
+If the first inequality failed, closedness of the cone would give
+$c>\|A\|$ with $(|Ay|-c|y|)^+\ne0$. Let $B$ be the band of this
+positive part. On it $|ABy|\ge c|By|$ and $ABy\ne0$, contradicting
+the norm bound.
+
+The span of the $Ce$ for band projections $C$ is dense. For $y\ge0$
+first approximate by $y\wedge ne$ using the principal band formula
+and Lemma~\ref{q3:bands}. For $0\le y\le ne$ and a positive integer $m$
+let $C_l$ project on the band of $(y-l e/m)^+$, $0\le l\le mn$.
+These decrease to $C_{mn}=0$. On $C_l-C_{l+1}$ the vector $y$ is
+between the restrictions of $l e/m$ and $(l+1)e/m$, and it vanishes
+off $C_0$. Thus the lower step sum differs from $y$ by at most
+$e/m$. Differences of positive vectors give density. Projecting
+gives the corresponding density on every band.
+
+Consequently $ARe\ne0$, since $A$ commutes with all $C$. Changing
+the sign of $A$ if needed, choose $0<a<c=\|A\|$ with
+$(ARe-aRe)^+\ne0$. On the band $B\le R$ of this positive part
+we have $aBe\le ABe\le cBe$. This persists on all $Ce$ for $C\le B$,
+and on all positive vectors of $BY$ by the positive step approximations.
+Thus $0\le\id-A/c\le (1-a/c)\id$ there. Its norm is at most
+$1-a/c<1$ by solidity and positivity. The geometric series proves
+invertibility on $BY$.
+\end{proof}
+
+\begin{lemma}[Simultaneous diagonals]\label{q3:diagonal}\lean{BL.Q3.diagonal}
+\uses{q3:transport,q3:tests}
+There are bounded operators $D_I$ on $Y$ indexed by all dyadic
+intervals including the root, commuting with every band projection,
+such that
+\[
+ P_I-\widehat{D_I}\in\K,\qquad
+ D_{[0,1]}=\id,\qquad D_I=D_{I_0}+D_{I_1}
+\]
+for the children $I_0,I_1$ of $I$.
+\end{lemma}
+\begin{proof}
+\uses{q3:bands,q3:localize,q3:commutator,q8:images}
+For any test sequence $x_j$ and fixed $I$ we first show
+\[
+ \sup_{S\ \mathrm{sign}}\|(P_I\widehat S-\widehat S P_I)x_j\|_X
+ \longrightarrow0 .
+\]
+Otherwise choose violating signs $S_j$ on a subsequence.
+Lemma~\ref{q8:images} applied to $U$ and $UP_I$ gives
+$\phi(|Ux_j|),\phi(|UP_Ix_j|)\to0$. By
+Lemma~\ref{q3:localize} on a further subsequence both vectors have
+norm tending to zero off common disjoint bands $B_j$. Paste the signs
+on these bands. Since signs are isometries, replacing $S_j$ by the
+resulting fixed sign changes each expression by a norm-null error.
+This contradicts Lemma~\ref{q3:commutator}.
+
+Direct the finite band partitions of the identity by refinement,
+using intersections for a common refinement. For each partition
+average $S U P_I U^{-1} S$ over its finitely many independent cell
+signs. The result is $\sum_B B U P_I U^{-1} B$, where $B$ runs over
+the cells, and has norm at most $\|U\|\|U^{-1}\|$.
+Take a common weak operator limit along an ultrafilter containing
+the refinement tails. Explicitly, each scalar pairing has a limit
+in a bounded closed interval. For fixed input it is a bounded linear
+functional of the testing member of $Y^*$, hence evaluation at a
+vector of $Y$ by reflexivity. These vectors define the bounded linear
+map $D_I$. The identity and child relations pass to the limits.
+A partition refining a given projection and its complement gives an
+average commuting with that projection, so $D_I$ commutes with it.
+
+On $X$, $\widehat S^2=\id$ and $\|\widehat S\|\le\|U^{-1}\|\|U\|$.
+Hence the just-proved supremum times this constant bounds
+$\|(P_I-\widehat S P_I\widehat S)x_j\|_X$. It also bounds the
+averages and their weak limits for each $j$ by weak closedness of
+balls. Thus $P_I-\widehat{D_I}\in\K$.
+\end{proof}
+
+\begin{lemma}[The number of atoms is finite]\label{q3:atoms}\lean{BL.Q3.atoms}
+\uses{q3:transport}
+There are only finitely many distinct atomic bands in $Y$.
+\end{lemma}
+\begin{proof}
+\uses{q3:bands,q3:diagonal,q3:weak,q8:small,q8:disjointize,q8:perturb,q8:noprojection,core:band}
+The band of an atom $a$ is $\R a$ since $y\wedge na$ lies on that
+line for $y\ge0$ and converges to the band projection in norm.
+Distinct atoms are disjoint, as a nonzero meet would be proportional
+to both. For any sequence of distinct atomic bands their join projects
+onto their closed span by norm convergence of finite band sums.
+
+If there were infinitely many, take $z_j\in X$ of norm one with
+$Uz_j$ positive on distinct atomic lines. They are weakly null. Indeed
+from any subsequence one can extract a weakly convergent subsequence
+of $Uz_j$ by diagonal extraction on a countable dense set in $Y^*$
+and reflexivity. Its limit is in the closed span by Hahn--Banach,
+and every individual atomic projection kills the limit since it
+eventually kills the sequence. Their join therefore kills the limit,
+which is zero. Every subsequence of $z_j$ spans a complemented
+subspace and has bounded biorthogonal functionals of norms at most
+$\|U^{-1}\|\|U\|$, by the transported atomic projections.
+If some subsequence has $L_1$ norms tending to zero, use
+Lemmas~\ref{q8:disjointize} and~\ref{q8:perturb} to obtain a
+complemented disjoint span in $X$, contradicting Proposition~\ref{q8:noprojection}.
+
+Thus discard finitely many terms so $\|z_j\|_1\ge c>0$.
+Since $D_I$ acts on each atomic line by a scalar $d_{I,j}$,
+Proposition~\ref{q3:weak} and Lemma~\ref{q3:diagonal} give
+$\|\one_I z_j-d_{I,j}z_j\|_1\to0$ for each fixed dyadic $I$.
+Choose a fixed level so fine that $\int_I|z_j|\le c/2$ on each
+of its cells for every $j$ by Lemma~\ref{q8:small}. For every real $d$,
+\[
+ \|\one_I z_j-d z_j\|_1
+ =|1-d|\int_I|z_j|+|d|\int_{I^c}|z_j|\ge\int_I|z_j|.
+\]
+Summing over the finite level contradicts $\|z_j\|_1\ge c$.
+\end{proof}
+
+\begin{lemma}[Signs on an atomless band]\label{q3:signs}\lean{BL.Q3.signs}
+\uses{q3:transport}
+Every nonzero band containing no atoms is infinite dimensional.
+If $R$ is an atomless band and $y\in RY$, there exist signs $S_l$
+with $S_l y\rightharpoonup0$.
+\end{lemma}
+\begin{proof}
+\uses{q3:bands,core:band,core:lattice}
+A band without a proper nonzero subband is totally ordered. Otherwise
+the positive and negative parts of a difference of incomparable vectors
+generate disjoint nonzero subbands. In a totally ordered band each
+$x>0$ is an atom. For $0\le z\le x$ let
+$a=\sup\{t\in[0,1]:t x\le z\}$ and use closedness and comparability
+to get $z=ax$, taking limits from both sides if $a<1$.
+Thus every nonzero atomless band splits into two nonzero disjoint
+subbands, which gives arbitrarily large independent families.
+
+For any $\delta>0$ each nonzero subband of $R$ contains a nonzero
+subband with $\lambda$ at most $\delta/2$, by repeatedly taking a
+smaller-mass child. Take a maximal disjoint family of such bands by
+the union-of-chains argument. It covers $R$ since the leftover would
+admit another one. It is countable since $\lambda$ is finite and
+strictly positive. Combine a tail of total mass at most $\delta/2$
+into one band to get a finite partition of $R$ with all masses at
+most $\delta$. Hence $\max_B\|By\|$ can be made arbitrarily small
+by Lemma~\ref{q3:bands}.
+
+For independent signs on such a partition, extended by one off $R$,
+and $f$ in the unit ball of $Y^*$,
+\[
+ \E |f(S y)|^2=\sum_B |f(By)|^2
+ \le\max_B\|By\|\,\sum_B|f(By)|
+ \le\max_B\|By\|\,\|y\|.
+\]
+For the last inequality choose the signs of $f(By)$. For the first
+$l$ functionals of a dense sequence in that unit ball make the sum
+of expectations less than $l^{-2}$. Some sign realizes this bound
+on the sum of squares. Boundedness and density give weak convergence.
+For $y=0$ take the identity signs.
+\end{proof}
+
+\begin{lemma}[Projections after removing atoms]\label{q3:projections}\lean{BL.Q3.projections}
+\uses{q3:diagonal,q3:atoms}
+Let $R$ be the band projection in $Y$ complementary to the sum of
+the $d$ atomic projections. For every dyadic $I$ put
+$Q_I=\widehat{R D_I}$. These operators are projections on $X$,
+commute with all transported signs and satisfy
+\[
+ P_I-Q_I\in\K,\quad Q_{[0,1]}=\widehat R,\quad
+ Q_I=Q_{I_0}+Q_{I_1},\quad Q_{I_0}Q_{I_1}=Q_{I_1}Q_{I_0}=0.
+\]
+\end{lemma}
+\begin{proof}
+\uses{q3:stability,q3:center,q3:fred,q3:signs}
+Write $D=\widehat{D_I}$ and $P=P_I$. Then
+$D^2-P^2=D(D-P)+(D-P)P$ belongs to $\K$, so $D^2-D\in\K$.
+If $D_I^2-D_I$ were nonzero on $RY$, Lemma~\ref{q3:center} would
+give a nonzero subband $B$ of $R$ where it was invertible. Compose
+on the left with its inverse there after projecting onto $B$, and
+transport. This places $\widehat B$ in $\K$. Yet
+$\id-\widehat B$ has infinite-dimensional kernel by
+Lemma~\ref{q3:signs}, contradicting Proposition~\ref{q3:fred}.
+Thus $R D_I$ is idempotent by commutation. Removing
+$(\id-R)D_I$ costs only finite rank. Linearity gives the root and
+sum identities, and commutation with signs follows from commutation
+with bands. Finally if $A,B,A+B$ are idempotents then $AB+BA=0$.
+Multiply on both sides by $A$ to get $2ABA=0$, then on one side at
+a time to conclude $AB=BA=0$.
+\end{proof}
+
+\begin{lemma}[Indices on the tree]\label{q3:indices}\lean{BL.Q3.indices}
+\uses{q3:projections,q3:freddef}
+The operators
+\[
+ A_I=P_I|_{Q_I X}:Q_I X\to P_I X,\qquad
+ B_I=Q_I|_{P_I X}:P_I X\to Q_I X
+\]
+are Fredholm with opposite indices. For $k_I=\operatorname{ind} A_I$,
+\[
+ k_{[0,1]}=-d,\qquad k_I=k_{I_0}+k_{I_1}.
+\]
+\end{lemma}
+\begin{proof}
+\uses{q3:products,q3:fred,q3:stability}
+Write $P=P_I$, $Q=Q_I$, $A=A_I$, $B=B_I$.
+Extend $AB$ and $BA$ by the identity on the respective complementary
+summands. The extensions are
+$\id+P(Q-P)P$ and $\id+Q(P-Q)Q$. The perturbations are in $\K$ by
+Lemma~\ref{q3:stability}. Both products are Fredholm of index zero by
+Proposition~\ref{q3:fred} and direct sums. The product lemma now
+gives the assertion about the factors. At the root $A$ is inclusion
+of a subspace of codimension $d$.
+
+For children $J,H$ decompose the source and target by their two
+projections. Put $A'=A_J\oplus A_H$. On $QX$ the difference $A-A'$
+equals the restriction of $L=P_J Q_H+P_H Q_J$. Here $LQ=L$, and
+$L\in\K$ since $P_JQ_H=P_J(Q_H-P_H)$ and likewise with the children
+interchanged. Thus $BA'$ extended by the identity on $(\id-Q)X$ is
+$\id+Q(P-Q)Q-QL$, again of index zero. Since $A'$ is already
+Fredholm by the child assertions, the product formula gives
+$\operatorname{ind} A'=-\operatorname{ind}B=\operatorname{ind}A$.
+Additivity on the direct sum proves the identity.
+\end{proof}
+
+\begin{theorem}[Answer to Q3]\label{q3:main}\lean{BL.Q3.main}\leanok
+\uses{q8:norm,q3:transport}
+Every Banach lattice isomorphic to $X$ is atomless. No closed
+subspace of $X$ of finite positive codimension, in particular no
+hyperplane, is isomorphic to a Banach lattice.
+\end{theorem}
+\begin{proof}\leanok
+\uses{q3:indices,q3:localize,q3:signs,q3:weak,q3:projections,q8:reflexive,q8:images,q8:quadratic,q8:chain,q8:separated}
+Suppose $d>0$. By Lemma~\ref{q3:indices} start at the root and
+successively take a negative-index child, obtaining nested dyadic
+$I_j$ with $|I_j|=2^{-j}$. Write $P_j=P_{I_j}$ and $Q_j=Q_{I_j}$.
+The reverse maps $B_{I_j}$ have positive index and hence nonzero
+kernel. Pick unit vectors $x_j\in P_j X\cap\ker Q_j$.
+They tend to zero in measure and are weakly null. In particular
+$\|(\id-\widehat R)x_j\|_X\to0$ since this projection has finite
+rank. By Lemma~\ref{q8:images}, $\phi(|Ux_j|)\to0$. On a subsequence
+use Lemma~\ref{q3:localize} to find disjoint bands $B_j$ with
+$\|(\id-B_j)Ux_j\|_Y\to0$, keeping the corresponding intervals.
+
+Choose $r_j$ so $\|W_{(r_j,\infty)}(x_j)\|_G<1/j$.
+For fixed $j$, Lemma~\ref{q3:signs} gives signs $S_l$ with
+$S_l R U x_j\rightharpoonup0$ as $l\to\infty$.
+Since $Q_j$ commutes with the transported signs and
+$Q_j\widehat R=Q_j$, all $\widehat S_l\widehat R x_j$ lie in
+$\ker Q_j$. Apply Proposition~\ref{q3:weak} to $P_j-Q_j$ to obtain
+\[
+ \|P_j\widehat S_l\widehat R x_j\|_1\longrightarrow0.
+\]
+On the finitely many levels through $r_j$, each $b_I$ for $X$ is
+continuous in $L_1$. Choose one sign $S^{(j)}$ with
+$\|W_{[1,r_j]}(P_j\widehat{S^{(j)}}\widehat R x_j)\|_G<1/j$.
+
+Paste these signs on the disjoint bands $B_j$ to form one sign $S$,
+and set $y_j=\widehat S x_j$. The difference between $y_j$ and
+$\widehat{S^{(j)}}\widehat R x_j$ has norm bounded by
+\[
+ \|U^{-1}\|\left(2\|(\id-B_j)Ux_j\|_Y+\|(\id-R)Ux_j\|_Y\right)
+ \longrightarrow0 .
+\]
+Thus $\|W_{[1,r_j]}(P_j y_j)\|_G\to0$ by Lemma~\ref{q8:quadratic}.
+The $y_j$ are equivalent to the $x_j$ by one fixed isomorphism and
+are null in measure by Lemma~\ref{q8:images}.
+
+For $x_j$ retain cells inside $I_j$ at levels $\le r_j$. For $y_j$
+retain cells outside $I_j$ at all levels and those inside only at
+levels $>r_j$. Crossing cells cost a vanishing amount by
+Lemma~\ref{q8:chain}. The other losses for $x_j$ are bounded by its
+chosen tail, since $x_j$ vanishes outside $I_j$. For $y_j$ the other
+loss is dominated by $W_{[1,r_j]}(P_j y_j)$, by locality on each
+inside cell. This violates Lemma~\ref{q8:separated}, proving $d=0$.
+
+Finally any closed subspace of codimension $k\ge1$ splits off a
+$k$-dimensional complement by lifting a quotient basis. If the subspace
+were isomorphic to a Banach lattice $V$, then $X$ would be isomorphic
+to $V\oplus_\infty\R^k$ with coordinate order. The extra coordinate
+lines contain atoms, contradicting the result just proved.
+\end{proof}
+
+\section{Q6. Unconditional bases in complemented lattices}
+
+Use $Z$ from Definition~\ref{q8:norm}. Its increasing local exponents
+will permit unconditional sums of finite-rank operators. We first
+explain the basis convention and then construct the ambient space.
+
+\begin{definition}[Unconditional basis]\label{q6:basis}\lean{BL.Q6.basis}
+An unconditional basis $(x_i)$ of a Banach space $V$ consists of
+nonzero vectors such that every $x$ has a unique expansion
+$\sum_i a_i x_i$ convergent unconditionally, meaning convergence of
+the net of sums over finite subsets ordered by inclusion. A basis is
+$1$-unconditional if every finite coefficient multiplier of modulus
+at most one acts contractively.
+\end{definition}
+
+\begin{lemma}[Basis projections and the dual]\label{q6:projections}\lean{BL.Q6.projections}
+\uses{q6:basis}
+Unconditional bases may be normalized. For a normalized one there
+are continuous coefficient functionals $f_i$ with $1\le\|f_i\|\le K$
+and
+\[
+ \left\|\sum_i s_i f_i(\cdot)x_i\right\|\le K
+ \qquad(|s_i|\le1,\ s\text{ finitely supported}).
+\]
+Every subsequence has complemented closed span. If $V$ is reflexive,
+$(f_i)$ is an unconditional basis of $V^*$ and its subsequences also
+have complemented closed spans.
+\end{lemma}
+\begin{proof}
+Scaling the basis rescales the coefficients inversely. On coefficient
+sequences giving unconditionally convergent series use the norm
+$\sup_{F\ \mathrm{finite}}\|\sum_{i\in F}a_i x_i\|$. It is finite
+since finite sums over a sufficiently late tail are uniformly small
+by the net Cauchy criterion. A Cauchy sequence in this norm has a
+coordinatewise limit by singleton tests. Every uniform bound for
+finite sums of differences passes to that limit. Approximating by
+one sequence in the Cauchy family makes all late finite sums of the
+limit small, so its net is Cauchy and converges by completeness.
+Thus the coefficient space is Banach and the summation map is a
+bounded bijection onto $V$. Its inverse is bounded by the bounded
+inverse theorem. This gives continuity of the $f_i$ and a common
+bound for all finite subset projections. The difference of two such
+projections gives the sign bound, and convex combinations of finite
+sign choices give every finite multiplier, with some constant $K$.
+Singleton tests give the stated bounds on $f_i$. The limit of finite
+projections within any subset exists by unconditional convergence
+and acts as the identity on the closed span indexed by that subset.
+
+Under reflexivity the $f_i$ span a dense subspace of the dual.
+Otherwise Hahn--Banach gives a nonzero bidual element annihilating
+them all. It is evaluation at a vector with every coefficient zero.
+The adjoints of the finite multiplier operators have the same bounds
+and act by the corresponding multipliers on this dense span. Thus
+finite subset sums $\sum_{i\in F} f(x_i)f_i$ converge to $f$ for
+every $f$ by approximation. Evaluation at the $x_i$ gives uniqueness,
+and the same projection argument applies.
+\end{proof}
+
+\subsection{Finite-rank operators with unconditional bounds}
+
+\begin{definition}[Successive averaging operators]\label{q6:averages}\lean{BL.Q6.averages}
+\uses{q8:coordinates,q8:norm,q8:functions}
+Choose probability vectors $(c_{jm})_{m\ge1}$ of finite successive
+supports with $c_{jm}\le1/(m\log(m+1))$. Indeed the sum of these
+upper bounds on $2^l\le m<2^{l+1}$ is at least
+$1/(2(l+1)\log 2)$, so take terms in each fresh tail and shorten
+the last to reach mass one. Write
+\[
+ F_0=A_0=0,\qquad F_j=\sum_m c_{jm}E_m,\quad
+ A_j=F_j-F_{j-1},\quad D_j=A_{j-1}+A_j+A_{j+1}\qquad(j\ge1).
+\]
+These act on $Z$. Each $E_m$ uses finitely many integrals bounded by
+$\|x\|_1\lesssim\|x\|_Z$ and has range spanned by bounded indicators.
+\end{definition}
+
+\begin{lemma}[Coefficients of a signed sum]\label{q6:tails}\lean{BL.Q6.tails}
+\uses{q6:averages}
+For finite $s$ with $|s_j|\le1$, write
+$T=\sum_j s_j A_j=\sum_m d_m E_m$ using
+$d_m=\sum_j(s_j-s_{j+1})c_{jm}$. Then
+\[
+ |d_m|\le\frac{2}{m\log(m+1)},\qquad
+ \left|\sum_{m\ge l}d_m\right|\le1\quad(l\ge1).
+\]
+\end{lemma}
+\begin{proof}
+The expression follows by collecting the $F_j$ coefficients. At most
+one $c_{jm}$ is nonzero for fixed $m$. Put $t_{0l}=0$ and
+$t_{jl}=\sum_{m\ge l}c_{jm}$ for $j>0$. By successive supports
+$t_{jl}$ increases to one. The tail coefficient sum equals
+$\sum_j s_j(t_{jl}-t_{j-1,l})$, giving the second bound.
+\end{proof}
+
+\begin{lemma}[Local dyadic transforms]\label{q6:local}\lean{BL.Q6.local_transform}
+\uses{q8:coordinates,q8:norm,q6:tails}
+Let the finite family $(d_m)$ satisfy the tail bound of
+Lemma~\ref{q6:tails}. On $I\in\D_n$ with $n\ge1$ put
+$Lx=\sum_{m\ge n} d_m E_m x$. For $1<r<2$ and $x\in L_r(I)$, extend $x$ by zero outside $I$. Then
+\[
+ \int_I |Lx|^r\le r\left(\frac{6}{r-1}+\frac4{2-r}\right)
+                 \int_I |x|^r\qquad(1<r<2).
+\]
+In particular $\rho_I^Z(Lx)\lesssim\rho_I^Z(x)$ uniformly.
+\end{lemma}
+\begin{proof}
+All averages used on $I$ depend only on $x|_I$. Set
+$b_l=\sum_{m\ge l}d_m$ and take $M\ge n$ above all active indices.
+Then $L=b_n E_n+\sum_{l=n+1}^M b_l(E_l-E_{l-1})$. On $L_2(I)$
+the terms without coefficients are mutually orthogonal projections.
+Indeed each cell average projects orthogonally to the functions
+constant on its cells, by the zero-integral property of the error,
+and the ranges are nested. Thus $L$ is an $L_2(I)$ contraction.
+
+For $t>0$ and integrable $x$, put $v=E_Mx$ on $I$. Then $Lv=Lx$
+and $\int_I|v|\le\int_I|x|$. Select maximal dyadic subcells of
+$I$ through level $M$ with average of $|v|$ above $t$. They are
+disjoint and their total measure is at most $\int_I|v|/t$. If $I$
+is selected the weak bound below is immediate. Otherwise replace
+$v$ on each such cell by its signed mean, obtaining $g$. Parent
+averages bound these new values by $2t$, and elsewhere $|v|\le t$
+by the level $M$ cells. Thus
+$\int_I |g|^2\le2t\int_I|x|$. Each removed difference on a cell has
+zero integral and every dyadic average of it vanishes outside that
+cell. Outside the selected cells use $Lv=Lg$, the contraction and
+Chebyshev to obtain
+\[
+ |\{|Lx|>t\}\cap I|\le 3 t^{-1}\int_I |x|.
+\]
+Now split $x$ at height $t$, use this weak bound for the part above
+$t$ and the squared bound for the rest, each at output height $t/2$.
+This gives
+\[
+ |\{|Lx|>t\}\cap I|\le
+ \frac6t\int_{I\cap\{|x|>t\}}|x|
+ +\frac4{t^2}\int_{I\cap\{|x|\le t\}}|x|^2 .
+\]
+Integrate against $r t^{r-1}\,dt$. Tonelli and
+$\int_0^u r t^{r-1}dt=u^r$ give the left side in the statement.
+At $u=|x|>0$ the two right integrals in $t$ equal
+$6r u^r/(r-1)$ and $4r u^r/(2-r)$, with zero contribution at $u=0$.
+Finally $p_n\in[p_1,p]\subset(1,2)$.
+\end{proof}
+
+\begin{lemma}[Uniform signed bounds]\label{q6:uniform}\lean{BL.Q6.uniform}
+\uses{q6:averages}
+For all finitely supported $s$ with $|s_j|\le1$,
+\[
+ \left\|\sum_j s_j A_j\right\|_{Z\to Z}
+ +\left\|\sum_j s_j D_j\right\|_{Z\to Z}\lesssim1 .
+\]
+\end{lemma}
+\begin{proof}
+\uses{q6:tails,q6:local,q8:window,q8:functions,q8:coordinates}
+Write $T=\sum_j s_j A_j$ as in Lemma~\ref{q6:tails}, and split it
+for each level $n$ into $T_{<n}+T_{\ge n}$ by the expectation index.
+On level $n$ the late part satisfies
+$b_I(T_{\ge n}x)\lesssim b_I(x)$ by Lemma~\ref{q6:local}.
+The early part is constant on every cell at that level. By
+$\|E_m x\|_2\le\|h_m(x)\|_2\lesssim m^\gamma\|x\|_Z$,
+\[
+ \begin{split}
+ \sum_{n\ge1}\sum_{I\in\D_n} b_I(T_{<n}x)^2
+ &=\sum_{n\ge1}a_n^2\|T_{<n}x\|_2^2\\
+ &\lesssim\|x\|_Z^2\sum_{n\ge2}n^{-1-2\gamma}
+    \left(\sum_{m<n}\frac{m^{\gamma-1}}{\log(m+1)}\right)^2\\
+ &\lesssim\|x\|_Z^2\sum_{n\ge2}\frac1{n\log^2(n+1)}
+ \lesssim\|x\|_Z^2 .
+ \end{split}
+\]
+Indeed $\sum_{m\le u}m^{\gamma-1}\lesssim u^\gamma$ by integral
+comparison. Through $\sqrt n$ the inner sum costs $O(n^{\gamma/2})$,
+above it $O(n^\gamma/\log(n+1))$, and the latter absorbs the former.
+The final series converges by grouping into $[2^l,2^{l+1})$ and
+summing $O(l^{-2})$. Use $(a+b)^2\le2a^2+2b^2$ in each cell.
+The late terms are dominated by a constant times $W(x)$ and the
+early terms cost at most their coefficient sum since $\|w_I\|_G\le1$.
+This proves the bound for $T$. For the $D_j$ sum use three shifts
+of the scalar family and the triangle inequality.
+\end{proof}
+
+\begin{lemma}[Rank-one splitting]\label{q6:split}\lean{BL.Q6.split}
+\uses{q6:averages}
+Let $m_j=\max\supp(c_{j\cdot})$. For $I\in\D_{m_j}$ put
+$a_{jI}(x)=|I|^{-1}\int_I A_j x$ and $y_{jI}=D_j\one_I$. Then
+\[
+ x=\sum_{j,I} a_{jI}(x)y_{jI}
+ \quad\text{for every dyadic step function }x
+\]
+with only finitely many active $j$. For any finite family of multipliers
+$|s_{jI}|\le1$,
+\[
+ \left\|\sum_{j,I}s_{jI}a_{jI}(x)y_{jI}\right\|_Z\lesssim\|x\|_Z
+ \qquad (x\in Z).
+\]
+\end{lemma}
+\begin{proof}
+\uses{q6:uniform,q8:reflexive,q8:signs}
+The identity $E_m E_l=E_{\min(m,l)}$ follows by averaging on nested
+partitions. Thus $F_iF_k=F_i$ for $0<i<k$, the operators commute,
+and $A_iA_j=0$ for $|i-j|>1$ by subtraction. On step functions
+$F_j x=x$ eventually and $\sum_j A_j x=x$ by telescoping. Each
+$A_jx$ is constant on level $m_j$. Apply the telescoping identity
+to it to obtain $A_jx=D_j A_jx$, proving the formula.
+
+Let $F$ be the finite set of active $j$ in the multiplier family
+and put $s_j=\sum_I s_{jI}\one_I$ with missing coefficients zero.
+For $f\in Z^*$ write $f$ and $D_j^*f$ as integral densities. The
+absolute value of the pairing in question is
+\[
+ \left|\sum_{j\in F}\int s_j(A_j x)(D_j^*f)\right|
+ \le\int \left(\sum_{j\in F}|A_jx|^2\right)^{1/2}
+          \left(\sum_{j\in F}|D_j^* f|^2\right)^{1/2}.
+\]
+The first factor has $Z$ norm at most
+$\sqrt3\,\E\|\sum_{j\in F}\eps_j A_jx\|_Z\lesssim\|x\|_Z$
+by the pointwise sign inequality and the lattice triangle inequality.
+The second has $Z^*$ norm bounded by $C\|f\|_{Z^*}$ by the same
+argument applied to the adjoints, using the signed bound for $D_j$.
+Proposition~\ref{q8:reflexive} bounds the integral by the product of
+these norms. Take the supremum over the dual unit ball.
+\end{proof}
+
+\begin{proposition}[The complemented embedding]\label{q6:embedding}\lean{BL.Q6.embedding}
+\uses{q8:norm,q6:basis}
+The space $Z$ embeds as a complemented subspace of a Banach space
+with a $1$-unconditional basis.
+\end{proposition}
+\begin{proof}
+\uses{q6:split,q8:functions,q6:projections}
+Keep the countable set of pairs with $y_{jI}\ne0$. Complete its finite
+arrays for the norm
+\[
+ \|a\|_V=\sup_{|s_{jI}|\le1}
+ \left\|\sum_{j,I}s_{jI}a_{jI}y_{jI}\right\|_Z .
+\]
+It is finite by the triangle inequality, a norm by singleton tests,
+and all coordinate masks of modulus at most one act contractively.
+Finite subset projections converge to the identity by density and
+contractivity. Each coordinate extends continuously by
+$|a_{jI}|\|y_{jI}\|_Z\le\|a\|_V$, giving uniqueness of the coordinate
+expansion. Thus the coordinate vectors in any enumeration form a
+$1$-unconditional basis and may be normalized. The kept set is
+infinite since the synthesis formula spans all dyadic step functions.
+
+The synthesis map $R:a\mapsto\sum a_{jI}y_{jI}$ on finite arrays
+extends contractively to $V$. The coefficient map
+$J:x\mapsto(a_{jI}(x))$ on dyadic step functions takes values in
+the finite arrays and is bounded by Lemma~\ref{q6:split}. It extends
+to $Z$ by density, and $RJ=\id_Z$ by that same formula and continuity.
+Thus $JR$ is a bounded projection onto $JZ$.
+\end{proof}
+
+\subsection{Excluding an unconditional basis in the range}
+
+\begin{lemma}[From a dual projection to a primal one]\label{q6:dualprojection}\lean{BL.Q6.dualProjection}
+\uses{q8:norm}
+If in $Z^*$ an infinite disjoint sequence of nonzero vectors has
+complemented closed span, the same holds in $Z$.
+\end{lemma}
+\begin{proof}
+\uses{q8:reflexive,q8:functions}
+Normalize the disjoint densities $g_i$ and take disjoint supports
+$B_i$ modulo null sets. Let $P$ project onto their closed span.
+Restriction to $B_i$ on that span gives the component on the line
+$\R g_i$. Hence by reflexivity there is $v_i\in Z$ with
+$\one_{B_i}P\phi=\phi(v_i)g_i$ for all $\phi\in Z^*$. On the span
+the finite subset projections converge to the identity by density
+and contractivity, so $P\phi=\sum_i\phi(v_i)g_i$. Put
+$u_i=\one_{B_i}v_i$. These vectors are disjoint and
+$g_j(u_i)=\delta_{ij}$ by applying the component formula to $g_j$.
+
+Identify the bidual with $Z$. For finite $F$ and
+$s=\sum_{i\in F}\eps_i\one_{B_i}$, let $M_s$ be multiplication by $s$.
+Since $g_i(M_s x)=0$ off $F$ and equals $\eps_i g_i(x)$ on $F$,
+the formula for $P\phi$ gives
+$P^* M_s x=\sum_{i\in F}\eps_i g_i(x)v_i$ by pairing against every
+$\phi$. Multiply again by $s$ and average the independent signs.
+The resulting bound is
+\[
+ \left\|\sum_{i\in F} g_i(x)u_i\right\|_Z\le\|P\|\|x\|_Z .
+\]
+When $\min F>m$, apply it to $\one_{\bigcup_{i>m}B_i}x$ without
+changing the sum. This vector tends to zero by absolute continuity
+and disjointness. The series therefore converges in norm and defines
+a bounded operator into the closed span fixing every $u_i$. This is
+the desired projection.
+\end{proof}
+
+\begin{lemma}[A basis forces a disjoint complemented span]\label{q6:alternative}\lean{BL.Q6.alternative}
+\uses{q6:basis,q8:norm}
+If $Z$ had an unconditional basis it would have an infinite disjoint
+sequence of nonzero vectors with complemented closed span.
+\end{lemma}
+\begin{proof}
+\uses{q6:projections,q8:reflexive,q8:functions,q8:signs,q8:disjointize,q8:perturb,q6:dualprojection}
+Take a normalized unconditional basis $(x_i)$ with coefficient
+functionals $(f_i)$. These are seminormalized unconditional bases
+in $Z$ and $Z^*$ by reflexivity. Suppose first that
+$\inf_i\|x_i\|_1>0$ and $\inf_i\|f_i\|_1>0$. For either basis
+$(v_i)$ in its corresponding space $V$, integrate against $\one$
+in Lemma~\ref{q8:signs} and use the signed operator bound to get
+\[
+ \left(\sum_i |a_i|^2\|v_i\|_1^2\right)^{1/2}
+ \le\sqrt3\,\E\left\|\sum_i\eps_i a_i v_i\right\|_1
+ \lesssim \left\|\sum_i a_i v_i\right\|_V
+\]
+for finite coefficients. Thus both bases have lower $\ell_2$
+estimates. Applying the dual estimate to
+$\sum_{i\in F}f(x_i)f_i$, of norm at most $K\|f\|_{Z^*}$ by the
+adjoint projection bound, yields
+$\sum_{i\in F}|f(x_i)|^2\lesssim\|f\|_{Z^*}^2$ uniformly in finite
+$F$. Cauchy--Schwarz and Hahn--Banach give the upper $\ell_2$
+estimate for $(x_i)$. The map from the $\ell_2$ basis to $(x_i)$
+therefore extends to an isomorphism onto $Z$, since its range is
+closed and dense. Every closed subspace is then complemented by
+transporting the orthogonal projection. Take, for instance, the
+span of indicators of the disjoint intervals $(2^{-i},2^{1-i}]$.
+
+Otherwise one of the bases has a subsequence tending to zero in
+$L_1$, hence in measure. In the corresponding function ideal apply
+Lemma~\ref{q8:disjointize} with errors of sufficiently small sum,
+using Lemma~\ref{q8:functions} or Proposition~\ref{q8:reflexive}.
+The selected basis subsequence has complemented span and uniformly
+bounded biorthogonal functionals, given by $f_i$ or evaluation at
+$x_i$. Lemma~\ref{q8:perturb} makes the disjoint approximants a
+complemented sequence, still nonzero by the small errors. In the
+dual case apply Lemma~\ref{q6:dualprojection}.
+\end{proof}
+
+\begin{theorem}[Answer to Q6]\label{q6:main}\lean{BL.Q6.main}\leanok
+\uses{q6:basis,q8:norm}
+There exists a separable reflexive Banach function lattice on $[0,1]$
+isomorphic to a complemented subspace of a space with a
+$1$-unconditional basis, while the lattice itself has no unconditional
+basis.
+\end{theorem}
+\begin{proof}\leanok
+\uses{q8:functions,q8:reflexive,q6:embedding,q6:alternative,q8:noprojection}
+Take $Z$ with the embedding of Proposition~\ref{q6:embedding}.
+Lemma~\ref{q6:alternative} and Proposition~\ref{q8:noprojection}
+exclude a basis as claimed.
+\end{proof}

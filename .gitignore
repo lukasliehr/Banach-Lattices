@@ -1,0 +1,16 @@
+.build/
+blueprint/web/
+blueprint/print/
+blueprint/lean_decls
+*.aux
+*.out
+*.log
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.paux
+*.pyc
+__pycache__/
+
+.lake/

@@ -1,0 +1,291 @@
+\documentclass[reqno,a4paper,12pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Problems in Banach lattice theory -- Formalized results}
+}
+\setlist[enumerate,1]{label=(\roman*),leftmargin=2.2em,itemsep=4pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\operatorname{Id}}
+\newcommand{\FBL}{\mathrm{FBL}}
+\newcommand{\clspan}{\overline{\operatorname{span}}\,}
+\newcommand{\eps}{\varepsilon}
+
+% The blue names link to the public Lean declarations.
+\newcommand{\lean}[2]{%
+  \href{https://github.com/lukasliehr/Banach-Lattices/blob/main/Showcase.lean\#L#1}%
+       {\textcolor{blue}{\normalfont\small\texttt{[\detokenize{#2}]}}}}
+\newtheoremstyle{result}{8pt plus 2pt}{8pt plus 2pt}{\itshape}{}%
+  {\bfseries}{.}{.45em}{\thmname{#1}\thmnumber{ #2}\thmnote{ #3}}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+
+\begin{document}
+
+\title[Problems in Banach lattice theory]%
+  {Problems in Banach lattice theory\\ Formalized results}
+
+\begin{abstract}
+We state the twelve main results of \emph{Problems in Banach lattice theory}
+formalized in Lean. The name in blue after each statement number links to
+the corresponding declaration in \texttt{Showcase.lean}. The proofs are in
+\texttt{Showcase\_WithProofs.lean}.
+\end{abstract}
+
+\maketitle
+\section{Main results}
+
+\subsection*{Basic notions}
+All spaces are real. By an operator we mean a bounded linear map, and by
+an isomorphism we mean a linear isomorphism of Banach spaces. A Banach
+lattice is a vector lattice with a complete norm satisfying
+$\|x\|\le\|y\|$ whenever $|x|\le |y|$. We say that $E$ is
+\emph{complemented} in $X$ if there are operators $T:E\to X$ and
+$R:X\to E$ such that $RT=\id_E$. The norm product of this factorization
+of $\id_E$ is $\|T\|\|R\|$. The projection $TR$ onto $T(E)$ need not
+be positive.
+
+\subsection*{Complementation in AM-spaces}
+A Banach lattice $X$ is an \emph{AM-space} if
+\[
+  \|x\vee y\|=\max\{\|x\|,\|y\|\}\qquad(x,y\in X_+).
+\]
+For $\lambda\ge1$, a Banach space is an $\mathcal L_{\infty,\lambda}$-space
+if every finite-dimensional subspace is contained in a finite-dimensional
+subspace $F$ whose Banach--Mazur distance to $\ell_\infty^{\dim F}$ is at
+most $\lambda$. An $\mathcal L_\infty$-space is an
+$\mathcal L_{\infty,\lambda}$-space for some finite $\lambda$.
+
+\begin{theorem}[\lean{32}{q1}]\label{thm:q1}
+There is a sequence $(E_N)_{N=1}^\infty$ of
+$\mathcal L_{\infty,2}$-spaces such that $\id_{E_N}$ factors through a
+Banach lattice with norm product at most $\sqrt2$, whereas every
+factorization of $\id_{E_N}$ through an AM-space has norm product at least
+\[
+  \frac{\sqrt N}{4\sqrt2(1+\sqrt2)}.
+\]
+The space $E=(\bigoplus_{N=1}^\infty E_N)_{c_0}$ is an
+$\mathcal L_{\infty,2}$-space complemented in a Banach lattice and in no
+AM-space.
+\end{theorem}
+
+For a compact Hausdorff space $K$, let $C(K)$ denote the Banach lattice
+of continuous real-valued functions on $K$ with the supremum norm and
+the pointwise order.
+
+\begin{theorem}[\lean{40}{q5}]\label{thm:q5}
+There are an AM-space $X$ and a compact Hausdorff space $K$ such that
+$X$ is complemented in $C(K)$ and $X$ is not isomorphic to $C(L)$ for
+any compact Hausdorff space $L$.
+\end{theorem}
+
+\subsection*{Order completeness and rearrangement invariant spaces}
+A Banach lattice is \emph{Dedekind $\sigma$-complete} if every increasing
+sequence bounded above has a supremum. A Banach space has the \emph{metric
+approximation property} if its identity can be approximated uniformly on
+compact sets by finite-rank contractions.
+
+\begin{theorem}[\lean{51}{q7}]\label{thm:q7}
+No Dedekind $\sigma$-complete Banach lattice contains a complemented copy
+of $C[0,1]$. In particular, the separable Banach lattice $C[0,1]$ has the
+metric approximation property and admits no complemented embedding into
+any rearrangement invariant Banach function or sequence space.
+\end{theorem}
+
+Here a Banach function space is an ideal of measurable functions modulo
+almost everywhere equality, equipped with a Banach lattice norm.
+The ideal property means that $|f|\le |g|$ almost everywhere and
+membership of $g$ imply membership of $f$. Every such ideal is Dedekind
+$\sigma$-complete. The same holds for sequence ideals.
+
+\subsection*{Disjoint sequences and hyperplanes}
+Two vectors $x,y$ in a Banach lattice are \emph{disjoint} if
+$|x|\wedge|y|=0$. An \emph{atom} is a vector $a>0$ such that every
+$0\le x\le a$ is a scalar multiple of $a$. A lattice without atoms is
+called \emph{atomless}. We use Lebesgue measure on $[0,1]$.
+
+\begin{theorem}[\lean{60}{q8}]\label{thm:q8}
+There exists a separable infinite-dimensional reflexive Banach function
+lattice $X$ on $[0,1]$ such that for every sequence $(x_j)_{j=1}^\infty$
+of pairwise disjoint nonzero vectors in $X$, the closed subspace
+$\clspan\{x_j:j\in\N\}$ is not complemented in $X$.
+\end{theorem}
+
+\begin{theorem}[\lean{68}{q3}]\label{thm:q3}
+The space $X$ in Theorem~\ref{thm:q8} can be chosen so that every Banach
+lattice isomorphic to $X$ is atomless. For every closed subspace $Y$ of
+$X$ with $0<\dim(X/Y)<\infty$, the space $Y$ is not isomorphic to any
+Banach lattice. In particular, this holds for every closed hyperplane of $X$.
+\end{theorem}
+
+Indeed, if such a $Y$ were isomorphic to a Banach lattice $V$ and
+$\dim(X/Y)=d$, then $X$ would be isomorphic to
+$V\oplus_\infty\R^d$. Each coordinate line in the second summand
+contains an atom for the coordinatewise order.
+
+\subsection*{Unconditional bases}
+An \emph{unconditional basis} $(u_i)_{i\in I}$ of a Banach space $Y$
+gives every $y\in Y$ a unique expansion $y=\sum_{i\in I}a_i u_i$ in
+which the sums over finite subsets of $I$, ordered by inclusion, converge
+in norm. The basis is \emph{$1$-unconditional} if for every finite
+$F\subset I$ and all scalars $a_i,s_i$ with $|s_i|\le1$,
+\[
+  \left\|\sum_{i\in F}s_i a_i u_i\right\|
+  \le \left\|\sum_{i\in F}a_i u_i\right\|.
+\]
+
+\begin{theorem}[\lean{77}{q6}]\label{thm:q6}
+There is a separable reflexive Banach function lattice $Z$ on $[0,1]$
+isomorphic to a complemented subspace of a Banach space with a
+$1$-unconditional basis, while $Z$ has no unconditional basis.
+\end{theorem}
+
+\subsection*{Free Banach lattices}
+Let $E$ be a Banach space. Its \emph{free Banach lattice} $\FBL[E]$
+is generated as a closed vector sublattice by the image of a linear
+isometry $\delta_E:E\to\FBL[E]$. Every operator $T:E\to Y$ into a
+Banach lattice has a unique extension to a lattice homomorphism
+$\widehat T:\FBL[E]\to Y$ satisfying
+\[
+  \widehat T\delta_E=T,\qquad \|\widehat T\|=\|T\|.
+\]
+For $1\le p\le\infty$ we write $\FBL^{(p)}[E]$ for the free object in
+the class of Banach lattices that are $p$-convex with constant one.
+For $p<\infty$ this means that every finite family in the lattice satisfies
+\[
+  \left\|\left(\sum_{j=1}^n|y_j|^p\right)^{1/p}\right\|
+  \le\left(\sum_{j=1}^n\|y_j\|^p\right)^{1/p}.
+\]
+For $p=\infty$ one takes a lattice supremum on the left and a maximum on
+the right. The cases $p=1$ and $p=\infty$ give the ordinary free Banach
+lattice and the free AM-space, respectively.
+
+\subsection*{An unattained infimum}
+The distortion of an isomorphism $T$ is $\|T\|\|T^{-1}\|$.
+
+\begin{theorem}[\lean{89}{r7}]\label{thm:r7}
+There exists a separable Banach space $E$ such that for every $\eps>0$
+there is an isomorphism of $E$ onto a Banach lattice with distortion at
+most $1+\eps$. No linear isometry identifies $E$ with the range of a
+contractive projection on a Banach lattice. Moreover,
+\[
+  \inf\{\|B\|:B:\FBL[E]\to E\text{ is an operator and }B\delta_E=\id_E\}=1,
+\]
+and the infimum is not attained.
+\end{theorem}
+
+\subsection*{Weak compact generation}
+A Banach space is \emph{weakly compactly generated} (WCG) if some
+weakly compact set has dense linear span. A Banach lattice is
+\emph{weakly compactly generated as a lattice} (LWCG) if a weakly
+compact set generates it as a closed vector sublattice.
+
+An \emph{unconditional decomposition} of $E$ into closed subspaces
+$(E_\gamma)_{\gamma\in\Gamma}$ means that every $x\in E$ can be written
+uniquely as an unconditionally convergent sum
+\[
+  x=\sum_{\gamma\in\Gamma}x_\gamma,\qquad x_\gamma\in E_\gamma.
+\]
+The blocks are \emph{uniformly Hilbertian} if they are isomorphic to
+Hilbert spaces by isomorphisms of uniformly bounded distortion.
+
+\begin{theorem}[\lean{101}{f1}]\label{thm:f1}
+There is a Banach space $E$ which is not WCG but for which $\FBL[E]$
+is WCG. The space $E$ has an unconditional decomposition into uniformly
+Hilbertian separable blocks. For the same $E$ and every $1\le p\le\infty$,
+the lattice $\FBL^{(p)}[E]$ is WCG as a Banach space and hence LWCG.
+\end{theorem}
+
+\subsection*{Weakly Lindel\"of determined free lattices}
+A Banach space $E$ is \emph{weakly Lindel\"of determined} (WLD) if
+there is a bounded set $D\subset E$ with $\clspan D=E$ such that
+$\{x\in D:f(x)\ne0\}$ is countable for every $f\in E^*$.
+
+\begin{theorem}[\lean{110}{f8}]\label{thm:f8}
+For a Banach space $E$ the following conditions are equivalent.
+\begin{enumerate}
+\item $\FBL[E]$ is WLD.
+\item $E$ is WLD and every operator $T:E\to L^1(\mu)$ has separable
+  range for every measure space.
+\item There is a bounded set $G\subset E$ with $\clspan G=E$ such that,
+  for every measure space and every operator $T:E\to L^1(\mu)$, the set
+  $\{x\in G:Tx\ne0\}$ is countable.
+\end{enumerate}
+In particular, condition \textup{(ii)} is necessary for $\FBL[E]$ to be WCG.
+\end{theorem}
+
+In condition \textup{(iii)} the same set $G$ works for all operators and
+all measure spaces. The countable exceptional subset of $G$ may depend
+on the operator.
+
+The distinction between WCG and LWCG already arises for the free Banach
+lattice over a Hilbert space. If $\Gamma$ is uncountable, then
+$H=\ell^2(\Gamma)$ is WCG and admits an operator into an $L^1$-space
+with nonseparable range. Thus $\FBL[H]$ fails to be WLD by
+Theorem~\ref{thm:f8}. It is LWCG, since the canonical image of a weakly
+compact generating set of $H$ generates $\FBL[H]$ as a closed sublattice.
+
+\newpage
+\subsection*{Positive approximation}
+An operator between Banach lattices is \emph{positive} if it maps the
+positive cone into the positive cone. A Banach lattice has the
+\emph{positive approximation property} if its identity can be approximated
+uniformly on compact sets by positive finite-rank operators.
+
+\begin{theorem}[\lean{119}{a1}]\label{thm:a1}
+Let $2<p<\infty$. There are a probability space $(\Omega,\mu)$ and a
+separable closed sublattice $X$ of $\ell^p(L^2(\mu))$ with the following
+properties.
+\begin{enumerate}
+\item $X$ is uniformly convex and there are finite-rank contractions
+  $R_j:X\to X$ with $\|R_jx-x\|\to0$ for every $x\in X$.
+\item There exist a norm-compact set $K\subset X_+$ and $c>0$ such that
+  every positive compact operator $S:X\to X$ satisfies
+  \[
+    \sup_{x\in K}\|Sx-x\|\ge c.
+  \]
+\end{enumerate}
+In particular, $X$ has the metric approximation property and fails the
+positive approximation property.
+\end{theorem}
+
+An operator $U:X\to X$ is \emph{nuclear} if it admits a representation
+\[
+  Ux=\sum_{j=1}^\infty f_j(x)y_j,\qquad
+  \sum_{j=1}^\infty\|f_j\|\|y_j\|<\infty,
+\]
+where $f_j\in X^*$ and $y_j\in X$.
+
+The finite-rank contractions in Theorem~\ref{thm:a1} ensure that on this
+space the trace of $U$ is independent of the nuclear representation.
+Positivity refers to the action of $U$ on the lattice.
+
+\begin{corollary}[\lean{129}{a2}]\label{cor:a2}
+For every $2<p<\infty$, the same lattice $X$ in Theorem~\ref{thm:a1}
+admits a positive nuclear operator $U$ with
+\[
+  \operatorname{tr}U=\sum_{j=1}^\infty f_j(y_j)=-1
+\]
+for every nuclear representation of $U$.
+\end{corollary}
+
+\subsection*{Dual spaces and lattice preduals}
+The final result allows an arbitrary isomorphism of the underlying
+Banach spaces, with no assumption that the isomorphism preserves the order
+or is weak-star continuous.
+
+\begin{theorem}[\lean{140}{a3}]\label{thm:a3}
+There exist a nonseparable Banach lattice $X$ and a Banach space $G$
+such that $X$ is linearly isometric to $G^*$, but $X$ is not isomorphic
+to $Y^*$ for any Banach lattice $Y$.
+\end{theorem}
+
+\end{document}

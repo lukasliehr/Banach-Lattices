@@ -1,0 +1,3685 @@
+{
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "targets": {
+    "Q1": {
+      "paper_start": 198,
+      "target": "q1:main",
+      "statement": "BL.Statements.q1",
+      "theorem": "BL.Showcase.q1"
+    },
+    "Q5": {
+      "paper_start": 369,
+      "target": "q5:main",
+      "statement": "BL.Statements.q5",
+      "theorem": "BL.Showcase.q5"
+    },
+    "Q7": {
+      "paper_start": 451,
+      "target": "q7:main",
+      "statement": "BL.Statements.q7",
+      "theorem": "BL.Showcase.q7"
+    },
+    "Q8": {
+      "paper_start": 484,
+      "target": "q8:main",
+      "statement": "BL.Statements.q8",
+      "theorem": "BL.Showcase.q8"
+    },
+    "Q3": {
+      "paper_start": 653,
+      "target": "q3:main",
+      "statement": "BL.Statements.q3",
+      "theorem": "BL.Showcase.q3"
+    },
+    "Q6": {
+      "paper_start": 864,
+      "target": "q6:main",
+      "statement": "BL.Statements.q6",
+      "theorem": "BL.Showcase.q6"
+    },
+    "R7": {
+      "paper_start": 1001,
+      "target": "r7:main",
+      "statement": "BL.Statements.r7",
+      "theorem": "BL.Showcase.r7"
+    },
+    "F1": {
+      "paper_start": 1151,
+      "target": "f1:main",
+      "statement": "BL.Statements.f1",
+      "theorem": "BL.Showcase.f1"
+    },
+    "F8": {
+      "paper_start": 1336,
+      "target": "f8:main",
+      "statement": "BL.Statements.f8",
+      "theorem": "BL.Showcase.f8"
+    },
+    "A1": {
+      "paper_start": 1416,
+      "target": "a1:main",
+      "statement": "BL.Statements.a1",
+      "theorem": "BL.Showcase.a1"
+    },
+    "A2": {
+      "paper_start": 1815,
+      "target": "a2:main",
+      "statement": "BL.Statements.a2",
+      "theorem": "BL.Showcase.a2"
+    },
+    "A3": {
+      "paper_start": 1854,
+      "target": "a3:main",
+      "statement": "BL.Statements.a3",
+      "theorem": "BL.Showcase.a3"
+    }
+  },
+  "nodes": {
+    "core:spaces": {
+      "kind": "definition",
+      "title": "Ambient structures",
+      "name": "BL.Spaces",
+      "file": "blueprint/src/chapters/core.tex",
+      "start": 12,
+      "end": 28,
+      "statement": [],
+      "proof": []
+    },
+    "q1:sequences": {
+      "kind": "definition",
+      "title": "Summability and tails",
+      "name": "BL.Q1.sequences",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 27,
+      "end": 38,
+      "statement": [],
+      "proof": []
+    },
+    "q1:branches": {
+      "kind": "lemma",
+      "title": "Almost disjoint sets",
+      "name": "BL.Q1.branches",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 82,
+      "end": 96,
+      "statement": [],
+      "proof": []
+    },
+    "q1:rotation": {
+      "kind": "definition",
+      "title": "Sixteen directions",
+      "name": "BL.Q1.rotation",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 139,
+      "end": 149,
+      "statement": [],
+      "proof": []
+    },
+    "q7:diagonal": {
+      "kind": "lemma",
+      "title": "A diagonal estimate on bounded sequences",
+      "name": "BL.Q7.diagonal",
+      "file": "blueprint/src/chapters/q7.tex",
+      "start": 7,
+      "end": 29,
+      "statement": [],
+      "proof": []
+    },
+    "q8:codes": {
+      "kind": "definition",
+      "title": "Arities and codes",
+      "name": "BL.Q8.codes",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 21,
+      "end": 35,
+      "statement": [],
+      "proof": []
+    },
+    "q8:disjointize": {
+      "kind": "lemma",
+      "title": "Removing small sets",
+      "name": "BL.Q8.disjointize",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 489,
+      "end": 507,
+      "statement": [],
+      "proof": []
+    },
+    "q8:perturb": {
+      "kind": "lemma",
+      "title": "Small changes of a complemented sequence",
+      "name": "BL.Q8.perturb",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 682,
+      "end": 693,
+      "statement": [],
+      "proof": []
+    },
+    "q3:freddef": {
+      "kind": "definition",
+      "title": "Index conventions",
+      "name": "BL.Q3.fredholmIndex",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 995,
+      "end": 1001,
+      "statement": [],
+      "proof": []
+    },
+    "q6:basis": {
+      "kind": "definition",
+      "title": "Unconditional basis",
+      "name": "BL.Q6.basis",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 1496,
+      "end": 1503,
+      "statement": [],
+      "proof": []
+    },
+    "f1:wcg": {
+      "kind": "definition",
+      "title": "Generation and weak convergence",
+      "name": "BL.F1.WCG",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 163,
+      "end": 172,
+      "statement": [],
+      "proof": []
+    },
+    "f1:tree": {
+      "kind": "definition",
+      "title": "The block norm",
+      "name": "BL.F1.treeNorm",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 194,
+      "end": 211,
+      "statement": [],
+      "proof": []
+    },
+    "f1:schur": {
+      "kind": "lemma",
+      "title": "Uniform coordinate decay on weakly compact sets",
+      "name": "BL.F1.uniformL1Tails",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 240,
+      "end": 264,
+      "statement": [],
+      "proof": []
+    },
+    "f8:wld": {
+      "kind": "definition",
+      "title": "Countable support and WLD",
+      "name": "BL.F8.WLD",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 531,
+      "end": 541,
+      "statement": [],
+      "proof": []
+    },
+    "f8:limit": {
+      "kind": "lemma",
+      "title": "Strong continuity at limit ordinals",
+      "name": "BL.F8.strongLimit",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 581,
+      "end": 600,
+      "statement": [],
+      "proof": []
+    },
+    "f8:coordinates": {
+      "kind": "lemma",
+      "title": "Countably many determining coordinates",
+      "name": "BL.F8.countableCoordinates",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 748,
+      "end": 758,
+      "statement": [],
+      "proof": []
+    },
+    "r7:space": {
+      "kind": "definition",
+      "title": "A convergent tail with rotating coordinates",
+      "name": "BL.R7.space",
+      "file": "blueprint/src/chapters/r7.tex",
+      "start": 3,
+      "end": 14,
+      "statement": [],
+      "proof": []
+    },
+    "r7:zeros": {
+      "kind": "lemma",
+      "title": "The nonlinear zero set",
+      "name": "BL.R7.sign_constraint",
+      "file": "blueprint/src/chapters/r7.tex",
+      "start": 58,
+      "end": 80,
+      "statement": [],
+      "proof": []
+    },
+    "a1:groups": {
+      "kind": "definition",
+      "title": "Finite probability model",
+      "name": "BL.A1.groups",
+      "file": "blueprint/src/chapters/approx.tex",
+      "start": 18,
+      "end": 28,
+      "statement": [],
+      "proof": []
+    },
+    "a2:nuclear": {
+      "kind": "definition",
+      "title": "A summable rank-one representation",
+      "name": "BL.A2.nuclear",
+      "file": "blueprint/src/chapters/approx.tex",
+      "start": 498,
+      "end": 506,
+      "statement": [],
+      "proof": []
+    },
+    "a3:grids": {
+      "kind": "definition",
+      "title": "Finite grids",
+      "name": "BL.A3.grids",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 16,
+      "end": 40,
+      "statement": [],
+      "proof": []
+    },
+    "a3:finiteSep": {
+      "kind": "lemma",
+      "title": "Testing a weak-star closed convex hull",
+      "name": "BL.A3.finiteSep",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 643,
+      "end": 659,
+      "statement": [],
+      "proof": []
+    },
+    "core:lattice": {
+      "kind": "lemma",
+      "title": "Interval arithmetic",
+      "name": "BL.interval_sum",
+      "file": "blueprint/src/chapters/core.tex",
+      "start": 30,
+      "end": 52,
+      "statement": [
+        "core:spaces"
+      ],
+      "proof": []
+    },
+    "q1:targets": {
+      "kind": "definition",
+      "title": "Factorization and local cubes",
+      "name": "BL.Q1.targets",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 3,
+      "end": 17,
+      "statement": [
+        "core:spaces"
+      ],
+      "proof": []
+    },
+    "a1:ap": {
+      "kind": "definition",
+      "title": "Approximation properties",
+      "name": "BL.A1.approximation",
+      "file": "blueprint/src/chapters/approx.tex",
+      "start": 7,
+      "end": 15,
+      "statement": [
+        "core:spaces"
+      ],
+      "proof": []
+    },
+    "a3:atom": {
+      "kind": "definition",
+      "title": "Atoms",
+      "name": "BL.A3.atom",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 105,
+      "end": 110,
+      "statement": [
+        "core:spaces"
+      ],
+      "proof": []
+    },
+    "q1:countable": {
+      "kind": "lemma",
+      "title": "Finite subsums",
+      "name": "BL.Q1.countable",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 41,
+      "end": 56,
+      "statement": [
+        "q1:sequences"
+      ],
+      "proof": []
+    },
+    "q1:diagonal": {
+      "kind": "lemma",
+      "title": "Countably many limits",
+      "name": "BL.Q1.diagonal",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 99,
+      "end": 116,
+      "statement": [
+        "q1:sequences"
+      ],
+      "proof": []
+    },
+    "q5:compact": {
+      "kind": "lemma",
+      "title": "A compact model for indicators",
+      "name": "BL.Q5.compact",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 858,
+      "end": 890,
+      "statement": [
+        "q1:sequences"
+      ],
+      "proof": []
+    },
+    "q5:compactLimits": {
+      "kind": "lemma",
+      "title": "Limits at compact cluster points",
+      "name": "BL.Q5.compactLimits",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 1182,
+      "end": 1196,
+      "statement": [
+        "q1:sequences"
+      ],
+      "proof": []
+    },
+    "q5:exceptions": {
+      "kind": "lemma",
+      "title": "A common subsequence with countably many exceptions",
+      "name": "BL.Q5.exceptions",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 948,
+      "end": 981,
+      "statement": [
+        "q1:branches",
+        "q1:sequences"
+      ],
+      "proof": []
+    },
+    "q1:orbit": {
+      "kind": "lemma",
+      "title": "Rotation identities",
+      "name": "BL.Q1.orbit",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 151,
+      "end": 173,
+      "statement": [
+        "q1:rotation"
+      ],
+      "proof": []
+    },
+    "q1:parameters": {
+      "kind": "definition",
+      "title": "Block parameters",
+      "name": "BL.Q1.parameters",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 175,
+      "end": 195,
+      "statement": [
+        "q1:rotation"
+      ],
+      "proof": []
+    },
+    "q5:space": {
+      "kind": "definition",
+      "title": "Positive five-direction patterns",
+      "name": "BL.Q5.space",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 754,
+      "end": 772,
+      "statement": [
+        "q1:branches",
+        "q1:rotation",
+        "q1:sequences"
+      ],
+      "proof": []
+    },
+    "q8:trees": {
+      "kind": "definition",
+      "title": "Norming trees",
+      "name": "BL.Q8.trees",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 37,
+      "end": 56,
+      "statement": [
+        "q8:codes"
+      ],
+      "proof": []
+    },
+    "q3:products": {
+      "kind": "lemma",
+      "title": "Products and index arithmetic",
+      "name": "BL.Q3.products",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 1003,
+      "end": 1038,
+      "statement": [
+        "q3:freddef"
+      ],
+      "proof": []
+    },
+    "q6:projections": {
+      "kind": "lemma",
+      "title": "Basis projections and the dual",
+      "name": "BL.Q6.projections",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 1505,
+      "end": 1546,
+      "statement": [
+        "q6:basis"
+      ],
+      "proof": []
+    },
+    "f1:compact": {
+      "kind": "lemma",
+      "title": "Weak compactness and dense images",
+      "name": "BL.F1.weakCompactGenerators",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 174,
+      "end": 192,
+      "statement": [
+        "f1:wcg"
+      ],
+      "proof": []
+    },
+    "f1:blocks": {
+      "kind": "lemma",
+      "title": "Unconditional block decomposition",
+      "name": "BL.F1.unconditionalBlocks",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 213,
+      "end": 238,
+      "statement": [
+        "f1:tree"
+      ],
+      "proof": []
+    },
+    "f8:closure": {
+      "kind": "lemma",
+      "title": "Size bounds and closure by finite requests",
+      "name": "BL.F8.closeRequests",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 543,
+      "end": 579,
+      "statement": [
+        "f8:wld"
+      ],
+      "proof": []
+    },
+    "f8:projection": {
+      "kind": "lemma",
+      "title": "Projection preserving a subspace",
+      "name": "BL.F8.supportProjection",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 619,
+      "end": 648,
+      "statement": [
+        "f8:wld"
+      ],
+      "proof": []
+    },
+    "f8:adjoint": {
+      "kind": "lemma",
+      "title": "Realizing a map of the dual ball as an adjoint",
+      "name": "BL.F8.adjointOfBallMap",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 760,
+      "end": 793,
+      "statement": [
+        "f8:wld"
+      ],
+      "proof": []
+    },
+    "r7:cover": {
+      "kind": "lemma",
+      "title": "Finite cover",
+      "name": "BL.R7.cover",
+      "file": "blueprint/src/chapters/r7.tex",
+      "start": 16,
+      "end": 28,
+      "statement": [
+        "r7:space"
+      ],
+      "proof": []
+    },
+    "r7:tail": {
+      "kind": "lemma",
+      "title": "Changing the tail order",
+      "name": "BL.R7.tail",
+      "file": "blueprint/src/chapters/r7.tex",
+      "start": 30,
+      "end": 52,
+      "statement": [
+        "r7:space",
+        "core:spaces"
+      ],
+      "proof": []
+    },
+    "a1:forms": {
+      "kind": "lemma",
+      "title": "Separating forms",
+      "name": "BL.A1.forms",
+      "file": "blueprint/src/chapters/approx.tex",
+      "start": 30,
+      "end": 58,
+      "statement": [
+        "a1:groups"
+      ],
+      "proof": []
+    },
+    "a2:unique": {
+      "kind": "lemma",
+      "title": "Independence of representation",
+      "name": "BL.A2.trace_unique",
+      "file": "blueprint/src/chapters/approx.tex",
+      "start": 508,
+      "end": 525,
+      "statement": [
+        "a2:nuclear"
+      ],
+      "proof": []
+    },
+    "a3:stage": {
+      "kind": "lemma",
+      "title": "Stage compatibility",
+      "name": "BL.A3.stage",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 42,
+      "end": 64,
+      "statement": [
+        "a3:grids"
+      ],
+      "proof": []
+    },
+    "a3:cards": {
+      "kind": "definition",
+      "title": "Cardinals and closed unbounded sets",
+      "name": "BL.A3.cards",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 189,
+      "end": 205,
+      "statement": [
+        "a3:grids"
+      ],
+      "proof": []
+    },
+    "a3:cutoff": {
+      "kind": "lemma",
+      "title": "Removing a neighborhood of zero",
+      "name": "BL.A3.cutoff",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 1151,
+      "end": 1195,
+      "statement": [],
+      "proof": [
+        "a3:finiteSep"
+      ]
+    },
+    "core:dual": {
+      "kind": "lemma",
+      "title": "Dual order and separation",
+      "name": "BL.dual_modulus",
+      "file": "blueprint/src/chapters/core.tex",
+      "start": 54,
+      "end": 85,
+      "statement": [
+        "core:spaces"
+      ],
+      "proof": [
+        "core:lattice"
+      ]
+    },
+    "core:band": {
+      "kind": "lemma",
+      "title": "Bands and projections",
+      "name": "BL.band_projection",
+      "file": "blueprint/src/chapters/core.tex",
+      "start": 87,
+      "end": 113,
+      "statement": [
+        "core:spaces"
+      ],
+      "proof": [
+        "core:lattice"
+      ]
+    },
+    "f1:terms": {
+      "kind": "lemma",
+      "title": "Terms and closed generation",
+      "name": "BL.F1.termClosure",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 39,
+      "end": 54,
+      "statement": [
+        "core:lattice"
+      ],
+      "proof": []
+    },
+    "f1:split": {
+      "kind": "lemma",
+      "title": "Splitting at finitely many moduli",
+      "name": "BL.F1.splitPositive",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 106,
+      "end": 125,
+      "statement": [
+        "core:lattice"
+      ],
+      "proof": []
+    },
+    "f8:l1": {
+      "kind": "lemma",
+      "title": "The concrete integral target",
+      "name": "BL.F8.integralLattice",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 861,
+      "end": 877,
+      "statement": [
+        "core:lattice"
+      ],
+      "proof": []
+    },
+    "f8:quotient": {
+      "kind": "lemma",
+      "title": "Completion in a positive seminorm",
+      "name": "BL.F8.positiveCompletion",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 879,
+      "end": 902,
+      "statement": [
+        "core:lattice"
+      ],
+      "proof": []
+    },
+    "q1:sums": {
+      "kind": "lemma",
+      "title": "Supremum sums",
+      "name": "BL.Q1.sums",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 58,
+      "end": 78,
+      "statement": [
+        "q1:sequences"
+      ],
+      "proof": [
+        "q1:targets",
+        "core:lattice"
+      ]
+    },
+    "q1:perturb": {
+      "kind": "lemma",
+      "title": "Exact containment by perturbation",
+      "name": "BL.Q1.perturb",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 300,
+      "end": 322,
+      "statement": [
+        "q1:targets"
+      ],
+      "proof": []
+    },
+    "q1:offDiagonal": {
+      "kind": "lemma",
+      "title": "Removing the diagonal",
+      "name": "BL.Q1.offDiagonal",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 118,
+      "end": 135,
+      "statement": [
+        "q1:sequences"
+      ],
+      "proof": [
+        "q1:countable"
+      ]
+    },
+    "q1:odd": {
+      "kind": "lemma",
+      "title": "An odd lattice operation",
+      "name": "BL.Q1.odd",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 590,
+      "end": 616,
+      "statement": [
+        "core:spaces",
+        "q1:rotation"
+      ],
+      "proof": [
+        "core:lattice",
+        "q1:orbit"
+      ]
+    },
+    "q1:bounds": {
+      "kind": "lemma",
+      "title": "Uniform bounds on the blocks",
+      "name": "BL.Q1.bounds",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 197,
+      "end": 216,
+      "statement": [
+        "q1:parameters"
+      ],
+      "proof": [
+        "q1:orbit"
+      ]
+    },
+    "q1:data": {
+      "kind": "definition",
+      "title": "Rows and assigned patterns",
+      "name": "BL.Q1.data",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 218,
+      "end": 236,
+      "statement": [
+        "q1:parameters",
+        "q1:branches",
+        "q1:sequences"
+      ],
+      "proof": []
+    },
+    "q1:model": {
+      "kind": "definition",
+      "title": "Finite averages",
+      "name": "BL.Q1.model",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 356,
+      "end": 369,
+      "statement": [
+        "q1:rotation",
+        "q1:parameters"
+      ],
+      "proof": []
+    },
+    "q5:pairing": {
+      "kind": "definition",
+      "title": "Scalar row pairings",
+      "name": "BL.Q5.pairing",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 815,
+      "end": 821,
+      "statement": [
+        "q5:space"
+      ],
+      "proof": []
+    },
+    "q5:operators": {
+      "kind": "definition",
+      "title": "Circular coordinates",
+      "name": "BL.Q5.operators",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 892,
+      "end": 907,
+      "statement": [
+        "q5:space",
+        "q1:orbit"
+      ],
+      "proof": []
+    },
+    "q5:threeValues": {
+      "kind": "lemma",
+      "title": "Five directions force three values",
+      "name": "BL.Q5.threeValues",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 1134,
+      "end": 1147,
+      "statement": [
+        "q5:space"
+      ],
+      "proof": [
+        "q1:orbit"
+      ]
+    },
+    "q5:independence": {
+      "kind": "lemma",
+      "title": "Three evaluations cannot have this pattern",
+      "name": "BL.Q5.independence",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 1199,
+      "end": 1219,
+      "statement": [
+        "q5:space"
+      ],
+      "proof": []
+    },
+    "q8:free": {
+      "kind": "lemma",
+      "title": "Free sums and finite blocks",
+      "name": "BL.Q8.free",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 58,
+      "end": 95,
+      "statement": [
+        "q8:trees"
+      ],
+      "proof": [
+        "q8:codes",
+        "q8:trees"
+      ]
+    },
+    "q8:average": {
+      "kind": "definition",
+      "title": "Long averages",
+      "name": "BL.Q8.average",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 97,
+      "end": 104,
+      "statement": [
+        "q8:trees"
+      ],
+      "proof": []
+    },
+    "q8:stop": {
+      "kind": "lemma",
+      "title": "Stopping a norming tree",
+      "name": "BL.Q8.stop",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 106,
+      "end": 141,
+      "statement": [
+        "q8:trees"
+      ],
+      "proof": [
+        "q8:codes",
+        "q8:trees"
+      ]
+    },
+    "q3:path": {
+      "kind": "lemma",
+      "title": "An upper semi-Fredholm path",
+      "name": "BL.Q3.path",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 1040,
+      "end": 1071,
+      "statement": [
+        "q3:freddef"
+      ],
+      "proof": [
+        "q3:products"
+      ]
+    },
+    "f1:children": {
+      "kind": "lemma",
+      "title": "Few large children",
+      "name": "BL.F1.finiteLargeChildren",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 266,
+      "end": 281,
+      "statement": [
+        "f1:tree"
+      ],
+      "proof": [
+        "f1:blocks",
+        "f1:schur"
+      ]
+    },
+    "f1:branches": {
+      "kind": "lemma",
+      "title": "Choice of branches and signed sums",
+      "name": "BL.F1.branchSelection",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 307,
+      "end": 341,
+      "statement": [
+        "f1:tree"
+      ],
+      "proof": [
+        "f1:blocks"
+      ]
+    },
+    "f8:join": {
+      "kind": "lemma",
+      "title": "Joining successive projection ranges",
+      "name": "BL.F8.wldOfProjections",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 602,
+      "end": 617,
+      "statement": [
+        "f8:wld",
+        "f8:limit"
+      ],
+      "proof": [
+        "f8:closure"
+      ]
+    },
+    "a1:degree": {
+      "kind": "definition",
+      "title": "Degree and signed tests",
+      "name": "BL.A1.degree",
+      "file": "blueprint/src/chapters/approx.tex",
+      "start": 60,
+      "end": 81,
+      "statement": [
+        "a1:forms"
+      ],
+      "proof": []
+    },
+    "a3:modulus": {
+      "kind": "lemma",
+      "title": "Modulus computed by refinement",
+      "name": "BL.A3.modulus",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 66,
+      "end": 103,
+      "statement": [
+        "a3:grids",
+        "core:spaces"
+      ],
+      "proof": [
+        "a3:stage",
+        "core:lattice"
+      ]
+    },
+    "a3:stationary": {
+      "kind": "lemma",
+      "title": "Stationary set tools",
+      "name": "BL.A3.stationary",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 207,
+      "end": 260,
+      "statement": [
+        "a3:cards"
+      ],
+      "proof": []
+    },
+    "core:unit": {
+      "kind": "lemma",
+      "title": "An ideal with a unit",
+      "name": "BL.principal_ideal_C",
+      "file": "blueprint/src/chapters/core.tex",
+      "start": 115,
+      "end": 158,
+      "statement": [
+        "core:spaces"
+      ],
+      "proof": [
+        "core:lattice",
+        "core:dual"
+      ]
+    },
+    "q7:tests": {
+      "kind": "definition",
+      "title": "A seminorm from a retraction",
+      "name": "BL.Q7.tests",
+      "file": "blueprint/src/chapters/q7.tex",
+      "start": 31,
+      "end": 39,
+      "statement": [
+        "core:spaces",
+        "core:dual"
+      ],
+      "proof": []
+    },
+    "a3:dualAtom": {
+      "kind": "lemma",
+      "title": "Atoms of a dual",
+      "name": "BL.A3.dualAtom",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 1056,
+      "end": 1082,
+      "statement": [
+        "a3:atom",
+        "core:dual"
+      ],
+      "proof": [
+        "core:lattice"
+      ]
+    },
+    "a3:steps": {
+      "kind": "lemma",
+      "title": "Step approximation by band projections",
+      "name": "BL.A3.steps",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 877,
+      "end": 905,
+      "statement": [
+        "core:band"
+      ],
+      "proof": [
+        "core:lattice",
+        "core:band"
+      ]
+    },
+    "f1:faces": {
+      "kind": "lemma",
+      "title": "Decomposing a rational term into its faces",
+      "name": "BL.F1.termFaces",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 427,
+      "end": 456,
+      "statement": [
+        "f1:terms"
+      ],
+      "proof": [
+        "core:lattice"
+      ]
+    },
+    "f8:condition": {
+      "kind": "definition",
+      "title": "Common countable supports",
+      "name": "BL.F8.CountableL1Support",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 1066,
+      "end": 1073,
+      "statement": [
+        "f8:l1"
+      ],
+      "proof": []
+    },
+    "f1:hilbert": {
+      "kind": "lemma",
+      "title": "A Hilbert space with a nonseparable integral image",
+      "name": "BL.F1.hilbertIntegralImage",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 1164,
+      "end": 1197,
+      "statement": [
+        "f1:wcg",
+        "f8:l1"
+      ],
+      "proof": [
+        "f1:compact"
+      ],
+      "lean_file": "Lean_Code/Supplements/Comparison/Hilbert.lean",
+      "lean_line": 48
+    },
+    "q1:sumFactor": {
+      "kind": "lemma",
+      "title": "Passing factorizations to and from a sum",
+      "name": "BL.Q1.sumFactor",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 654,
+      "end": 671,
+      "statement": [
+        "q1:sequences",
+        "q1:targets"
+      ],
+      "proof": [
+        "q1:sums"
+      ]
+    },
+    "q5:quotient": {
+      "kind": "lemma",
+      "title": "The lattice and its quotient",
+      "name": "BL.Q5.quotient",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 774,
+      "end": 813,
+      "statement": [
+        "q5:space"
+      ],
+      "proof": [
+        "q1:sums",
+        "q1:branches",
+        "q1:orbit",
+        "q1:targets",
+        "core:lattice"
+      ]
+    },
+    "q1:assign": {
+      "kind": "lemma",
+      "title": "Existence of an assignment",
+      "name": "BL.Q1.assign",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 238,
+      "end": 257,
+      "statement": [
+        "q1:data"
+      ],
+      "proof": [
+        "q1:branches",
+        "q1:diagonal",
+        "q1:offDiagonal",
+        "q1:countable"
+      ]
+    },
+    "q1:space": {
+      "kind": "definition",
+      "title": "Pattern space",
+      "name": "BL.Q1.space",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 259,
+      "end": 270,
+      "statement": [
+        "q1:data",
+        "q1:sequences"
+      ],
+      "proof": []
+    },
+    "q1:moments": {
+      "kind": "lemma",
+      "title": "Second moments and symmetry",
+      "name": "BL.Q1.moments",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 371,
+      "end": 389,
+      "statement": [
+        "q1:model"
+      ],
+      "proof": [
+        "q1:orbit"
+      ]
+    },
+    "q1:operators": {
+      "kind": "definition",
+      "title": "Two finite lattice models",
+      "name": "BL.Q1.operators",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 391,
+      "end": 405,
+      "statement": [
+        "q1:model"
+      ],
+      "proof": []
+    },
+    "q5:tests": {
+      "kind": "definition",
+      "title": "Sequences to be treated",
+      "name": "BL.Q5.tests",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 983,
+      "end": 995,
+      "statement": [
+        "q5:pairing",
+        "q1:branches"
+      ],
+      "proof": []
+    },
+    "q5:projection": {
+      "kind": "proposition",
+      "title": "Projection in a compact function space",
+      "name": "BL.Q5.projection",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 909,
+      "end": 944,
+      "statement": [
+        "q5:operators",
+        "q1:targets"
+      ],
+      "proof": [
+        "q5:compact",
+        "q1:branches",
+        "q1:orbit",
+        "q1:sums"
+      ]
+    },
+    "q8:coordinates": {
+      "kind": "definition",
+      "title": "Dyadic coordinates",
+      "name": "BL.Q8.coordinates",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 249,
+      "end": 271,
+      "statement": [
+        "q8:free"
+      ],
+      "proof": []
+    },
+    "q8:batch": {
+      "kind": "lemma",
+      "title": "A scaled sum at a chosen index",
+      "name": "BL.Q8.batch",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 143,
+      "end": 177,
+      "statement": [
+        "q8:average"
+      ],
+      "proof": [
+        "q8:stop",
+        "q8:average",
+        "q8:codes"
+      ]
+    },
+    "f1:notWCG": {
+      "kind": "proposition",
+      "title": "The block space fails WCG",
+      "name": "BL.F1.treeNotWCG",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 283,
+      "end": 303,
+      "statement": [
+        "f1:tree",
+        "f1:wcg"
+      ],
+      "proof": [
+        "f1:children",
+        "f1:blocks"
+      ]
+    },
+    "f8:inherit": {
+      "kind": "proposition",
+      "title": "Inheritance by closed subspaces",
+      "name": "BL.F8.wldClosedSubspace",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 650,
+      "end": 685,
+      "statement": [
+        "f8:wld"
+      ],
+      "proof": [
+        "f8:closure",
+        "f8:projection",
+        "f8:limit",
+        "f8:join"
+      ]
+    },
+    "f8:wcg": {
+      "kind": "proposition",
+      "title": "Weak compact generation implies WLD",
+      "name": "BL.F8.wldOfWCG",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 687,
+      "end": 744,
+      "statement": [
+        "f1:wcg",
+        "f8:wld"
+      ],
+      "proof": [
+        "f8:closure",
+        "f8:limit",
+        "f8:join"
+      ]
+    },
+    "f8:corson": {
+      "kind": "proposition",
+      "title": "Equivalence with Corson compactness",
+      "name": "BL.F8.wldIffCorson",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 795,
+      "end": 857,
+      "statement": [
+        "f8:wld"
+      ],
+      "proof": [
+        "f8:coordinates",
+        "f8:adjoint",
+        "f8:closure",
+        "f8:join"
+      ]
+    },
+    "a1:labels": {
+      "kind": "lemma",
+      "title": "Pairwise independent labels",
+      "name": "BL.A1.labels",
+      "file": "blueprint/src/chapters/approx.tex",
+      "start": 83,
+      "end": 117,
+      "statement": [
+        "a1:degree"
+      ],
+      "proof": [
+        "a1:forms"
+      ]
+    },
+    "a3:labels": {
+      "kind": "lemma",
+      "title": "Atomic labels",
+      "name": "BL.A3.labels",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 112,
+      "end": 148,
+      "statement": [
+        "a3:grids",
+        "a3:atom"
+      ],
+      "proof": [
+        "a3:stage",
+        "a3:modulus"
+      ]
+    },
+    "a3:state": {
+      "kind": "lemma",
+      "title": "A state seeing every integer",
+      "name": "BL.A3.state",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 150,
+      "end": 171,
+      "statement": [
+        "a3:grids"
+      ],
+      "proof": [
+        "a3:stage",
+        "a3:modulus"
+      ]
+    },
+    "a3:walk": {
+      "kind": "definition",
+      "title": "Walks and heights",
+      "name": "BL.A3.walk",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 262,
+      "end": 279,
+      "statement": [
+        "a3:cards",
+        "a3:stationary"
+      ],
+      "proof": []
+    },
+    "core:calculus": {
+      "kind": "lemma",
+      "title": "Finite continuous homogeneous calculus",
+      "name": "BL.homogeneous_eval",
+      "file": "blueprint/src/chapters/core.tex",
+      "start": 160,
+      "end": 180,
+      "statement": [
+        "core:spaces"
+      ],
+      "proof": [
+        "core:unit"
+      ]
+    },
+    "q1:orderBounded": {
+      "kind": "proposition",
+      "title": "Order-bounded image of the ball",
+      "name": "BL.Q1.orderBounded",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 727,
+      "end": 741,
+      "statement": [
+        "q1:targets",
+        "core:spaces"
+      ],
+      "proof": [
+        "core:unit"
+      ],
+      "lean_file": "Lean_Code/Supplements/OrderBounded.lean",
+      "lean_line": 178
+    },
+    "f8:ideals": {
+      "kind": "lemma",
+      "title": "Dense disjoint sum of principal ideals",
+      "name": "BL.F8.disjointIdealSum",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 904,
+      "end": 945,
+      "statement": [
+        "core:unit"
+      ],
+      "proof": [
+        "core:lattice"
+      ]
+    },
+    "q7:exhaust": {
+      "kind": "lemma",
+      "title": "Exhaustion on positive increments",
+      "name": "BL.Q7.exhaust",
+      "file": "blueprint/src/chapters/q7.tex",
+      "start": 41,
+      "end": 56,
+      "statement": [
+        "q7:tests"
+      ],
+      "proof": [
+        "core:dual",
+        "q7:diagonal"
+      ]
+    },
+    "f1:upgrade": {
+      "kind": "lemma",
+      "title": "Positive families give linear generation",
+      "name": "BL.F1.wcgOfPositiveFamilies",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 458,
+      "end": 480,
+      "statement": [
+        "f1:wcg"
+      ],
+      "proof": [
+        "f1:compact",
+        "f1:faces",
+        "f1:terms",
+        "core:dual"
+      ]
+    },
+    "f8:separable": {
+      "kind": "lemma",
+      "title": "Separability and common supports",
+      "name": "BL.F8.separableRangeIff",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 1075,
+      "end": 1092,
+      "statement": [
+        "f8:wld",
+        "f8:condition"
+      ],
+      "proof": []
+    },
+    "q5:dual": {
+      "kind": "lemma",
+      "title": "Coordinates of all functionals",
+      "name": "BL.Q5.dual",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 823,
+      "end": 853,
+      "statement": [
+        "q5:pairing",
+        "q5:quotient"
+      ],
+      "proof": [
+        "q1:countable",
+        "q1:sums"
+      ]
+    },
+    "q1:trace": {
+      "kind": "lemma",
+      "title": "Coefficients on a fixed set",
+      "name": "BL.Q1.trace",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 272,
+      "end": 295,
+      "statement": [
+        "q1:space"
+      ],
+      "proof": [
+        "q1:sums",
+        "q1:bounds",
+        "q1:branches"
+      ]
+    },
+    "q1:variationData": {
+      "kind": "definition",
+      "title": "Variation of a factorization",
+      "name": "BL.Q1.variationData",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 496,
+      "end": 506,
+      "statement": [
+        "q1:space",
+        "q1:targets",
+        "core:dual"
+      ],
+      "proof": []
+    },
+    "q1:operatorBounds": {
+      "kind": "lemma",
+      "title": "Norms of the finite maps",
+      "name": "BL.Q1.operatorBounds",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 407,
+      "end": 435,
+      "statement": [
+        "q1:operators"
+      ],
+      "proof": [
+        "q1:sums",
+        "q1:moments",
+        "q1:bounds"
+      ]
+    },
+    "q1:profile": {
+      "kind": "lemma",
+      "title": "Functions on the octagon",
+      "name": "BL.Q1.profile",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 437,
+      "end": 463,
+      "statement": [
+        "q1:operators"
+      ],
+      "proof": [
+        "q1:moments",
+        "q1:orbit",
+        "q1:parameters"
+      ]
+    },
+    "q5:order": {
+      "kind": "lemma",
+      "title": "Room for all stages",
+      "name": "BL.Q5.order",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 999,
+      "end": 1021,
+      "statement": [
+        "q5:tests"
+      ],
+      "proof": [
+        "q1:countable",
+        "q1:branches"
+      ]
+    },
+    "q5:record": {
+      "kind": "definition",
+      "title": "Record at one stage",
+      "name": "BL.Q5.record",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 1023,
+      "end": 1035,
+      "statement": [
+        "q5:tests",
+        "q5:space"
+      ],
+      "proof": []
+    },
+    "q8:norm": {
+      "kind": "definition",
+      "title": "Local seminorms and completions",
+      "name": "BL.Q8.norm",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 273,
+      "end": 295,
+      "statement": [
+        "q8:coordinates"
+      ],
+      "proof": []
+    },
+    "q8:onesided": {
+      "kind": "theorem",
+      "title": "One-sided separation",
+      "name": "BL.Q8.onesided",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 179,
+      "end": 226,
+      "statement": [
+        "q8:average"
+      ],
+      "proof": [
+        "q8:free",
+        "q8:batch",
+        "q8:stop",
+        "q8:codes",
+        "q8:trees"
+      ]
+    },
+    "a1:flat": {
+      "kind": "lemma",
+      "title": "Flatness on a fiber",
+      "name": "BL.A1.flat",
+      "file": "blueprint/src/chapters/approx.tex",
+      "start": 119,
+      "end": 136,
+      "statement": [
+        "a1:labels"
+      ],
+      "proof": [
+        "a1:groups",
+        "a1:degree"
+      ]
+    },
+    "a1:rect": {
+      "kind": "definition",
+      "title": "The rectangles",
+      "name": "BL.A1.rectangles",
+      "file": "blueprint/src/chapters/approx.tex",
+      "start": 139,
+      "end": 156,
+      "statement": [
+        "a1:labels"
+      ],
+      "proof": []
+    },
+    "a3:concat": {
+      "kind": "lemma",
+      "title": "Concatenation and long walks",
+      "name": "BL.A3.concat",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 281,
+      "end": 311,
+      "statement": [
+        "a3:walk"
+      ],
+      "proof": [
+        "a3:stationary"
+      ]
+    },
+    "a3:pattern": {
+      "kind": "definition",
+      "title": "Patterns of large entries",
+      "name": "BL.A3.pattern",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 313,
+      "end": 321,
+      "statement": [
+        "a3:walk"
+      ],
+      "proof": []
+    },
+    "core:signs": {
+      "kind": "lemma",
+      "title": "One finite sign estimate",
+      "name": "BL.sign_average",
+      "file": "blueprint/src/chapters/core.tex",
+      "start": 182,
+      "end": 212,
+      "statement": [
+        "core:spaces"
+      ],
+      "proof": [
+        "core:calculus"
+      ]
+    },
+    "f1:spec": {
+      "kind": "definition",
+      "title": "Free lattice and its generators",
+      "name": "BL.F1.IsFree",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 14,
+      "end": 37,
+      "statement": [
+        "core:lattice",
+        "core:calculus"
+      ],
+      "proof": []
+    },
+    "r7:mass": {
+      "kind": "lemma",
+      "title": "No common mass at one coordinate",
+      "name": "BL.R7.no_common_mass",
+      "file": "blueprint/src/chapters/r7.tex",
+      "start": 82,
+      "end": 124,
+      "statement": [
+        "core:spaces"
+      ],
+      "proof": [
+        "core:dual",
+        "core:calculus",
+        "core:unit",
+        "r7:zeros"
+      ]
+    },
+    "f8:represent": {
+      "kind": "proposition",
+      "title": "A concrete map for every positive functional",
+      "name": "BL.F8.positiveToL1",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 947,
+      "end": 989,
+      "statement": [
+        "core:lattice",
+        "f8:l1"
+      ],
+      "proof": [
+        "f8:quotient",
+        "f8:ideals",
+        "core:unit"
+      ]
+    },
+    "q1:cubes": {
+      "kind": "proposition",
+      "title": "Cubes for individual spaces and their sums",
+      "name": "BL.Q1.cubes",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 324,
+      "end": 352,
+      "statement": [
+        "q1:space",
+        "q1:targets"
+      ],
+      "proof": [
+        "q1:perturb",
+        "q1:trace",
+        "q1:sums",
+        "q1:bounds",
+        "q1:branches"
+      ]
+    },
+    "q1:variation": {
+      "kind": "lemma",
+      "title": "Finite variation",
+      "name": "BL.Q1.variation",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 508,
+      "end": 536,
+      "statement": [
+        "q1:variationData"
+      ],
+      "proof": [
+        "q1:bounds",
+        "q1:data",
+        "core:dual",
+        "core:lattice"
+      ]
+    },
+    "q1:factor": {
+      "kind": "proposition",
+      "title": "Factorization by profiles",
+      "name": "BL.Q1.factor",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 465,
+      "end": 492,
+      "statement": [
+        "q1:space",
+        "q1:operators",
+        "q1:targets"
+      ],
+      "proof": [
+        "q1:profile",
+        "q1:operatorBounds",
+        "q1:sums",
+        "q1:branches",
+        "core:lattice"
+      ]
+    },
+    "q5:stage": {
+      "kind": "lemma",
+      "title": "One stage of the construction",
+      "name": "BL.Q5.stage",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 1037,
+      "end": 1098,
+      "statement": [
+        "q5:record",
+        "q5:order"
+      ],
+      "proof": [
+        "q5:exceptions",
+        "q1:diagonal",
+        "q1:offDiagonal",
+        "q1:countable",
+        "q1:orbit",
+        "q1:branches"
+      ]
+    },
+    "q8:quadratic": {
+      "kind": "lemma",
+      "title": "Quadratic coordinate map",
+      "name": "BL.Q8.quadratic",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 297,
+      "end": 338,
+      "statement": [
+        "q8:norm"
+      ],
+      "proof": [
+        "q8:trees",
+        "q8:free",
+        "q8:coordinates"
+      ]
+    },
+    "q3:tests": {
+      "kind": "definition",
+      "title": "Test sequences and operators",
+      "name": "BL.Q3.tests",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 774,
+      "end": 782,
+      "statement": [
+        "q8:norm",
+        "q8:average"
+      ],
+      "proof": []
+    },
+    "q3:transport": {
+      "kind": "definition",
+      "title": "Transported operators",
+      "name": "BL.Q3.transport",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 1118,
+      "end": 1126,
+      "statement": [
+        "q8:norm",
+        "core:band"
+      ],
+      "proof": []
+    },
+    "q8:tight": {
+      "kind": "corollary",
+      "title": "Disjoint supports and equivalence",
+      "name": "BL.Q8.tight",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 228,
+      "end": 242,
+      "statement": [
+        "q8:trees"
+      ],
+      "proof": [
+        "q8:free",
+        "q8:onesided"
+      ]
+    },
+    "a1:cover": {
+      "kind": "lemma",
+      "title": "Small intersections and large coverage",
+      "name": "BL.A1.cover",
+      "file": "blueprint/src/chapters/approx.tex",
+      "start": 158,
+      "end": 179,
+      "statement": [
+        "a1:rect"
+      ],
+      "proof": [
+        "a1:labels",
+        "a1:forms"
+      ]
+    },
+    "a1:weights": {
+      "kind": "lemma",
+      "title": "Summability before completion",
+      "name": "BL.A1.weighted_mem",
+      "file": "blueprint/src/chapters/approx.tex",
+      "start": 181,
+      "end": 200,
+      "statement": [
+        "a1:rect"
+      ],
+      "proof": []
+    },
+    "a1:mult": {
+      "kind": "definition",
+      "title": "A truncated multiplier",
+      "name": "BL.A1.multiplier",
+      "file": "blueprint/src/chapters/approx.tex",
+      "start": 264,
+      "end": 274,
+      "statement": [
+        "a1:degree",
+        "a1:rect"
+      ],
+      "proof": []
+    },
+    "a3:extract": {
+      "kind": "lemma",
+      "title": "Extraction of patterns",
+      "name": "BL.A3.extract",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 323,
+      "end": 337,
+      "statement": [
+        "a3:pattern"
+      ],
+      "proof": [
+        "a3:stationary"
+      ]
+    },
+    "a3:decoder": {
+      "kind": "definition",
+      "title": "A color read from a walk",
+      "name": "BL.A3.decoder",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 377,
+      "end": 391,
+      "statement": [
+        "a3:pattern"
+      ],
+      "proof": []
+    },
+    "q7:square": {
+      "kind": "lemma",
+      "title": "A finite square function",
+      "name": "BL.Q7.square_bound",
+      "file": "blueprint/src/chapters/q7.tex",
+      "start": 58,
+      "end": 70,
+      "statement": [
+        "core:spaces"
+      ],
+      "proof": [
+        "core:signs"
+      ]
+    },
+    "q8:signs": {
+      "kind": "lemma",
+      "title": "A sign inequality",
+      "name": "BL.Q8.signs",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 636,
+      "end": 655,
+      "statement": [
+        "core:spaces"
+      ],
+      "proof": [
+        "core:signs"
+      ]
+    },
+    "f1:signs": {
+      "kind": "lemma",
+      "title": "A signed-sum bound passes to moduli",
+      "name": "BL.F1.weakNullOfSignedSums",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 343,
+      "end": 361,
+      "statement": [
+        "core:lattice"
+      ],
+      "proof": [
+        "core:signs",
+        "core:dual"
+      ]
+    },
+    "a3:signs": {
+      "kind": "lemma",
+      "title": "Finite signs",
+      "name": "BL.A3.signs",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 701,
+      "end": 712,
+      "statement": [
+        "core:spaces"
+      ],
+      "proof": [
+        "core:signs"
+      ]
+    },
+    "f1:tests": {
+      "kind": "lemma",
+      "title": "A set of test targets",
+      "name": "BL.F1.smallTargets",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 56,
+      "end": 75,
+      "statement": [
+        "f1:spec"
+      ],
+      "proof": [
+        "f1:terms",
+        "core:calculus"
+      ]
+    },
+    "r7:no": {
+      "kind": "proposition",
+      "title": "Incompatibility at the limit",
+      "name": "BL.R7.no_retraction",
+      "file": "blueprint/src/chapters/r7.tex",
+      "start": 126,
+      "end": 147,
+      "statement": [
+        "r7:space",
+        "core:spaces"
+      ],
+      "proof": [
+        "r7:cover",
+        "r7:tail",
+        "r7:mass",
+        "core:calculus",
+        "core:lattice"
+      ]
+    },
+    "q1:tails": {
+      "kind": "lemma",
+      "title": "Eliminating contributions on tails",
+      "name": "BL.Q1.tails",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 538,
+      "end": 562,
+      "statement": [
+        "q1:variationData"
+      ],
+      "proof": [
+        "q1:variation",
+        "q1:countable",
+        "q1:bounds",
+        "q1:branches",
+        "q1:data"
+      ]
+    },
+    "q1:upper": {
+      "kind": "corollary",
+      "title": "Upper bound through AM-spaces",
+      "name": "BL.Q1.upper",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 696,
+      "end": 706,
+      "statement": [
+        "q1:space",
+        "q1:targets"
+      ],
+      "proof": [
+        "q1:factor",
+        "q1:operatorBounds"
+      ],
+      "lean_file": "Lean_Code/Supplements/Upper.lean",
+      "lean_line": 84
+    },
+    "q5:system": {
+      "kind": "proposition",
+      "title": "A single system for every test",
+      "name": "BL.Q5.system",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 1100,
+      "end": 1130,
+      "statement": [
+        "q5:record",
+        "q5:tests"
+      ],
+      "proof": [
+        "q5:stage",
+        "q5:order"
+      ]
+    },
+    "q8:window": {
+      "kind": "lemma",
+      "title": "Windows of levels",
+      "name": "BL.Q8.window",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 340,
+      "end": 363,
+      "statement": [
+        "q8:norm"
+      ],
+      "proof": [
+        "q8:coordinates",
+        "q8:quadratic"
+      ]
+    },
+    "q3:thin": {
+      "kind": "lemma",
+      "title": "Indicators of thin sets",
+      "name": "BL.Q3.thin",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 833,
+      "end": 873,
+      "statement": [
+        "q3:tests",
+        "q8:coordinates"
+      ],
+      "proof": [
+        "q8:coordinates",
+        "q8:norm",
+        "q8:quadratic"
+      ]
+    },
+    "a1:norm": {
+      "kind": "definition",
+      "title": "Weighted cylinder norm",
+      "name": "BL.A1.cylinder_norm",
+      "file": "blueprint/src/chapters/approx.tex",
+      "start": 202,
+      "end": 212,
+      "statement": [
+        "a1:weights"
+      ],
+      "proof": []
+    },
+    "a1:future": {
+      "kind": "lemma",
+      "title": "The first future level",
+      "name": "BL.A1.future",
+      "file": "blueprint/src/chapters/approx.tex",
+      "start": 325,
+      "end": 339,
+      "statement": [
+        "a1:mult"
+      ],
+      "proof": [
+        "a1:flat"
+      ]
+    },
+    "a3:twoSides": {
+      "kind": "lemma",
+      "title": "Patterns above and below an ordinal",
+      "name": "BL.A3.twoSides",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 339,
+      "end": 375,
+      "statement": [
+        "a3:pattern",
+        "a3:concat"
+      ],
+      "proof": [
+        "a3:concat",
+        "a3:extract",
+        "a3:stationary"
+      ]
+    },
+    "a3:read": {
+      "kind": "lemma",
+      "title": "Decoding a concatenation",
+      "name": "BL.A3.read",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 393,
+      "end": 416,
+      "statement": [
+        "a3:decoder"
+      ],
+      "proof": []
+    },
+    "q7:truncate": {
+      "kind": "lemma",
+      "title": "Truncation at one fixed vector",
+      "name": "BL.Q7.truncate",
+      "file": "blueprint/src/chapters/q7.tex",
+      "start": 72,
+      "end": 91,
+      "statement": [
+        "q7:tests"
+      ],
+      "proof": [
+        "q7:square",
+        "q7:exhaust",
+        "core:calculus",
+        "core:dual"
+      ]
+    },
+    "q7:peaks": {
+      "kind": "lemma",
+      "title": "One truncation works at infinitely many points",
+      "name": "BL.Q7.peaks",
+      "file": "blueprint/src/chapters/q7.tex",
+      "start": 93,
+      "end": 122,
+      "statement": [
+        "q7:tests"
+      ],
+      "proof": [
+        "q7:square",
+        "core:dual"
+      ]
+    },
+    "f1:free": {
+      "kind": "theorem",
+      "title": "Existence and uniqueness of the free pair",
+      "name": "BL.F1.free",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 77,
+      "end": 104,
+      "statement": [
+        "f1:spec"
+      ],
+      "proof": [
+        "f1:tests",
+        "core:calculus"
+      ]
+    },
+    "q1:localError": {
+      "kind": "lemma",
+      "title": "Reduction to one scalar entry",
+      "name": "BL.Q1.localError",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 564,
+      "end": 588,
+      "statement": [
+        "q1:variationData",
+        "q1:tails"
+      ],
+      "proof": [
+        "q1:data",
+        "q1:variation",
+        "q1:parameters",
+        "q1:bounds"
+      ]
+    },
+    "q5:limits": {
+      "kind": "lemma",
+      "title": "Three subsequences for bounded functionals",
+      "name": "BL.Q5.limits",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 1149,
+      "end": 1179,
+      "statement": [
+        "q5:system",
+        "q5:space"
+      ],
+      "proof": [
+        "q5:dual",
+        "q5:tests",
+        "q5:threeValues",
+        "q1:sums"
+      ]
+    },
+    "q8:functions": {
+      "kind": "lemma",
+      "title": "Realization by functions",
+      "name": "BL.Q8.functions",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 365,
+      "end": 404,
+      "statement": [
+        "q8:norm"
+      ],
+      "proof": [
+        "q8:quadratic",
+        "q8:window",
+        "core:lattice"
+      ]
+    },
+    "a1:lattice": {
+      "kind": "lemma",
+      "title": "Realization and uniform convexity",
+      "name": "BL.A1.realization",
+      "file": "blueprint/src/chapters/approx.tex",
+      "start": 214,
+      "end": 240,
+      "statement": [
+        "a1:norm",
+        "core:spaces"
+      ],
+      "proof": [
+        "core:lattice",
+        "a1:weights"
+      ]
+    },
+    "a3:rectangle": {
+      "kind": "lemma",
+      "title": "Constant rectangles",
+      "name": "BL.A3.rectangle",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 418,
+      "end": 495,
+      "statement": [
+        "a3:decoder"
+      ],
+      "proof": [
+        "a3:stationary",
+        "a3:concat",
+        "a3:twoSides",
+        "a3:read"
+      ]
+    },
+    "q7:main": {
+      "kind": "theorem",
+      "title": "Q7",
+      "name": "BL.Q7.main",
+      "file": "blueprint/src/chapters/q7.tex",
+      "start": 124,
+      "end": 146,
+      "statement": [
+        "core:spaces",
+        "q7:tests"
+      ],
+      "proof": [
+        "q7:peaks",
+        "q7:truncate"
+      ]
+    },
+    "f1:evaluation": {
+      "kind": "lemma",
+      "title": "Finite tests determine the full norm",
+      "name": "BL.F1.normByEvaluations",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 127,
+      "end": 159,
+      "statement": [
+        "f1:free"
+      ],
+      "proof": [
+        "f1:split",
+        "f1:terms",
+        "core:dual"
+      ]
+    },
+    "f1:truncations": {
+      "kind": "definition",
+      "title": "Two kinds of positive generators",
+      "name": "BL.F1.truncatedGenerators",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 363,
+      "end": 376,
+      "statement": [
+        "f1:tree",
+        "f1:free"
+      ],
+      "proof": []
+    },
+    "f8:sufficient": {
+      "kind": "lemma",
+      "title": "From common supports to WLD of the free lattice",
+      "name": "BL.F8.supportToFreeWLD",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 1114,
+      "end": 1139,
+      "statement": [
+        "f1:free",
+        "f8:wld",
+        "f8:condition"
+      ],
+      "proof": [
+        "f1:faces",
+        "f1:terms",
+        "f8:represent",
+        "core:dual"
+      ]
+    },
+    "r7:main": {
+      "kind": "theorem",
+      "title": "R7",
+      "name": "BL.R7.main",
+      "file": "blueprint/src/chapters/r7.tex",
+      "start": 149,
+      "end": 170,
+      "statement": [
+        "core:spaces",
+        "f1:free"
+      ],
+      "proof": [
+        "r7:cover",
+        "r7:tail",
+        "r7:no",
+        "f1:free"
+      ]
+    },
+    "q1:lower": {
+      "kind": "proposition",
+      "title": "Lower bound for an arbitrary AM-space",
+      "name": "BL.Q1.lower",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 618,
+      "end": 650,
+      "statement": [
+        "q1:variationData"
+      ],
+      "proof": [
+        "q1:localError",
+        "q1:odd",
+        "q1:tails",
+        "q1:trace",
+        "q1:orbit",
+        "q1:data",
+        "core:dual"
+      ]
+    },
+    "q5:main": {
+      "kind": "theorem",
+      "title": "Negative answer to Q5",
+      "name": "BL.Q5.main",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 1221,
+      "end": 1247,
+      "statement": [
+        "q1:targets"
+      ],
+      "proof": [
+        "q5:system",
+        "q5:quotient",
+        "q5:projection",
+        "q5:limits",
+        "q5:compactLimits",
+        "q5:independence"
+      ]
+    },
+    "q8:small": {
+      "kind": "lemma",
+      "title": "Small sets and fixed cells",
+      "name": "BL.Q8.small",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 406,
+      "end": 444,
+      "statement": [
+        "q8:norm"
+      ],
+      "proof": [
+        "q8:functions",
+        "q8:window"
+      ]
+    },
+    "q3:weakstar": {
+      "kind": "lemma",
+      "title": "Bounded weak-star extraction",
+      "name": "BL.Q3.weakStar",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 875,
+      "end": 890,
+      "statement": [],
+      "proof": [
+        "q8:functions"
+      ]
+    },
+    "q6:averages": {
+      "kind": "definition",
+      "title": "Successive averaging operators",
+      "name": "BL.Q6.averages",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 1550,
+      "end": 1563,
+      "statement": [
+        "q8:coordinates",
+        "q8:norm",
+        "q8:functions"
+      ],
+      "proof": []
+    },
+    "a1:asymmetry": {
+      "kind": "lemma",
+      "title": "Two asymmetric estimates",
+      "name": "BL.A1.asymmetry",
+      "file": "blueprint/src/chapters/approx.tex",
+      "start": 242,
+      "end": 261,
+      "statement": [
+        "a1:lattice"
+      ],
+      "proof": [
+        "a1:cover"
+      ]
+    },
+    "a1:prefix": {
+      "kind": "lemma",
+      "title": "The commutator and the first levels",
+      "name": "BL.A1.prefix_bound",
+      "file": "blueprint/src/chapters/approx.tex",
+      "start": 276,
+      "end": 323,
+      "statement": [
+        "a1:mult",
+        "a1:lattice"
+      ],
+      "proof": [
+        "a1:groups"
+      ]
+    },
+    "a3:matrix": {
+      "kind": "lemma",
+      "title": "Matrix coloring",
+      "name": "BL.A3.matrix",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 497,
+      "end": 523,
+      "statement": [
+        "a3:cards"
+      ],
+      "proof": [
+        "a3:rectangle"
+      ]
+    },
+    "f8:lift": {
+      "kind": "lemma",
+      "title": "The projection induced by a projection",
+      "name": "BL.F8.liftProjection",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 993,
+      "end": 1011,
+      "statement": [
+        "f1:free",
+        "f8:wld"
+      ],
+      "proof": [
+        "f1:evaluation",
+        "f1:terms"
+      ]
+    },
+    "f1:generators": {
+      "kind": "proposition",
+      "title": "Weak tails and closed lattice generation",
+      "name": "BL.F1.positiveGenerators",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 378,
+      "end": 423,
+      "statement": [
+        "f1:truncations",
+        "f1:wcg"
+      ],
+      "proof": [
+        "f1:blocks",
+        "f1:branches",
+        "f1:signs",
+        "f1:free"
+      ]
+    },
+    "q1:main": {
+      "kind": "theorem",
+      "title": "Negative answer to Q1",
+      "name": "BL.Q1.main",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 673,
+      "end": 694,
+      "statement": [
+        "q1:targets",
+        "q1:sequences"
+      ],
+      "proof": [
+        "q1:assign",
+        "q1:space",
+        "q1:cubes",
+        "q1:operatorBounds",
+        "q1:bounds",
+        "q1:factor",
+        "q1:lower",
+        "q1:sumFactor",
+        "q1:sums"
+      ]
+    },
+    "q1:almost": {
+      "kind": "corollary",
+      "title": "Isometric embeddings with small projection norm",
+      "name": "BL.Q1.almost",
+      "file": "blueprint/src/chapters/am.tex",
+      "start": 708,
+      "end": 725,
+      "statement": [
+        "q1:targets"
+      ],
+      "proof": [
+        "q1:assign",
+        "q1:space",
+        "q1:cubes",
+        "q1:operatorBounds",
+        "q1:factor",
+        "q1:lower",
+        "q1:sumFactor",
+        "q1:sums"
+      ],
+      "lean_file": "Lean_Code/Supplements/Almost.lean",
+      "lean_line": 29
+    },
+    "q8:chain": {
+      "kind": "lemma",
+      "title": "Moving chains",
+      "name": "BL.Q8.chain",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 446,
+      "end": 485,
+      "statement": [
+        "q8:norm"
+      ],
+      "proof": [
+        "q8:window",
+        "q8:functions",
+        "q8:small"
+      ]
+    },
+    "q8:transfer": {
+      "kind": "lemma",
+      "title": "Transfer to successive blocks",
+      "name": "BL.Q8.transfer",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 509,
+      "end": 557,
+      "statement": [
+        "q8:norm"
+      ],
+      "proof": [
+        "q8:disjointize",
+        "q8:functions",
+        "q8:small",
+        "q8:quadratic"
+      ]
+    },
+    "q6:tails": {
+      "kind": "lemma",
+      "title": "Coefficients of a signed sum",
+      "name": "BL.Q6.tails",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 1565,
+      "end": 1581,
+      "statement": [
+        "q6:averages"
+      ],
+      "proof": []
+    },
+    "a1:contract": {
+      "kind": "lemma",
+      "title": "Explicit normalization",
+      "name": "BL.A1.contractions",
+      "file": "blueprint/src/chapters/approx.tex",
+      "start": 341,
+      "end": 367,
+      "statement": [
+        "a1:lattice",
+        "a1:mult"
+      ],
+      "proof": [
+        "a1:prefix",
+        "a1:future"
+      ]
+    },
+    "a3:clique": {
+      "kind": "definition",
+      "title": "Cliques",
+      "name": "BL.A3.clique",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 525,
+      "end": 530,
+      "statement": [
+        "a3:matrix"
+      ],
+      "proof": []
+    },
+    "f8:localize": {
+      "kind": "lemma",
+      "title": "A functional uses only countably many generator moduli",
+      "name": "BL.F8.countableModuli",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 1013,
+      "end": 1064,
+      "statement": [
+        "f1:free",
+        "f8:wld"
+      ],
+      "proof": [
+        "f8:projection",
+        "f8:lift",
+        "f1:terms",
+        "f1:evaluation"
+      ]
+    },
+    "f1:main": {
+      "kind": "theorem",
+      "title": "F1. A common counterexample for every exponent",
+      "name": "BL.F1.main",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 482,
+      "end": 499,
+      "statement": [
+        "f1:spec",
+        "f1:wcg"
+      ],
+      "proof": [
+        "f1:tree",
+        "f1:blocks",
+        "f1:notWCG",
+        "f1:generators",
+        "f1:upgrade",
+        "f1:free",
+        "f1:compact"
+      ]
+    },
+    "q8:disjointsums": {
+      "kind": "lemma",
+      "title": "Bounds on disjoint sums",
+      "name": "BL.Q8.disjointSums",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 559,
+      "end": 575,
+      "statement": [
+        "q8:norm"
+      ],
+      "proof": [
+        "q8:transfer",
+        "q8:free"
+      ]
+    },
+    "q8:images": {
+      "kind": "lemma",
+      "title": "Small images in a lattice",
+      "name": "BL.Q8.images",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 657,
+      "end": 680,
+      "statement": [
+        "q8:norm",
+        "core:spaces"
+      ],
+      "proof": [
+        "q8:signs",
+        "q8:transfer",
+        "q8:tight",
+        "q8:small"
+      ]
+    },
+    "q8:separated": {
+      "kind": "lemma",
+      "title": "Separated cells",
+      "name": "BL.Q8.separated",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 697,
+      "end": 721,
+      "statement": [
+        "q8:norm"
+      ],
+      "proof": [
+        "q8:transfer",
+        "q8:chain",
+        "q8:tight"
+      ]
+    },
+    "q6:local": {
+      "kind": "lemma",
+      "title": "Local dyadic transforms",
+      "name": "BL.Q6.local_transform",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 1583,
+      "end": 1631,
+      "statement": [
+        "q8:coordinates",
+        "q8:norm",
+        "q6:tails"
+      ],
+      "proof": []
+    },
+    "a1:compact": {
+      "kind": "lemma",
+      "title": "Diagonals of compact maps",
+      "name": "BL.A1.compact_diagonal",
+      "file": "blueprint/src/chapters/approx.tex",
+      "start": 370,
+      "end": 403,
+      "statement": [
+        "a1:lattice",
+        "a1:ap"
+      ],
+      "proof": [
+        "a1:contract"
+      ]
+    },
+    "a3:choices": {
+      "kind": "lemma",
+      "title": "Two choices of finite configurations",
+      "name": "BL.A3.choices",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 532,
+      "end": 555,
+      "statement": [
+        "a3:clique"
+      ],
+      "proof": [
+        "a3:matrix",
+        "a3:stationary"
+      ]
+    },
+    "a3:array": {
+      "kind": "definition",
+      "title": "Colored array norm",
+      "name": "BL.A3.array",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 559,
+      "end": 573,
+      "statement": [
+        "a3:modulus",
+        "a3:clique"
+      ],
+      "proof": []
+    },
+    "f8:necessary": {
+      "kind": "lemma",
+      "title": "From WLD of the free lattice to common supports",
+      "name": "BL.F8.freeWLDToSupport",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 1094,
+      "end": 1112,
+      "statement": [
+        "f1:free",
+        "f8:wld",
+        "f8:condition"
+      ],
+      "proof": [
+        "f8:inherit",
+        "f8:localize",
+        "f8:l1"
+      ]
+    },
+    "f1:consequences": {
+      "kind": "corollary",
+      "title": "Complementation and the canonical generators",
+      "name": "BL.F1.noComplementation",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 501,
+      "end": 518,
+      "statement": [
+        "f1:wcg",
+        "f1:free",
+        "f1:main"
+      ],
+      "proof": [
+        "f1:compact",
+        "f1:evaluation"
+      ],
+      "lean_file": "Lean_Code/Supplements/Generators.lean",
+      "lean_line": 38
+    },
+    "q8:reflexive": {
+      "kind": "proposition",
+      "title": "Function dual and reflexivity",
+      "name": "BL.Q8.reflexive",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 577,
+      "end": 634,
+      "statement": [
+        "q8:norm"
+      ],
+      "proof": [
+        "q8:functions",
+        "q8:small",
+        "q8:disjointize",
+        "q8:disjointsums",
+        "core:dual"
+      ]
+    },
+    "q8:noprojection": {
+      "kind": "proposition",
+      "title": "No projection onto a disjoint span",
+      "name": "BL.Q8.noProjection",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 723,
+      "end": 750,
+      "statement": [
+        "q8:norm"
+      ],
+      "proof": [
+        "q8:functions",
+        "q8:separated"
+      ]
+    },
+    "q6:uniform": {
+      "kind": "lemma",
+      "title": "Uniform signed bounds",
+      "name": "BL.Q6.uniform",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 1633,
+      "end": 1668,
+      "statement": [
+        "q6:averages"
+      ],
+      "proof": [
+        "q6:tails",
+        "q6:local",
+        "q8:window",
+        "q8:functions",
+        "q8:coordinates"
+      ]
+    },
+    "a1:drop": {
+      "kind": "lemma",
+      "title": "Positive drop",
+      "name": "BL.A1.drop",
+      "file": "blueprint/src/chapters/approx.tex",
+      "start": 405,
+      "end": 427,
+      "statement": [
+        "a1:compact"
+      ],
+      "proof": [
+        "a1:cover"
+      ]
+    },
+    "a3:estimates": {
+      "kind": "lemma",
+      "title": "Array estimates",
+      "name": "BL.A3.estimates",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 575,
+      "end": 613,
+      "statement": [
+        "a3:array"
+      ],
+      "proof": [
+        "a3:modulus"
+      ]
+    },
+    "f8:main": {
+      "kind": "theorem",
+      "title": "F8. Criterion for a WLD free lattice",
+      "name": "BL.F8.main",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 1141,
+      "end": 1160,
+      "statement": [
+        "f1:free",
+        "f1:wcg",
+        "f8:wld",
+        "f8:condition"
+      ],
+      "proof": [
+        "f8:necessary",
+        "f8:sufficient",
+        "f8:separable",
+        "f8:wcg",
+        "f8:corson"
+      ]
+    },
+    "q3:stability": {
+      "kind": "lemma",
+      "title": "Stability of tests",
+      "name": "BL.Q3.stability",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 784,
+      "end": 803,
+      "statement": [
+        "q3:tests"
+      ],
+      "proof": [
+        "q8:free",
+        "q8:reflexive"
+      ]
+    },
+    "q3:dualbound": {
+      "kind": "lemma",
+      "title": "A dual sum estimate",
+      "name": "BL.Q3.dualBound",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 892,
+      "end": 928,
+      "statement": [
+        "q8:norm"
+      ],
+      "proof": [
+        "q8:small",
+        "q8:reflexive",
+        "q8:functions"
+      ]
+    },
+    "q3:bands": {
+      "kind": "lemma",
+      "title": "Order limits and a band measure",
+      "name": "BL.Q3.bands",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 1128,
+      "end": 1179,
+      "statement": [
+        "q3:transport"
+      ],
+      "proof": [
+        "q8:reflexive",
+        "q8:functions",
+        "core:lattice",
+        "core:dual",
+        "core:band"
+      ]
+    },
+    "q6:dualprojection": {
+      "kind": "lemma",
+      "title": "From a dual projection to a primal one",
+      "name": "BL.Q6.dualProjection",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 1744,
+      "end": 1776,
+      "statement": [
+        "q8:norm"
+      ],
+      "proof": [
+        "q8:reflexive",
+        "q8:functions"
+      ]
+    },
+    "q8:main": {
+      "kind": "theorem",
+      "title": "Answer to Q8",
+      "name": "BL.Q8.main",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 752,
+      "end": 763,
+      "statement": [
+        "q8:norm"
+      ],
+      "proof": [
+        "q8:functions",
+        "q8:reflexive",
+        "q8:noprojection"
+      ]
+    },
+    "q6:split": {
+      "kind": "lemma",
+      "title": "Rank-one splitting",
+      "name": "BL.Q6.split",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 1670,
+      "end": 1710,
+      "statement": [
+        "q6:averages"
+      ],
+      "proof": [
+        "q6:uniform",
+        "q8:reflexive",
+        "q8:signs"
+      ]
+    },
+    "a1:test": {
+      "kind": "proposition",
+      "title": "A single compact test",
+      "name": "BL.A1.test",
+      "file": "blueprint/src/chapters/approx.tex",
+      "start": 429,
+      "end": 471,
+      "statement": [
+        "a1:lattice"
+      ],
+      "proof": [
+        "a1:asymmetry",
+        "a1:drop",
+        "a1:compact"
+      ]
+    },
+    "a2:main": {
+      "kind": "theorem",
+      "title": "A2",
+      "name": "BL.A2.main",
+      "file": "blueprint/src/chapters/approx.tex",
+      "start": 527,
+      "end": 557,
+      "statement": [
+        "a1:lattice",
+        "a2:nuclear"
+      ],
+      "proof": [
+        "a1:asymmetry",
+        "a1:drop",
+        "a1:compact",
+        "a1:contract",
+        "a2:unique",
+        "core:dual"
+      ]
+    },
+    "a3:complete": {
+      "kind": "lemma",
+      "title": "Lower estimate and finite approximation",
+      "name": "BL.A3.complete",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 615,
+      "end": 641,
+      "statement": [
+        "a3:array"
+      ],
+      "proof": [
+        "a3:estimates",
+        "a3:state"
+      ]
+    },
+    "f1:comparison": {
+      "kind": "corollary",
+      "title": "A space and a free lattice both failing WCG",
+      "name": "BL.F1.lwcgNotWCG",
+      "file": "blueprint/src/chapters/free.tex",
+      "start": 1199,
+      "end": 1221,
+      "statement": [
+        "f1:free",
+        "f1:wcg"
+      ],
+      "proof": [
+        "f8:main",
+        "f1:hilbert",
+        "f1:main",
+        "f1:compact"
+      ],
+      "lean_file": "Lean_Code/Supplements/Comparison.lean",
+      "lean_line": 61
+    },
+    "q3:commutator": {
+      "kind": "lemma",
+      "title": "Off-diagonal maps",
+      "name": "BL.Q3.commutator",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 805,
+      "end": 831,
+      "statement": [
+        "q3:tests"
+      ],
+      "proof": [
+        "q3:stability",
+        "q8:images",
+        "q8:transfer",
+        "q8:chain",
+        "q8:onesided"
+      ]
+    },
+    "q3:weak": {
+      "kind": "proposition",
+      "title": "Weakly null inputs",
+      "name": "BL.Q3.weak",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 930,
+      "end": 991,
+      "statement": [
+        "q3:tests"
+      ],
+      "proof": [
+        "q3:weakstar",
+        "q3:dualbound",
+        "q3:thin",
+        "q8:images",
+        "q8:functions",
+        "q8:reflexive"
+      ]
+    },
+    "q3:localize": {
+      "kind": "lemma",
+      "title": "Approximating by disjoint bands",
+      "name": "BL.Q3.localize",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 1181,
+      "end": 1205,
+      "statement": [
+        "q3:transport",
+        "q3:bands"
+      ],
+      "proof": [
+        "core:band",
+        "q3:bands"
+      ]
+    },
+    "q3:center": {
+      "kind": "lemma",
+      "title": "Band-preserving operators",
+      "name": "BL.Q3.center",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 1207,
+      "end": 1239,
+      "statement": [
+        "q3:transport",
+        "q3:bands"
+      ],
+      "proof": [
+        "q3:bands",
+        "core:band"
+      ]
+    },
+    "q3:signs": {
+      "kind": "lemma",
+      "title": "Signs on an atomless band",
+      "name": "BL.Q3.signs",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 1328,
+      "end": 1367,
+      "statement": [
+        "q3:transport"
+      ],
+      "proof": [
+        "q3:bands",
+        "core:band",
+        "core:lattice"
+      ]
+    },
+    "q6:alternative": {
+      "kind": "lemma",
+      "title": "A basis forces a disjoint complemented span",
+      "name": "BL.Q6.alternative",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 1778,
+      "end": 1817,
+      "statement": [
+        "q6:basis",
+        "q8:norm"
+      ],
+      "proof": [
+        "q6:projections",
+        "q8:reflexive",
+        "q8:functions",
+        "q8:signs",
+        "q8:disjointize",
+        "q8:perturb",
+        "q6:dualprojection"
+      ]
+    },
+    "q6:embedding": {
+      "kind": "proposition",
+      "title": "The complemented embedding",
+      "name": "BL.Q6.embedding",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 1712,
+      "end": 1740,
+      "statement": [
+        "q8:norm",
+        "q6:basis"
+      ],
+      "proof": [
+        "q6:split",
+        "q8:functions",
+        "q6:projections"
+      ]
+    },
+    "a1:main": {
+      "kind": "theorem",
+      "title": "A1",
+      "name": "BL.A1.main",
+      "file": "blueprint/src/chapters/approx.tex",
+      "start": 473,
+      "end": 495,
+      "statement": [
+        "a1:ap"
+      ],
+      "proof": [
+        "a1:lattice",
+        "a1:contract",
+        "a1:test"
+      ]
+    },
+    "a3:predual": {
+      "kind": "lemma",
+      "title": "Isometric dual realization",
+      "name": "BL.A3.predual",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 661,
+      "end": 683,
+      "statement": [
+        "a3:array"
+      ],
+      "proof": [
+        "a3:modulus",
+        "a3:estimates",
+        "a3:complete",
+        "a3:finiteSep"
+      ]
+    },
+    "a3:transport": {
+      "kind": "definition",
+      "title": "Transported coordinates",
+      "name": "BL.A3.transport",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 687,
+      "end": 699,
+      "statement": [
+        "a3:array",
+        "a3:complete",
+        "core:dual"
+      ],
+      "proof": []
+    },
+    "q3:fred": {
+      "kind": "proposition",
+      "title": "Inessential perturbations",
+      "name": "BL.Q3.fred",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 1073,
+      "end": 1114,
+      "statement": [
+        "q3:tests",
+        "q3:freddef"
+      ],
+      "proof": [
+        "q3:weak",
+        "q3:stability",
+        "q3:products",
+        "q3:path",
+        "q8:reflexive",
+        "q8:transfer",
+        "q8:free",
+        "q8:quadratic"
+      ]
+    },
+    "q3:diagonal": {
+      "kind": "lemma",
+      "title": "Simultaneous diagonals",
+      "name": "BL.Q3.diagonal",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 1241,
+      "end": 1287,
+      "statement": [
+        "q3:transport",
+        "q3:tests"
+      ],
+      "proof": [
+        "q3:bands",
+        "q3:localize",
+        "q3:commutator",
+        "q8:images"
+      ]
+    },
+    "q6:main": {
+      "kind": "theorem",
+      "title": "Answer to Q6",
+      "name": "BL.Q6.main",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 1819,
+      "end": 1831,
+      "statement": [
+        "q6:basis",
+        "q8:norm"
+      ],
+      "proof": [
+        "q8:functions",
+        "q8:reflexive",
+        "q6:embedding",
+        "q6:alternative",
+        "q8:noprojection"
+      ]
+    },
+    "a3:interval": {
+      "kind": "lemma",
+      "title": "Disjoint sequences in an interval",
+      "name": "BL.A3.interval",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 714,
+      "end": 739,
+      "statement": [
+        "a3:transport"
+      ],
+      "proof": [
+        "a3:signs",
+        "a3:modulus",
+        "a3:estimates",
+        "a3:complete",
+        "core:lattice"
+      ]
+    },
+    "a3:sets": {
+      "kind": "definition",
+      "title": "Two families of bounded sets",
+      "name": "BL.A3.sets",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 790,
+      "end": 805,
+      "statement": [
+        "a3:transport",
+        "a3:modulus",
+        "core:band"
+      ],
+      "proof": []
+    },
+    "q3:atoms": {
+      "kind": "lemma",
+      "title": "The number of atoms is finite",
+      "name": "BL.Q3.atoms",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 1289,
+      "end": 1326,
+      "statement": [
+        "q3:transport"
+      ],
+      "proof": [
+        "q3:bands",
+        "q3:diagonal",
+        "q3:weak",
+        "q8:small",
+        "q8:disjointize",
+        "q8:perturb",
+        "q8:noprojection",
+        "core:band"
+      ]
+    },
+    "a3:detect": {
+      "kind": "lemma",
+      "title": "Countably many positive tests",
+      "name": "BL.A3.detect",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 741,
+      "end": 760,
+      "statement": [
+        "a3:transport"
+      ],
+      "proof": [
+        "a3:interval",
+        "core:dual",
+        "core:band"
+      ]
+    },
+    "a3:sum": {
+      "kind": "lemma",
+      "title": "One estimate for both families",
+      "name": "BL.A3.sum",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 807,
+      "end": 835,
+      "statement": [
+        "a3:sets"
+      ],
+      "proof": [
+        "a3:estimates",
+        "core:lattice",
+        "core:band"
+      ]
+    },
+    "q3:projections": {
+      "kind": "lemma",
+      "title": "Projections after removing atoms",
+      "name": "BL.Q3.projections",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 1369,
+      "end": 1396,
+      "statement": [
+        "q3:diagonal",
+        "q3:atoms"
+      ],
+      "proof": [
+        "q3:stability",
+        "q3:center",
+        "q3:fred",
+        "q3:signs"
+      ]
+    },
+    "a3:thin": {
+      "kind": "lemma",
+      "title": "Thinning to disjoint subspaces",
+      "name": "BL.A3.thin",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 762,
+      "end": 788,
+      "statement": [
+        "a3:transport",
+        "a3:cards"
+      ],
+      "proof": [
+        "a3:detect",
+        "a3:signs",
+        "a3:estimates",
+        "a3:stationary",
+        "core:dual"
+      ]
+    },
+    "q3:indices": {
+      "kind": "lemma",
+      "title": "Indices on the tree",
+      "name": "BL.Q3.indices",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 1398,
+      "end": 1430,
+      "statement": [
+        "q3:projections",
+        "q3:freddef"
+      ],
+      "proof": [
+        "q3:products",
+        "q3:fred",
+        "q3:stability"
+      ]
+    },
+    "a3:noLeak": {
+      "kind": "lemma",
+      "title": "No other coordinate occurs",
+      "name": "BL.A3.noLeak",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 837,
+      "end": 875,
+      "statement": [
+        "a3:sets"
+      ],
+      "proof": [
+        "a3:thin",
+        "a3:sum",
+        "a3:choices",
+        "a3:estimates",
+        "a3:stationary"
+      ]
+    },
+    "q3:main": {
+      "kind": "theorem",
+      "title": "Answer to Q3",
+      "name": "BL.Q3.main",
+      "file": "blueprint/src/chapters/gowers.tex",
+      "start": 1432,
+      "end": 1488,
+      "statement": [
+        "q8:norm",
+        "q3:transport"
+      ],
+      "proof": [
+        "q3:indices",
+        "q3:localize",
+        "q3:signs",
+        "q3:weak",
+        "q3:projections",
+        "q8:reflexive",
+        "q8:images",
+        "q8:quadratic",
+        "q8:chain",
+        "q8:separated"
+      ]
+    },
+    "a3:select": {
+      "kind": "lemma",
+      "title": "A coordinate band and the seminorm bounds",
+      "name": "BL.A3.select",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 907,
+      "end": 948,
+      "statement": [
+        "a3:sets"
+      ],
+      "proof": [
+        "a3:noLeak",
+        "a3:steps",
+        "a3:sum",
+        "a3:thin",
+        "a3:choices",
+        "a3:estimates",
+        "a3:stationary",
+        "core:dual"
+      ]
+    },
+    "a3:copy": {
+      "kind": "definition",
+      "title": "The selected copy",
+      "name": "BL.A3.copy",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 952,
+      "end": 957,
+      "statement": [
+        "a3:select"
+      ],
+      "proof": []
+    },
+    "a3:disjoint": {
+      "kind": "lemma",
+      "title": "The inverse preserves disjointness",
+      "name": "BL.A3.disjoint",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 959,
+      "end": 980,
+      "statement": [
+        "a3:copy"
+      ],
+      "proof": [
+        "a3:select",
+        "a3:stage",
+        "a3:modulus",
+        "core:band",
+        "core:unit"
+      ]
+    },
+    "a3:isom": {
+      "kind": "lemma",
+      "title": "Removing the signs of the inverse",
+      "name": "BL.A3.isom",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 982,
+      "end": 1011,
+      "statement": [
+        "a3:copy"
+      ],
+      "proof": [
+        "a3:disjoint",
+        "a3:steps",
+        "core:lattice",
+        "core:dual"
+      ]
+    },
+    "a3:top": {
+      "kind": "definition",
+      "title": "A topology and a compact set",
+      "name": "BL.A3.top",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 1013,
+      "end": 1025,
+      "statement": [
+        "a3:isom",
+        "a3:atom"
+      ],
+      "proof": []
+    },
+    "a3:closure": {
+      "kind": "lemma",
+      "title": "Bounded closures in the new topology",
+      "name": "BL.A3.closure",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 1027,
+      "end": 1052,
+      "statement": [
+        "a3:top",
+        "a3:sets"
+      ],
+      "proof": [
+        "a3:isom",
+        "a3:select",
+        "a3:modulus"
+      ]
+    },
+    "a3:adjoint": {
+      "kind": "lemma",
+      "title": "The coordinate adjoint",
+      "name": "BL.A3.adjoint",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 1084,
+      "end": 1111,
+      "statement": [
+        "a3:top"
+      ],
+      "proof": [
+        "a3:finiteSep",
+        "a3:closure",
+        "core:dual"
+      ]
+    },
+    "a3:symbols": {
+      "kind": "lemma",
+      "title": "Continuity of the integer labels",
+      "name": "BL.A3.symbols",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 1215,
+      "end": 1237,
+      "statement": [
+        "a3:top",
+        "a3:labels"
+      ],
+      "proof": [
+        "a3:closure",
+        "a3:modulus",
+        "a3:stage"
+      ]
+    },
+    "a3:hull": {
+      "kind": "lemma",
+      "title": "Extreme points and the convex hull of atoms",
+      "name": "BL.A3.hull",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 1113,
+      "end": 1149,
+      "statement": [
+        "a3:top",
+        "a3:state"
+      ],
+      "proof": [
+        "a3:dualAtom",
+        "a3:adjoint",
+        "a3:closure",
+        "a3:modulus",
+        "core:dual"
+      ]
+    },
+    "a3:away": {
+      "kind": "corollary",
+      "title": "Approximation away from zero",
+      "name": "BL.A3.away",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 1197,
+      "end": 1211,
+      "statement": [
+        "a3:top",
+        "a3:state"
+      ],
+      "proof": [
+        "a3:cutoff",
+        "a3:closure",
+        "a3:hull"
+      ]
+    },
+    "a3:impossible": {
+      "kind": "lemma",
+      "title": "Contradiction on the selected copy",
+      "name": "BL.A3.impossible",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 1239,
+      "end": 1265,
+      "statement": [
+        "a3:transport"
+      ],
+      "proof": [
+        "a3:away",
+        "a3:symbols",
+        "a3:state",
+        "a3:closure",
+        "a3:modulus"
+      ]
+    },
+    "a3:main": {
+      "kind": "theorem",
+      "title": "A dual Banach space with no lattice predual up to isomorphism",
+      "name": "BL.A3.main",
+      "file": "blueprint/src/chapters/predual.tex",
+      "start": 1267,
+      "end": 1282,
+      "statement": [
+        "core:spaces"
+      ],
+      "proof": [
+        "a3:complete",
+        "a3:predual",
+        "a3:impossible"
+      ]
+    }
+  }
+}

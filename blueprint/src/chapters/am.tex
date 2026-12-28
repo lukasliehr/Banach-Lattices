@@ -1,0 +1,1247 @@
+\section{Q1. Complementation in AM-spaces}
+
+\begin{definition}[Factorization and local cubes]\label{q1:targets}\lean{BL.Q1.targets}
+\uses{core:spaces}
+A factorization of $\id_E$ through $Y$ consists of bounded real linear maps
+$T\colon E\to Y$, $R\colon Y\to E$ with $RT=\id_E$. Its cost is
+$\|T\|\|R\|$. Such a factorization gives a complemented embedding since
+$TR$ is a projection onto $TE$. An AM-space is a real Banach lattice
+satisfying $\|y\vee z\|=\max(\|y\|,\|z\|)$ for $y,z\ge0$.
+A cube is $\R^I$ in the maximum norm with $I$ finite, including the zero
+space when $I$ is empty. We establish $\mathcal L_{\infty,\lambda}$ by
+showing that every finite-dimensional subspace is contained in the range of
+a linear isomorphism from a cube onto a subspace, of norm times inverse
+norm at most $\lambda$. This implies the corresponding Banach--Mazur
+distance bound. A space with some finite such bound is an
+$\mathcal L_\infty$-space.
+\end{definition}
+
+The answer to Q1 is negative. We first construct spaces indexed by
+$N\ge1$. Their costs through Banach lattices stay bounded while those
+through AM-spaces grow at least as $\sqrt N$. The same construction will
+also give isometric embeddings with projection bounds as close to one as
+prescribed. All probability spaces in this section are finite.
+
+\subsection{Sequence spaces and selection}
+
+\begin{definition}[Summability and tails]\label{q1:sequences}\lean{BL.Q1.sequences}
+For nonnegative weights on a set $I$ we use the sum over $I$ in
+$[0,\infty]$, the supremum of all finite subsums. We write
+$\ell_1(I;V)$ for the families with finite sum of norms in a Banach
+space $V$. For Banach spaces $V_i$ let $\ell_\infty(I;(V_i))$ consist
+of the bounded families $z_i\in V_i$ with the supremum norm, and
+$c_0(I;(V_i))$ of those with $\{i:\|z_i\|\ge\delta\}$ finite for each
+$\delta>0$. We abbreviate constant fibres by $V$ and omit $I$ when it
+is $\N$. A limit along an infinite $D\subset\N$ means a limit in the
+increasing enumeration of $D$. Equivalently, every required estimate holds
+outside a finite subset of $D$.
+\end{definition}
+
+% Mathlib support: summable_of_sum_le, Summable.of_norm_bounded, norm_tsum_le_tsum_norm.
+\begin{lemma}[Finite subsums]\label{q1:countable}\lean{BL.Q1.countable}
+\uses{q1:sequences}
+If $d_i\ge0$ and all finite subsums are bounded by a real $M$, then
+$\supp d$ is countable and for every $\delta>0$ the sum off some finite
+set is less than $\delta$. In particular, absolutely summable Banach
+space families admit unconditional sums, with the norm bounded by the
+sum of norms.
+\end{lemma}
+\begin{proof}
+For $k\ge1$, the set where $d_i\ge1/k$ has at most $\lfloor kM\rfloor$
+points, and these sets cover the support. Choose a finite sum within
+$\delta$ of the supremum. Every finite sum disjoint from it is bounded
+by the gap to the supremum. For vectors use this estimate for the norms
+to obtain a Cauchy family of sums over finite subsets ordered by
+inclusion, and pass the triangle inequality to the limit.
+\end{proof}
+
+\begin{lemma}[Supremum sums]\label{q1:sums}\lean{BL.Q1.sums}
+\uses{q1:sequences}
+Both sequence spaces with the supremum norm are complete. Finite support
+families are dense in the $c_0$-sum. For Banach lattice fibres both
+spaces are Banach lattices with coordinatewise operations. They are
+AM-spaces when all the fibres are AM-spaces. Families of linear maps
+$U_i\colon V_i\to W_i$ with $\|U_i\|\le M$ act coordinatewise on each
+kind of sum with norm at most $M$, and preserve left inverse identities.
+\end{lemma}
+\begin{proof}
+\uses{q1:targets,core:lattice}
+A Cauchy sequence has a limit in every coordinate. Passing any uniform
+Cauchy bound to each limit gives uniform convergence and boundedness of
+the limit. A uniform limit of $c_0$ families has the required finite
+exceptional sets by approximation within $\delta/2$. Truncation to such
+sets gives density. Coordinatewise modulus preserves both spaces and
+the norm, and monotonicity follows by taking suprema. For positive
+families the supremum of coordinatewise maxima of norms is the maximum
+of their two suprema. The operator claims follow from
+$\|(Uz)_i\|\le M\|z_i\|$ and coordinatewise composition.
+\end{proof}
+
+% Mathlib support: Cardinal.mk_real, Cardinal.continuum_power_aleph0,
+% Cardinal.continuum_mul_self and Cardinal.aleph0_lt_continuum.
+\begin{lemma}[Almost disjoint sets]\label{q1:branches}\lean{BL.Q1.branches}
+Put $\Gamma=\{0,1\}^{\N}$ and $\cc=2^{\aleph_0}$. There exist infinite
+$D_\xi\subset\N$, $\xi\in\Gamma$, with $D_\xi\cap D_\eta$ finite when
+$\xi\ne\eta$. The set of real arrays on any countable domain has
+cardinality at most $\cc$, and so does the set of countable lists of
+elements of $\Gamma\times\R$.
+\end{lemma}
+\begin{proof}
+Encode finite binary strings injectively by natural numbers, for instance
+by prefixing a leading $1$ in binary. Use all encoded initial segments of
+$\xi$ for $D_\xi$. The lengths in an intersection do not exceed the first
+index of disagreement, numbering bits from zero. The cardinal bounds use
+$|\R|=\cc$, $\cc\cdot\cc=\cc$ and
+$\cc^{\aleph_0}=2^{\aleph_0\cdot\aleph_0}=\cc$.
+\end{proof}
+
+% Mathlib support: tendsto_subseq_of_bounded.
+\begin{lemma}[Countably many limits]\label{q1:diagonal}\lean{BL.Q1.diagonal}
+\uses{q1:sequences}
+Given an infinite $D\subset\N$ and a countable collection of bounded
+sequences on $D$, each taking values in a finite-dimensional real
+normed space, some infinite subset of $D$ gives simultaneous convergence.
+If among them are the coordinate sequences $a_n(l)$ of rows with
+$\sum_l\|a_n(l)\|\le M$, the row of limits $a$ satisfies
+$\sum_l\|a(l)\|\le M$.
+\end{lemma}
+\begin{proof}
+Enumerate the sequences, adding zero sequences if needed. Starting
+with $D$, choose nested infinite subsets by successive extraction in
+compact closed balls, making one additional sequence converge at each
+step. Choose the $j$th index in the $j$th subset strictly above its
+predecessor. Each original convergence holds on a tail. For the last
+claim take limits on every finite set of coordinates, then take the
+supremum.
+\end{proof}
+
+\begin{lemma}[Removing the diagonal]\label{q1:offDiagonal}\lean{BL.Q1.offDiagonal}
+\uses{q1:sequences}
+Suppose $a_n,a\in\ell_1(\N;V)$ and $a_n(l)\to a(l)$ for every $l$
+along an infinite $D$. There exists an increasing sequence $(n_j)_{j\ge1}$
+in $D$ with range $B$ such that
+\[
+ \sum_{l\in B\setminus\{n_j\}}\|a_{n_j}(l)-a(l)\|\le 2^{1-j}.
+\]
+\end{lemma}
+\begin{proof}
+\uses{q1:countable}
+Start with cutoff $0$. Having fixed the previous cutoff, take $n_j$
+above it so that the sum of errors at $n_1,\ldots,n_{j-1}$ is less
+than $2^{-j}$. This is a finite collection of convergences. Choose a
+new cutoff at least $n_j$ beyond which the entire sum of norms of
+$a_{n_j}-a$ is less than $2^{-j}$. All subsequent indices lie above
+that cutoff, giving the other half of the bound.
+\end{proof}
+
+\subsection{Directions and the spaces of patterns}
+
+\begin{definition}[Sixteen directions]\label{q1:rotation}\lean{BL.Q1.rotation}
+Let $e_1,e_2$ denote the standard basis of the Euclidean plane. Put
+\[
+ a=\tfrac12\sqrt{2+\sqrt 2},\qquad b=\tfrac12\sqrt{2-\sqrt2},\qquad
+ P=\begin{pmatrix}a&-b\\ b&a\end{pmatrix},\qquad
+ u_s=P^s e_1,\quad v_s=P^s e_2\quad(s\in\mathbb Z).
+\]
+Write $|t|_2$ for the Euclidean norm and $|t|_\infty$ for the maximum
+norm on the plane. We use $S=\{0,2,4\}$ in Q1 and $\{0,1,2,3,4\}$
+in Q5.
+\end{definition}
+
+\begin{lemma}[Rotation identities]\label{q1:orbit}\lean{BL.Q1.orbit}
+\uses{q1:rotation}
+The matrix $P$ is orthogonal, $P^4$ is the positive quarter turn,
+$P^8=-\id$, $P^{16}=\id$. Indices can be read modulo $16$.
+The five $u_s$, $0\le s\le4$, are distinct positive unit vectors
+in the coordinate order, allowing zero entries. Moreover
+\[
+ u_{s+4}=v_s,\qquad
+ u_{s+l}+u_{s-l}=2(u_l)_1 u_s,\qquad
+ \sum_{r=0}^{15}u_r=0,\qquad
+ \sum_{r=0}^{15}u_ru_r^{\mathsf T}=8\id .
+\]
+\end{lemma}
+\begin{proof}
+Use $a^2+b^2=1$ and $a^2-b^2=2ab=1/\sqrt2$. Then $P^2$ has first
+column $(1,1)/\sqrt2$ and second column $(-1,1)/\sqrt2$. Squaring
+again gives the quarter turn. The first five columns $u_s$ in order are
+$e_1,(a,b),(1,1)/\sqrt2,(b,a),e_2$, distinct since
+$0<b<1/\sqrt2<a<1$. Reflection in the first axis conjugates $P$ to
+$P^{-1}$, so $u_l+u_{-l}=2(u_l)_1e_1$. Apply $P^s$. Antipodal pairs
+sum to zero. The pairs $(u_r,u_{r+4})$ for $r=0,1,2,3,8,9,10,11$
+are orthonormal bases, each contributing $\id$ to the last sum.
+\end{proof}
+
+\begin{definition}[Block parameters]\label{q1:parameters}\lean{BL.Q1.parameters}
+\uses{q1:rotation}
+Take an integer $N\ge1$ and $0<\beta\le N^{-1/2}$. Let
+$I_N=\{0\}\sqcup(\{1,\ldots,N\}\times\{1,2\})$ and $V=\R^{I_N}$.
+Write $z_k=(z_{k,1},z_{k,2})$ for $1\le k\le N$. We use either of
+the following two norms, with the choice fixed within a construction,
+\[
+ r_0(z)=\max_{i\in I_N}|z_i|,\qquad
+ r_1(z)=\max\left\{
+  \Big(z_0^2+\beta^2\sum_{k=1}^N z_{k,2}^2\Big)^{1/2},
+  \max_k|z_k|_2\right\}.
+\]
+Write $r$ for the chosen norm and set $D=1$ for $r_0$, $D=\sqrt2$
+for $r_1$. For $s\in S$, $1\le k\le N$, define the linear map
+$A_{s,k}\colon\R^2\to V$ by
+\[
+ (A_{s,k}t)_0=\beta\la t,u_s\ra,\qquad
+ (A_{s,k}t)_k=(\la t,u_s\ra,\la t,v_s\ra),\qquad
+ (A_{s,k}t)_h=0\quad(h\ne k,\ h\ge1).
+\]
+\end{definition}
+
+\begin{lemma}[Uniform bounds on the blocks]\label{q1:bounds}\lean{BL.Q1.bounds}
+\uses{q1:parameters}
+Both choices are norms and $r_0\le r\le Dr_0$. Every coordinate
+unit vector has norm one. For every $t,s,k$,
+\[
+ |t|_2/\sqrt2\le r(A_{s,k}t)\le |t|_2,\qquad
+ r_1(A_{s,k}t)=|t|_2,\qquad r(A_{0,k}t)\ge |t|_\infty .
+\]
+\end{lemma}
+\begin{proof}
+\uses{q1:orbit}
+The expressions maximized in $r_1$ are Euclidean seminorms and together
+separate points. The first is at most
+$\sqrt{1+N\beta^2}\,r_0\le\sqrt2\,r_0$, each remaining one at most
+$\sqrt2\,r_0$. Each scalar entry is dominated by some expression in
+the maximum. The unit vector assertion uses $\beta\le1$. In a pattern
+the active pair has Euclidean norm $|t|_2$, while the first seminorm is
+$\beta|t|_2$. The pair's maximum norm is at least $|t|_2/\sqrt2$,
+and for $s=0$ the pair equals $t$.
+\end{proof}
+
+\begin{definition}[Rows and assigned patterns]\label{q1:data}\lean{BL.Q1.data}
+\uses{q1:parameters,q1:branches,q1:sequences}
+An admissible array has entries $m_{n,l,i}\ge0$ for $n,l\in\N$,
+$i\in I_N$, with $C_m=\sup_n\sum_{l,i}m_{n,l,i}<\infty$.
+An assignment associates to each $\xi\in\Gamma$ an array $m$, an
+infinite $B_\xi\subset D_\xi$ and functions $k_\xi$ into
+$\{1,\ldots,N\}$ and $s_\xi$ into $S$ on $B_\xi$. We require
+$\cc$ labels for each array, infinite recurrence of each value of
+$s_\xi$, and, writing $k=k_\xi(n)$,
+\[
+ \begin{split}
+ m_{n,n,(k,1)}+m_{n,n,(k,2)}&\le C_m/N\qquad(n\in B_\xi),\\
+ \limsup_{n\in B_\xi,\ n\to\infty}
+    \sum_{l\in B_\xi\setminus\{n\}}\sum_i m_{n,l,i}&\le C_m/N .
+ \end{split}
+\]
+Every limsup upper bound here may equivalently be read with an
+arbitrary positive additive error and an eventual quantifier.
+\end{definition}
+
+\begin{lemma}[Existence of an assignment]\label{q1:assign}\lean{BL.Q1.assign}
+\uses{q1:data}
+An assignment exists for every $N$.
+\end{lemma}
+\begin{proof}
+\uses{q1:branches,q1:diagonal,q1:offDiagonal,q1:countable}
+Inject the product of the array set with $\Gamma$ into $\Gamma$ by
+the cardinal bounds. Use the specified array on each image label and
+the zero array on any remaining labels. For a fixed label pass along
+$D_\xi$ to simultaneous coordinate limits $a(l)$ of
+$a_n(l)=(m_{n,l,i})_i$, using the sum norm on $\R^{I_N}$. Then
+$\sum_l\|a(l)\|_1\le C_m$. Extract the set of
+Lemma~\ref{q1:offDiagonal} and discard an initial segment so that
+$\sum_{l\in B_\xi}\|a(l)\|_1\le C_m/N$. If $C_m=0$, all rows vanish
+and no deletion is needed. The triangle inequality gives the desired
+limsup from the limiting row and the error off the diagonal. At $n$
+the $N$ pair masses sum to at most $C_m$, so a minimizing pair works.
+Cycle through $0,2,4$ in the increasing enumeration of the resulting set.
+All these choices can be made independently for the labels.
+\end{proof}
+
+\begin{definition}[Pattern space]\label{q1:space}\lean{BL.Q1.space}
+\uses{q1:data,q1:sequences}
+For a fixed assignment write $A_\xi(n)=A_{s_\xi(n),k_\xi(n)}$ on
+$B_\xi$ and $A_\xi(n)=0$ off it. Define $x_\xi(t)(n)=A_\xi(n)t$.
+Let $E_N(\beta,r)$ be the closure in $\ell_\infty(\N;(V,r))$ of the
+space of vectors
+\[
+ d+\sum_{\xi\in H}x_\xi(t_\xi)
+ \quad\text{with $d$ finitely supported and $H\subset\Gamma$ finite}.
+\]
+Write $e_{l,i}$ for a single scalar unit vector in this space.
+\end{definition}
+
+\begin{lemma}[Coefficients on a fixed set]\label{q1:trace}\lean{BL.Q1.trace}
+\uses{q1:space}
+The space is Banach and contains $c_0(\N;(V,r))$. For each label
+$\xi$ there is a bounded linear coefficient map $L_\xi$ to the
+Euclidean plane, of norm at most $\sqrt2$, characterized by
+\[
+ r\big(x(n)-A_\xi(n)L_\xi x\big)\longrightarrow0
+ \quad(n\to\infty,\ n\in B_\xi).
+\]
+\end{lemma}
+\begin{proof}
+\uses{q1:sums,q1:bounds,q1:branches}
+The ambient space is complete and the generators are bounded. Closure
+gives both completeness and the inclusion. On the displayed dense space
+the condition holds eventually with equality, by finite intersections,
+using coefficient zero for a missing label. The lower bound on $A$
+gives uniqueness and $|L_\xi x|_2\le\sqrt2\|x\|$ there. Linearity
+follows by adding representations. For an approximating sequence the
+coefficients are consequently Cauchy. Their limit defines a bounded
+linear map on the closure. For an approximant $y$, the eventual error
+for $x$ is bounded by $\|x-y\|+|L_\xi x-L_\xi y|_2$, by the upper
+bound on $A$. This proves the condition, whose uniqueness again follows
+from the lower bound.
+\end{proof}
+
+\subsection{Local cubes}
+
+% Mathlib support: exists_extension_norm_eq.
+\begin{lemma}[Exact containment by perturbation]\label{q1:perturb}\lean{BL.Q1.perturb}
+\uses{q1:targets}
+Suppose $U$ is dense in a real Banach space $E$ and every finite subset
+of $U$ belongs to the range of a linear map $Q$ from a cube such that
+\[
+ \|z\|_\infty\le\|Qz\|\le\sqrt2\|z\|_\infty.
+\]
+Then $E$ is $\mathcal L_{\infty,2}$.
+\end{lemma}
+\begin{proof}
+For a nonzero finite-dimensional subspace take a basis $w_1,\ldots,w_d$.
+Its coordinate functionals are bounded by finite dimensionality.
+Extend them to $\lambda_i\in E^*$ by Hahn--Banach. Choose $y_i\in U$
+so that $\sum_i\|\lambda_i\|\,\|y_i-w_i\|<1/8$.
+The map $H x=\sum_i\lambda_i(x)(y_i-w_i)$ has norm less than $1/8$.
+Then $A=\id+H$ has inverse $\sum_{j\ge0}(-H)^j$, since the series
+converges in operator norm and multiplication of its partial sums by
+$A$ on either side leaves a remainder tending to zero. Thus
+$\|A\|\le9/8$, $\|A^{-1}\|\le8/7$, and $Aw_i=y_i$.
+Take $Q$ covering these $y_i$. The range of $A^{-1}Q$ contains the
+given subspace and its distortion is at most $9\sqrt2/7<2$.
+The zero subspace is covered by the zero cube.
+\end{proof}
+
+\begin{proposition}[Cubes for individual spaces and their sums]\label{q1:cubes}\lean{BL.Q1.cubes}
+\uses{q1:space,q1:targets}
+Each $E_N(\beta,r)$ and any $c_0$-sum of such spaces are
+$\mathcal L_{\infty,2}$, allowing the parameters and assignments to
+vary.
+\end{proposition}
+\begin{proof}
+\uses{q1:perturb,q1:trace,q1:sums,q1:bounds,q1:branches}
+For finitely many vectors from the dense space of
+Definition~\ref{q1:space} collect their labels into $H$. Take a finite
+set $F$ containing the supports of all the finite errors and all
+$B_\xi\cap B_\eta$ for distinct labels in $H$. Specify arbitrary
+values $z_l\in V$ at $l\in F$ and arbitrary parameters $t_\xi$ on
+the disjoint tails $B_\xi\setminus F$ for $\xi\in H$. Use
+$A_\xi(l)t_\xi$ there and zero elsewhere. This map is linear into
+$E_N(\beta,r)$ since removing any finite part of a pattern adds a
+finite support vector. Its range contains the prescribed vectors.
+Equip the parameters with the maximum over all their scalar entries.
+The resulting map satisfies the inequalities of
+Lemma~\ref{q1:perturb} by Lemma~\ref{q1:bounds}, using at least one
+index with $s_\xi(l)=0$ outside $F$ on each tail.
+In a $c_0$-sum take as dense space the finitely supported families
+whose nonzero entries are of the indicated dense form. Truncation then
+finite coordinate approximation gives density. For a finite list use
+the construction just proved in each occurring summand and combine the
+finitely many maps in the maximum norm. Their domains together are a
+cube indexed by a finite disjoint union. Apply Lemma~\ref{q1:perturb}
+in both cases.
+\end{proof}
+
+\subsection{A finite probability model for the factorization}
+
+\begin{definition}[Finite averages]\label{q1:model}\lean{BL.Q1.model}
+\uses{q1:rotation,q1:parameters}
+Use the uniform counting averages on
+$\Omega_2=\{0,\ldots,7\}$ and
+$\Omega_0=\Omega_2\times\{-1,1\}^{\{1,\ldots,N\}}$.
+Put $h(l)=(h_1(l),h_2(l))=\sqrt2\,u_{2l}$ and, for $(l,\sigma)\in\Omega_0$,
+\[
+ g_0(l,\sigma)=h_1(l),\qquad
+ g_k(l,\sigma)=\sigma_k h_2(l)\quad(1\le k\le N).
+\]
+Expectations $\E$ below are finite averages on the domain of the
+integrand. The notation $L_2$ means real functions with norm
+$(\E |f|^2)^{1/2}$ and $L_\infty$ means the maximum norm.
+\end{definition}
+
+\begin{lemma}[Second moments and symmetry]\label{q1:moments}\lean{BL.Q1.moments}
+\uses{q1:model}
+The functions $h_1,h_2$ are orthonormal in $L_2(\Omega_2)$ and
+$g_0,\ldots,g_N$ are orthonormal in $L_2(\Omega_0)$. For every
+function $F$ on the plane, every $1\le k\le N$ and $s\in S$,
+\[
+ \E F(P^s(g_0,g_k))=\E F(P^s h)=\E F(h).
+\]
+\end{lemma}
+\begin{proof}
+\uses{q1:orbit}
+The eight $u_{2l}$ split into four orthonormal pairs by pairing $l$
+with $l+2$ at $l=0,1,4,5$. Thus $\E hh^{\mathsf T}=\id$.
+The diagonal moments of the $g_i$ follow by squaring. For a mixed
+product flip a sign appearing exactly once, a permutation of $\Omega_0$
+negating the product. For fixed $\sigma$, the vector $(g_0,g_k)$ is
+$h(l)$ or $h(-l\bmod 8)$ by reflection. Also $P^s h(l)=h(l+s/2\bmod 8)$.
+Each change permutes the eight points.
+\end{proof}
+
+\begin{definition}[Two finite lattice models]\label{q1:operators}\lean{BL.Q1.operators}
+\uses{q1:model}
+For $p=2,\infty$ let $F_p$ be the maximum sum of $L_p(\Omega_0)$
+and $N$ copies of $L_p(\Omega_2)$, ordered pointwise. Define
+$J\colon V\to F_p$ and $B\colon F_p\to V$ by
+\[
+ \begin{aligned}
+ (Jz)_0&=z_0g_0+\beta\sum_{k=1}^N z_{k,2}g_k,
+ & (Jz)_k&=z_{k,1}h_1+z_{k,2}h_2,\\
+ (By)_0&=\E(g_0 y_0),
+ & (By)_{k,i}&=\E(h_i y_k).
+ \end{aligned}
+\]
+Use the same letters for coordinatewise maps on bounded sequences.
+\end{definition}
+
+\begin{lemma}[Norms of the finite maps]\label{q1:operatorBounds}\lean{BL.Q1.operatorBounds}
+\uses{q1:operators}
+$F_p$ is a Banach lattice and $F_\infty$ is an AM-space.
+In both models $BJ=\id$. For $p=2$, $\|Jz\|=r_1(z)$ and
+\[
+ r_0(By)\le\|y\|,\qquad
+ r_1(By)\le\sqrt{1+N\beta^2}\,\|y\|.
+\]
+For $p=\infty$ one has
+$r_0(By)\le\|y\|$ and $\|Jz\|\le\sqrt{2(N+1)}\,r_0(z)$.
+\end{lemma}
+\begin{proof}
+\uses{q1:sums,q1:moments,q1:bounds}
+The finite function norms are monotone in absolute values and complete,
+and the maximum norm gives the AM identity. Orthonormality gives $BJ$
+and the equality for $\|Jz\|$ in $F_2$ by expanding squared norms.
+Cauchy--Schwarz bounds the zeroth output of $B$ by $\|y_0\|_2$.
+For the pair $k$, the squared length of its output is at most
+$\|y_k\|_2^2$ by expanding
+$\|y_k-\sum_i\E(h_i y_k)h_i\|_2^2\ge0$.
+These give both bounds on $B$ in $F_2$, and the first also in
+$F_\infty$ since the mean square norm is at most the maximum norm.
+Pointwise, $|h|_2=\sqrt2$. The zeroth component of $Jz$ is the
+inner product of $h(l)$ with
+$(z_0,\beta\sum_k\sigma_k z_{k,2})$, whose length is at most
+$\sqrt{1+N^2\beta^2}\,r_0(z)\le\sqrt{1+N}\,r_0(z)$.
+The remaining components are bounded by $2r_0(z)$, which suffices
+since $N\ge1$.
+\end{proof}
+
+\begin{lemma}[Functions on the octagon]\label{q1:profile}\lean{BL.Q1.profile}
+\uses{q1:operators}
+Let $W=\{h(l):l\in\Omega_2\}$. For a function $f\colon W\to\R$ put
+$w(f)=\E[h f(h)]$. For $s\in S$, $1\le k\le N$ the formulas
+\[
+ (U_{s,k} f)_0=\beta f(P^s(g_0,g_k)),\qquad
+ (U_{s,k} f)_k=f(P^s h),\qquad
+ (U_{s,k} f)_j=0\quad(1\le j\le N,\ j\ne k)
+\]
+define a linear lattice homomorphism to $F_p$ of norm at most one from
+the maximum norm. For $f_t(w)=\la t,w\ra$ we have
+\[
+ U_{s,k} f_t=JA_{s,k}t,\qquad BU_{s,k}f=A_{s,k}w(f).
+\]
+\end{lemma}
+\begin{proof}
+\uses{q1:moments,q1:orbit,q1:parameters}
+The arguments of $f$ belong to $W$ by the permutations in
+Lemma~\ref{q1:moments}. Composition, positive scaling by $\beta\le1$,
+and inserting zeros preserve modulus and give the norm bound.
+Expanding $P^s(c,d)=c u_s+d v_s$ gives the first identity. For
+$G=P^s(g_0,g_k)$ we have $g_0=\la G,u_s\ra$, so
+$\beta\E[g_0 f(G)]=\beta\la w(f),u_s\ra$ by the equality of averages.
+For $H=P^s h$ we have $h_1=\la H,u_s\ra$, $h_2=\la H,v_s\ra$.
+Thus the active pair of $BU_{s,k} f$ is
+$(\la w(f),u_s\ra,\la w(f),v_s\ra)$. The other pairs vanish.
+\end{proof}
+
+\begin{proposition}[Factorization by profiles]\label{q1:factor}\lean{BL.Q1.factor}
+\uses{q1:space,q1:operators,q1:targets}
+For $p=2,\infty$ there is a closed sublattice
+$Y_p\subset\ell_\infty(\N;F_p)$ with
+$JE_N(\beta,r)\subset Y_p$ and $B Y_p\subset E_N(\beta,r)$.
+Consequently the maps restrict to a factorization through a Banach
+lattice with the bounds of Lemma~\ref{q1:operatorBounds}, through an
+AM-space when $p=\infty$.
+\end{proposition}
+\begin{proof}
+\uses{q1:profile,q1:operatorBounds,q1:sums,q1:branches,core:lattice}
+For each label and each function on $W$ take $y_\xi(f)$ equal to
+$U_{s_\xi(n),k_\xi(n)}f$ at $n\in B_\xi$ and zero elsewhere.
+It is bounded by the maximum norm of $f$. Let $Y_p$ be the closure of
+finite sums of these sequences plus finitely supported $F_p$-valued
+sequences. Group equal labels using linearity. Off the finite support
+and the finitely many pairwise intersections, at most one label in
+the sum is active. The modulus of the sum therefore differs from
+$\sum_\xi y_\xi(|f_\xi|)$ only on a finite set. This proves closure
+under modulus before completion and hence afterwards by continuity.
+A linear subspace closed under modulus is a sublattice since
+$u\vee v=(u+v+|u-v|)/2$. The ambient lattice is complete and has the
+AM identity for $p=\infty$, properties inherited by the closed
+sublattice. On generators the two inclusions are exactly
+$Jx_\xi(t)=y_\xi(f_t)$ and $By_\xi(f)=x_\xi(w(f))$, together with
+preservation of finite support. Boundedness gives the inclusions on
+closures. The coordinatewise identity $BJ=\id$ now proves the claim.
+\end{proof}
+
+\subsection{The cost of factoring through an AM-space}
+
+\begin{definition}[Variation of a factorization]\label{q1:variationData}\lean{BL.Q1.variationData}
+\uses{q1:space,q1:targets,core:dual}
+Fix a factorization $T,R$ of the identity on $E_N(\beta,r)$ through
+an arbitrary AM-space $Y$. Put $C=\|T\|\|R\|$ and, for $n,l\in\N$,
+$i\in I_N$, define
+\[
+ \psi_n(y)=(Ry)(n)_0,\qquad
+ p_n(x)=|\psi_n|(|Tx|),\qquad m_{n,l,i}=p_n(e_{l,i}).
+\]
+Here $|\psi_n|$ is the modulus of a functional in the lattice dual.
+\end{definition}
+
+\begin{lemma}[Finite variation]\label{q1:variation}\lean{BL.Q1.variation}
+\uses{q1:variationData}
+Each $p_n$ is a seminorm. For any finite family $(z_j)$ in $E_N(\beta,r)$,
+\[
+ \sum_j p_n(z_j)\le C\max_{\varepsilon_j=\pm1}
+                         \Big\|\sum_j\varepsilon_j z_j\Big\|.
+\]
+In particular $m$ is an admissible array with $C_m\le DC$, and for
+vectors of norm at most one with pairwise disjoint integer supports
+the left side is at most $C$.
+\end{lemma}
+\begin{proof}
+\uses{q1:bounds,q1:data,core:dual,core:lattice}
+Evaluation at coordinate zero has norm at most one, so
+$\||\psi_n|\|=\|\psi_n\|\le\|R\|$. Positivity of $|\psi_n|$ and the
+order triangle inequality give the seminorm assertion. For a finite
+list of lattice elements $y_j$,
+\[
+ \sum_j |y_j|=\bigvee_{\varepsilon_j=\pm1}
+                    \Big|\sum_j\varepsilon_j y_j\Big|.
+\]
+Indeed expand the sum of $y_j\vee(-y_j)$ by translation invariance of
+finite suprema. The resulting signed sums occur with both signs so their
+supremum is unchanged by taking moduli. Apply the AM identity to this
+finite supremum with $y_j=Tz_j$ and evaluate by $|\psi_n|$. Distinct
+scalar unit vectors have every signed sum bounded by $D$ by
+Lemma~\ref{q1:bounds}. For disjoint integer supports the maximum of
+the input norms bounds every signed sum.
+\end{proof}
+
+\begin{lemma}[Eliminating contributions on tails]\label{q1:tails}\lean{BL.Q1.tails}
+\uses{q1:variationData}
+There is a label $\xi$ assigned the array $m$ of this factorization
+such that for $i=1,2$ and every $n$,
+\[
+ \lim_{L\to\infty}p_n\big(\one_{\{l>L\}}x_\xi(e_i)\big)=0.
+\]
+\end{lemma}
+\begin{proof}
+\uses{q1:variation,q1:countable,q1:bounds,q1:branches,q1:data}
+Each tail belongs to the space because the discarded part has finite
+support. Fix $n,i$. For any label $\eta$ the difference of the
+seminorms of its tails at $L<M$ is in absolute value at most
+$\sum_{L<l\le M,j\in I_N}m_{n,l,j}$, by expanding the finite
+difference in unit vectors with scalar entries of modulus at most one.
+The row is summable. The seminorms therefore converge to numbers
+$d_\eta\ge0$. For any finite set of labels choose $L$ above all their
+pairwise intersections. The tails then have disjoint integer supports
+and norm at most one. Lemma~\ref{q1:variation} and passage to the
+limit give $\sum_{\eta\in H}d_\eta\le C$ for every finite $H$.
+Only countably many $d_\eta$ are nonzero. Taking the countable union
+over $n,i$ still leaves a label among the $\cc$ assigned to $m$.
+This step controls the part of the seminorms undetected by testing
+finite spans of unit vectors.
+\end{proof}
+
+\begin{lemma}[Reduction to one scalar entry]\label{q1:localError}\lean{BL.Q1.localError}
+\uses{q1:variationData,q1:tails}
+Fix any label $\xi$ assigned the array of the factorization and
+satisfying the tail property in Lemma~\ref{q1:tails}.
+Write $x_i=x_\xi(e_i)$, $s=s_\xi(n)$ for $n\in B_\xi$.
+Then for $i=1,2$,
+\[
+ \limsup_{n\in B_\xi,\ n\to\infty}
+   p_n\big(x_i-\beta(u_s)_i e_{n,0}\big)\le 2DC/N .
+\]
+\end{lemma}
+\begin{proof}
+\uses{q1:data,q1:variation,q1:parameters,q1:bounds}
+First fix $n\in B_\xi$, and truncate at $L\ge n$. In the truncated
+difference the coordinate zero at $n$ vanishes. At $n$ only the pair
+$k=k_\xi(n)$ remains, with entries bounded in modulus by one. The
+seminorm of the truncated difference is thus at most
+\[
+ m_{n,n,(k,1)}+m_{n,n,(k,2)}
+ +\sum_{l\in B_\xi\setminus\{n\}}\sum_j m_{n,l,j}.
+\]
+The bound holds for the full difference by the tail property with this
+fixed $n$. Now take the limsup over $n$ and use the two bounds of the
+assignment, then $C_m\le DC$.
+\end{proof}
+
+\begin{lemma}[An odd lattice operation]\label{q1:odd}\lean{BL.Q1.odd}
+\uses{core:spaces,q1:rotation}
+For $y,z$ in any vector lattice set
+\[
+ f(y,z)=\sqrt2\big((y^+\wedge z^+)-(y^-\wedge z^-)\big).
+\]
+Then $f(cy,dy)=f(c,d)y$ for real $c,d$, and
+\[
+ |f(y,z)-f(y',z')|\le\sqrt2\big(|y-y'|+|z-z'|\big).
+\]
+On the three scalar pairs $u_0,u_2,u_4$ its respective values are $0,1,0$.
+\end{lemma}
+\begin{proof}
+\uses{core:lattice,q1:orbit}
+For $c,d\ge0$ the two meets are $\min(c,d)y^+$ and $\min(c,d)y^-$.
+Negating both inputs negates the output. For opposite signs the meets
+vanish by disjointness of $y^+$ and $y^-$ and their nonnegative
+multiples. This proves the first identity. Since
+$u\wedge v=v-(v-u)^+$, changing one argument gives order error bounded
+by its absolute change. For comparable $y,y'$,
+$|y^+-y'^+|+|y^--y'^-|=|y-y'|$ by monotonicity of the positive part
+and $y=y^+-y^-$. In general insert $y\vee y'$ between the two terms
+of each difference and use
+$(y\vee y'-y)+(y\vee y'-y')=|y-y'|$ to obtain the upper bound.
+Apply this to each variable in the two meets. The scalar values follow
+from the explicit vectors in Lemma~\ref{q1:orbit}.
+\end{proof}
+
+\begin{proposition}[Lower bound for an arbitrary AM-space]\label{q1:lower}\lean{BL.Q1.lower}
+\uses{q1:variationData}
+Every factorization as in Definition~\ref{q1:variationData} satisfies
+\[
+ C\ \ge\ \frac{N\beta}{4\sqrt2\,D(1+\sqrt2)} .
+\]
+\end{proposition}
+\begin{proof}
+\uses{q1:localError,q1:odd,q1:tails,q1:trace,q1:orbit,q1:data,core:dual}
+Use the selected label and put $z=R f(Tx_1,Tx_2)$. At $n\in B_\xi$
+write $s=s_\xi(n)$. Since $\psi_n(Te_{n,0})=1$, the collinear
+identity and the order estimate give
+\[
+ \begin{aligned}
+ |z(n)_0-\beta f(u_s)|
+ &=
+ \big|\psi_n\big(f(Tx_1,Tx_2)
+          -f(\beta(u_s)_1 Te_{n,0},\beta(u_s)_2 Te_{n,0})\big)\big|\\
+ &\le\sqrt2\sum_{i=1}^2 p_n(x_i-\beta(u_s)_i e_{n,0}).
+ \end{aligned}
+\]
+The limsup is at most $4\sqrt2 DC/N$. By
+Lemma~\ref{q1:trace}, $z(n)_0-\beta\la L_\xi z,u_s\ra\to0$.
+For each fixed $s$ take the infinite subsequence where it recurs.
+After division by $\beta>0$ the same $t=L_\xi z$ satisfies
+\[
+ |\la t,u_s\ra-f(u_s)|\le \delta,\qquad
+ \delta=\frac{4\sqrt2 DC}{N\beta}\qquad(s=0,2,4).
+\]
+Thus $|t_1|,|t_2|\le\delta$ and
+$1\le\delta+|(t_1+t_2)/\sqrt2|\le(1+\sqrt2)\delta$.
+Rearrange to get the claimed bound.
+\end{proof}
+
+\subsection{Consequences for Q1}
+
+\begin{lemma}[Passing factorizations to and from a sum]\label{q1:sumFactor}\lean{BL.Q1.sumFactor}
+\uses{q1:sequences,q1:targets}
+If $\id_{E_j}$ factors through $Y_j$ by maps bounded respectively by
+$A$ and $B$ uniformly in $j$, the identity on the $c_0$-sum of the
+$E_j$ factors through the $c_0$-sum of the $Y_j$ with the same two
+bounds. Isometries in the forward direction give an isometry on the
+sum. Conversely, if the identity on the $c_0$-sum factors through a
+single $Y$ at cost $C$, every summand identity factors through $Y$ at
+cost at most $C$.
+\end{lemma}
+\begin{proof}
+\uses{q1:sums}
+Use the coordinatewise operators, taking suprema of the norm equalities
+in the isometric case. Conversely compose the first map with the
+summand injection and the second map with the summand projection.
+Both auxiliary maps have norm at most one, and their composition on
+the summand in the indicated order is the identity.
+\end{proof}
+
+\begin{theorem}[Negative answer to Q1]\label{q1:main}\lean{BL.Q1.main}\leanok
+\uses{q1:targets,q1:sequences}
+For each $N\ge1$ there is an $\mathcal L_{\infty,2}$-space $E_N$
+whose identity factors through a Banach lattice at cost at most $\sqrt2$.
+Through an AM-space the cost must be at least
+\[
+ \frac{\sqrt N}{4\sqrt2(1+\sqrt2)} .
+\]
+The space $E=(\bigoplus_{N\ge1} E_N)_{c_0}$ is
+$\mathcal L_{\infty,2}$, is complemented in a Banach lattice, and is
+not complemented in any AM-space.
+\end{theorem}
+\begin{proof}\leanok
+\uses{q1:assign,q1:space,q1:cubes,q1:operatorBounds,q1:bounds,q1:factor,q1:lower,q1:sumFactor,q1:sums}
+Take $\beta=N^{-1/2}$ and $r=r_0$ in the constructed spaces.
+Proposition~\ref{q1:cubes} applies to each space and the sum. In
+$Y_2$ the two bounds are $\sqrt2$ and $1$. Their sum factorization
+has these same bounds and the ambient sum is a Banach lattice.
+Proposition~\ref{q1:lower} with $D=1$ gives the displayed lower bound.
+It is unbounded in $N$, contradicting the common upper bound a
+factorization through any single AM-space would give on all summands.
+\end{proof}
+
+\begin{corollary}[Upper bound through AM-spaces]\label{q1:upper}\lean{BL.Q1.upper}\leanok
+\uses{q1:space,q1:targets}
+For every $N\ge1$ and every assignment, the identity on
+$E_N(N^{-1/2},r_0)$ factors through an AM-space at cost at most
+$\sqrt{2(N+1)}$.
+\end{corollary}
+\begin{proof}\leanok
+\uses{q1:factor,q1:operatorBounds}
+Take $Y_\infty$ in Proposition~\ref{q1:factor}, where the two bounds
+are $\sqrt{2(N+1)}$ and $1$.
+\end{proof}
+
+\begin{corollary}[Isometric embeddings with small projection norm]\label{q1:almost}\lean{BL.Q1.almost}\leanok
+\uses{q1:targets}
+For each $\eps>0$ there is an $\mathcal L_{\infty,2}$-space which
+embeds isometrically in a Banach lattice with a projection of norm
+less than $1+\eps$ and has no complemented embedding in any AM-space.
+The space may depend on $\eps$.
+\end{corollary}
+\begin{proof}\leanok
+\uses{q1:assign,q1:space,q1:cubes,q1:operatorBounds,q1:factor,q1:lower,q1:sumFactor,q1:sums}
+Use $\beta=N^{-3/4}$, $r=r_1$ and $Y_2$. The forward map is an
+isometry and the backward map has norm at most
+$\sqrt{1+N^{-1/2}}$. By Proposition~\ref{q1:lower} with $D=\sqrt2$
+an AM-space costs at least $N^{1/4}/(8(1+\sqrt2))$. Choose $N_0$
+so that $\sqrt{1+N_0^{-1/2}}<1+\eps$. On the $c_0$-sum over
+$N\ge N_0$ the two maps give the desired projection by composition.
+Proposition~\ref{q1:cubes} gives the cube property, and the unbounded
+lower costs on the summands exclude a common AM-space factorization.
+\end{proof}
+
+\begin{proposition}[Order-bounded image of the ball]\label{q1:orderBounded}\lean{BL.Q1.orderBounded}\leanok
+\uses{q1:targets,core:spaces}
+Suppose $\id_E$ factors by $T,R$ through a Banach lattice $X$ and
+$|Tx|\le u$ for all $\|x\|\le1$, with $u\ge0$. Then $\id_E$ factors
+through an AM-space with cost at most $\|R\|\|u\|$.
+\end{proposition}
+\begin{proof}\leanok
+\uses{core:unit}
+If $u=0$, then $T=0$ and $E=0$. Otherwise the principal ideal $I_u$
+with its order-unit norm is a Banach lattice by Lemma~\ref{core:unit}.
+It has the AM identity since a common positive upper bound $cu$ for
+two positive vectors bounds their join. Scaling the ball estimate
+gives $\|Tx\|_{I_u}\le\|x\|$. The inclusion $I_u\to X$ has norm
+$\|u\|$, giving the other map by composition with $R$.
+\end{proof}
+
+\section{Q5. AM-spaces complemented in continuous function spaces}
+
+We construct an AM-space $X$ complemented in a $C(K)$ which cannot be
+linearly isomorphic to any $C(L)$ for compact Hausdorff $L$.
+Only the almost disjoint sets, elementary selection lemmas, sequence
+space facts and rotations from Q1 are used. The obstruction will force
+three distinct evaluations of a hypothetical isomorphism to satisfy a
+nontrivial linear relation.
+
+\subsection{The space and its functionals}
+
+\begin{definition}[Positive five-direction patterns]\label{q5:space}\lean{BL.Q5.space}
+\uses{q1:branches,q1:rotation,q1:sequences}
+Set $V=\R^2$ in the maximum norm with coordinatewise order,
+$Z=c_0(\N;V)$ and $S_5=\{0,1,2,3,4\}$. A system of patterns consists
+of a subset $\Lambda\subset\Gamma$ and, for each $\xi\in\Lambda$,
+an infinite $B_\xi\subset D_\xi$ and a function $s_\xi\colon B_\xi\to S_5$
+assuming each value infinitely often. Put
+\[
+ x_\xi(n)=
+ \begin{cases}
+ u_{s_\xi(n)}& n\in B_\xi,\\
+ 0& n\notin B_\xi .
+ \end{cases}
+\]
+Let $X$ be the closure in $\ell_\infty(\N;V)$ of all finite sums
+$d+\sum_{\xi\in H} c_\xi x_\xi$ with $d$ finitely supported and
+$c_\xi\in\R$. Write $e_{n,i}$ for the scalar unit vector in entry
+$i=1,2$ at integer $n$. Initially the pattern system is arbitrary.
+\end{definition}
+
+\begin{lemma}[The lattice and its quotient]\label{q5:quotient}\lean{BL.Q5.quotient}
+\uses{q5:space}
+The space $X$ is an AM-space containing $Z$. There is a surjective
+contraction $q\colon X\to c_0(\Lambda;\R)$ taking $x_\xi$ to the
+$\xi$th unit vector and satisfying
+\[
+ \|qx\|_\infty=\inf_{z\in Z}\|x-z\|.
+\]
+It induces an isometry of $X/Z$ onto $c_0(\Lambda;\R)$. Write
+$q_\eta(x)=(qx)_\eta$.
+\end{lemma}
+\begin{proof}
+\uses{q1:sums,q1:branches,q1:orbit,q1:targets,core:lattice}
+For a finite sum as in Definition~\ref{q5:space}, remove the support of
+$d$ and the intersections between distinct labels in $H$. This is a
+finite set. On the complement there is at most one nonzero term
+and every $x_\xi$ is positive. Thus the modulus of the sum differs from
+$\sum_{\xi\in H}|c_\xi|x_\xi$ by a finite support sequence.
+Continuity of modulus gives a closed sublattice, which inherits the
+AM identity. Density of finite support families in $Z$ gives $Z\subset X$.
+
+For such a finite sum $x$, put $M=\max_{\xi\in H}|c_\xi|$, taking
+$M=0$ for the empty family. Removing the same finite set leaves norm
+at most $M$, giving the upper bound for the distance to $Z$.
+For any $\xi\in H$ there are infinitely many remaining $n\in B_\xi$
+where $x(n)=c_\xi e_1$ since $s_\xi(n)=0$ recurs. Every $z\in Z$
+tends to zero there, so $\|x-z\|\ge |c_\xi|$. This proves equality.
+Applied to differences it proves that the coefficient map is well
+defined and contractive. It extends to $X$ by completeness of the
+target, and the distance identity extends by continuity since distance
+to $Z$ is $1$-Lipschitz. Its kernel is the closed subspace $Z$.
+
+For surjectivity, take $w\in c_0(\Lambda;\R)$ and finitely supported
+$w_j$ with $\|w_j-w\|\le2^{-j}$ for $j\ge1$, setting $w_0=0$.
+Each $w_j-w_{j-1}$ lifts to a finite sum of patterns corrected on a
+finite set, with the lift of norm at most $\|w_j-w_{j-1}\|$ by the
+deletion above. The sum of these bounds is finite, so the lifts sum
+in $X$ to a preimage of $w$. The distance identity is precisely the
+quotient norm formula.
+\end{proof}
+
+\begin{definition}[Scalar row pairings]\label{q5:pairing}\lean{BL.Q5.pairing}
+\uses{q5:space}
+For $a\in\ell_1(\N;\ell_1^2)$ put
+$A_a(x)=\sum_l\la a(l),x(l)\ra$ for bounded $V$-valued sequences.
+Here $\|a(l)\|_1=|a(l)_1|+|a(l)_2|$ and
+$\|a\|_1=\sum_l\|a(l)\|_1$.
+\end{definition}
+
+\begin{lemma}[Coordinates of all functionals]\label{q5:dual}\lean{BL.Q5.dual}
+\uses{q5:pairing,q5:quotient}
+For each $\phi\in X^*$ there are unique
+$a\in\ell_1(\N;\ell_1^2)$, $\beta\in\ell_1(\Lambda;\R)$ such that
+\[
+ \phi(x)=A_a(x)+\sum_{\eta\in\Lambda}\beta(\eta)q_\eta(x).
+\]
+We have $a(n)_i=\phi(e_{n,i})$, $\|a\|_1\le\|\phi\|$ and
+$\|\beta\|_1\le2\|\phi\|$. In particular the extension of $\beta$ by
+zero to $\Gamma$ has countable support. Conversely the displayed
+formula defines a bounded functional for any such pair.
+\end{lemma}
+\begin{proof}
+\uses{q1:countable,q1:sums}
+Use the stated values for $a$. On a finite set of scalar coordinates,
+the sum of the absolute values is $\phi$ on the finite vector of the
+corresponding signs, of norm at most one. Taking the supremum gives the
+bound on $a$. Since $|\la a(l),x(l)\ra|\le\|a(l)\|_1\|x\|$,
+$A_a$ is bounded with norm at most $\|a\|_1$ and agrees with $\phi$ on
+$Z$ by density. Thus $\rho=\phi-A_a$ vanishes on $Z$ and
+$|\rho(x)|\le 2\|\phi\|\,\|qx\|_\infty$ by taking the infimum over
+$z\in Z$ in the estimate for $x-z$. It defines a bounded functional
+on the entire quotient identified in Lemma~\ref{q5:quotient}.
+Its values $\beta(\eta)=\rho(x_\eta)$ on the unit vectors have sum
+of absolute values at most $2\|\phi\|$ by the same finite sign test
+on $c_0(\Lambda;\R)$. Lemma~\ref{q1:countable} applies. Agreement with
+the sum against $\beta$ on finite support vectors extends by density.
+These tests on $e_{n,i}$ and then $x_\eta$ also give uniqueness.
+For the converse the absolute sums are bounded together by
+$(\|a\|_1+\|\beta\|_1)\|x\|$.
+\end{proof}
+
+\subsection{A complemented embedding for every pattern system}
+
+% Mathlib support: Pi.compactSpace and IsCompact.elim_finite_subcover.
+\begin{lemma}[A compact model for indicators]\label{q5:compact}\lean{BL.Q5.compact}
+\uses{q1:sequences}
+Let $\Omega$ be a nonempty set and $\mathcal A$ a family of subsets
+containing all finite subsets, such that distinct members have finite
+intersection. In $\ell_\infty(\Omega;\R)$ the closed linear span $Y$
+of $\one$ and $\one_A$ for $A\in\mathcal A$ is linearly isometric to
+$C(K)$ for a compact Hausdorff $K$.
+\end{lemma}
+\begin{proof}
+The unclosed span is an algebra since products of indicator generators
+belong to the same list, including squares. Define
+$\kappa(\omega)=(\one_A(\omega))_{A\in\mathcal A}$ and let $K$ be
+the closure of its range in $\{0,1\}^{\mathcal A}$ with discrete
+two-point factors. The product is compact Hausdorff by product
+compactness, hence so is $K$. Pullback by $\kappa$ is an isometry
+$C(K)\to\ell_\infty(\Omega;\R)$ since a continuous function has the
+same supremum norm on a dense set. Its range is closed by completeness
+and contains all the generators, which are pullbacks of the constant
+and the coordinate functions.
+
+Conversely, for $f\in C(K)$ and $\delta>0$ take around each point
+a basic cylinder in $K$ on which the oscillation of $f$ is less
+than $\delta$, using continuity and a radius $\delta/2$ in $\R$.
+Take a finite subcover and collect the finitely many coordinates used.
+The partition by the values of those coordinates refines the cover,
+since membership in each chosen cylinder depends only on these values.
+On each nonempty cell use the value of $f$ at one point of that cell.
+This gives a uniform approximation with error at most $\delta$. Each
+cell indicator is a product of the coordinate functions and their
+complements as dictated by its bit values. Thus its pullback is in the
+unclosed algebra. Let $\delta$ decrease to zero to prove the reverse
+inclusion.
+\end{proof}
+
+\begin{definition}[Circular coordinates]\label{q5:operators}\lean{BL.Q5.operators}
+\uses{q5:space,q1:orbit}
+With $G=\mathbb Z/16\mathbb Z$, define
+$J\colon V\to\ell_\infty(G;\R)$ and $B\colon\ell_\infty(G;\R)\to V$ by
+\[
+ (Jt)_r=\la t,u_r\ra,\qquad
+ Bz=\tfrac18\sum_{r\in G}z_r u_r.
+\]
+Use these maps coordinatewise on sequences. Put $\Omega=\N\times G$
+and, for $\xi\in\Lambda$ and $0\le l\le8$, set
+\[
+ H_{\xi,l}=\{(n,r):n\in B_\xi,\ r-s_\xi(n)\in\{l,-l\}\text{ in }G\}.
+\]
+Let $Y$ be the closed span in $\ell_\infty(\Omega;\R)$ of the constant
+one, the finitely supported functions, and all $\one_{H_{\xi,l}}$.
+\end{definition}
+
+\begin{proposition}[Projection in a compact function space]\label{q5:projection}\lean{BL.Q5.projection}
+\uses{q5:operators,q1:targets}
+For any pattern system there is a compact Hausdorff space $K$ and
+an isometry from $C(K)$ onto $Y$. We have $JX\subset Y$,
+$BY\subset X$, $BJ=\id_X$ on $X$, $\|J\|\le\sqrt2$ and $\|B\|\le2$.
+In particular $X$ is isomorphic to a complemented subspace of $C(K)$.
+\end{proposition}
+\begin{proof}
+\uses{q5:compact,q1:branches,q1:orbit,q1:sums}
+For a fixed label the nine sets are disjoint because the classes
+$\{l,-l\}$ partition $G$ as $l$ runs from $0$ to $8$. For distinct
+labels the intersection is contained in the product of a finite
+intersection of integer sets with the finite group $G$. Include all
+finite sets in the family and apply Lemma~\ref{q5:compact}.
+Cauchy--Schwarz gives $\|Jt\|_\infty\le |t|_2\le\sqrt2\,|t|_\infty$,
+and $|(Bz)_i|\le(16/8)\|z\|_\infty$. Lemma~\ref{q1:orbit} gives
+$BJ=\id_V$ and $B\one=0$.
+
+Set $c_l=(u_l)_1$. Orthogonality gives
+$\la u_s,u_r\ra=(u_{r-s})_1$ and reflection gives $c_{-l}=c_l$.
+Thus $Jx_\xi=\sum_{l=0}^8 c_l\one_{H_{\xi,l}}$.
+On $B_\xi$ the sum of the vectors $u_r$ over the relevant fibre is
+$2c_l u_{s_\xi(n)}$ when $1\le l\le7$, and a single
+$u_{s_\xi(n)}$ or $-u_{s_\xi(n)}$ for $l=0$ or $8$. Hence
+\[
+ B\one_{H_{\xi,l}}=
+ \begin{cases}
+ x_\xi/8&l=0,\\
+ c_l x_\xi/4&1\le l\le7,\\
+ -x_\xi/8&l=8 .
+ \end{cases}
+\]
+Both operators preserve finite support, so boundedness proves the
+inclusions on closures. The projection $JB$ on $Y$ has range $JX$,
+and transport by the isometry gives the required projection on $C(K)$.
+\end{proof}
+
+\subsection{Choosing the system before the functionals are known}
+
+\begin{lemma}[A common subsequence with countably many exceptions]\label{q5:exceptions}\lean{BL.Q5.exceptions}
+\uses{q1:branches,q1:sequences}
+Let $D\subset\N$ be infinite. For $n\in D$ let $p_n(l)\ge0$ satisfy
+$\sum_l p_n(l)\le M$ and $p_n(l)\to0$ along $D$ for each fixed $l$.
+There are an infinite $D'\subset D$ and a countable $H\subset\Gamma$
+such that
+\[
+ \lim_{n\in D',\ n\to\infty}\ \sum_{l\in D_\eta}p_n(l)=0
+ \qquad(\eta\in\Gamma\setminus H).
+\]
+\end{lemma}
+\begin{proof}
+Put $m_n(\eta)=\sum_{l\in D_\eta}p_n(l)$. For finite $F\subset\Gamma$
+let $I_F$ be the union of the intersections of distinct sets indexed
+by $F$. It is finite. Outside $I_F$ the sets are disjoint, hence
+\[
+ \sum_{\eta\in F} m_n(\eta)
+ \le M+|F|\sum_{l\in I_F}p_n(l).
+\]
+The last summand tends to zero for every fixed $F$.
+
+Starting with $D_0'=D$, at step $k\ge1$ consider finite $F$ for
+which infinitely many $n\in D_{k-1}'$ satisfy $m_n(\eta)>1/k$ for
+every $\eta\in F$ simultaneously. The empty set qualifies, and the
+previous estimate implies $|F|/k\le M$ for every qualifying set.
+Choose $F_k$ of largest possible cardinality and take $D_k'$ to be
+the infinite set of indices witnessing its condition.
+For $\eta\notin F_k$ there can be only finitely many $n\in D_k'$
+with $m_n(\eta)>1/k$, since otherwise $F_k\cup\{\eta\}$ qualifies
+at the same step. Choose strictly increasing $n_k\in D_k'$.
+Their range $D'$ is eventually contained in every $D_j'$. For
+$\eta\notin\bigcup_k F_k$ each bound $1/j$ holds eventually along
+$D'$. The union is countable and gives $H$.
+\end{proof}
+
+\begin{definition}[Sequences to be treated]\label{q5:tests}\lean{BL.Q5.tests}
+\uses{q5:pairing,q1:branches}
+Let $\mathcal T$ consist of all sequences $\tau=((a_n,\beta_n))_{n\in\N}$
+with $a_n\in\ell_1(\N;\ell_1^2)$ and $\beta_n\in\ell_1(\Gamma;\R)$
+such that for some $M<\infty$ and $\delta>0$,
+\[
+ \|a_n\|_1+\|\beta_n\|_1\le M,\qquad
+ |a_n(n)_1|\ge\delta\qquad\text{for all }n .
+\]
+This type uses the full set $\Gamma$, so is defined independently of
+the eventual set of labels $\Lambda$. Write
+$S(\tau)=\bigcup_n\supp\beta_n$.
+\end{definition}
+
+% Mathlib support: Cardinal.exists_ord_eq_type_lt, Cardinal.mk_Iio_lt,
+% Cardinal.mk_iUnion_le and Cardinal.mul_eq_max.
+\begin{lemma}[Room for all stages]\label{q5:order}\lean{BL.Q5.order}
+\uses{q5:tests}
+Every $S(\tau)$ is countable. There is a well-order $\prec$ on
+$\mathcal T$ such that at every $\tau$ the union of one countable
+subset of $\Gamma$ per predecessor, together with $S(\tau)$, has
+cardinality strictly less than $\cc$.
+\end{lemma}
+\begin{proof}
+\uses{q1:countable,q1:branches}
+Each $\beta_n$ has countable support, giving the first assertion by
+countable union. The array of all $a_n(l)$ is coded by countably many
+real numbers. To code the $\beta_n$, list the triples
+$(n,\eta,\beta_n(\eta))$ on their nonzero entries, using an extra
+blank symbol for padding a finite list. These lists determine all
+values including zero ones. By Lemma~\ref{q1:branches} the number of
+codes, hence $|\mathcal T|$, is at most $\cc$. Take a well-order of
+type the initial ordinal of $|\mathcal T|$. The predecessor set at
+$\tau$ has cardinal $\kappa<|\mathcal T|\le\cc$ by minimality of this
+ordinal. The indicated union has size at most
+$(\kappa+1)\cdot\aleph_0=\max(\kappa,\aleph_0)<\cc$. This bound uses
+a single cardinal for the size of every set in the union. No
+regularity assumption on the continuum is needed.
+\end{proof}
+
+\begin{definition}[Record at one stage]\label{q5:record}\lean{BL.Q5.record}
+\uses{q5:tests,q5:space}
+A record consists of a label $\xi\in\Gamma$, a countable exceptional
+set $H\subset\Gamma$, an infinite $B\subset D_\xi$ and a function
+$s\colon B\to S_5$ taking each value infinitely often. Its vector
+$x$ equals $u_{s(n)}$ on $B$ and zero elsewhere. For a test $\tau$
+define, for a label $\eta$ with vector $y$, the scalar sequence
+\[
+ F_n^\tau(\eta,y)=A_{a_n}(y)+\beta_n(\eta).
+\]
+The arguments in this definition are prescribed data, with no reference
+to a dual space yet.
+\end{definition}
+
+\begin{lemma}[One stage of the construction]\label{q5:stage}\lean{BL.Q5.stage}
+\uses{q5:record,q5:order}
+Fix $\tau\in\mathcal T$ and records at its predecessors, with distinct
+labels. There is a record $(\xi,H,B,s)$ with vector $x$ and there
+are $a\in\ell_1(\N;\ell_1^2)$, $v\in\R^2\setminus\{0\}$ satisfying
+the following properties.
+\begin{enumerate}
+\item $\xi$ is outside $S(\tau)$, all previous labels, and all
+previous exceptional sets.
+\item Along $B$, $a_n(l)\to a(l)$ for each $l$ and
+$\beta_n(\eta)$ converges for each $\eta\in\Gamma$.
+\item Along $B$, $F_n^\tau(\eta,y)$ converges for every earlier
+record with label $\eta$ and vector $y$. It also converges for
+every $\eta\notin H$ and every fixed bounded vector sequence
+$y$ supported on $D_\eta$.
+\item Along $B$ one has
+\[
+ F_n^\tau(\xi,x)-A_a(x)-\la v,u_{s(n)}\ra\ \longrightarrow\ 0 .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\uses{q5:exceptions,q1:diagonal,q1:offDiagonal,q1:countable,q1:orbit,q1:branches}
+At each previous stage take its exceptional set union its singleton
+label. By Lemma~\ref{q5:order} choose $\xi$ outside their union and
+$S(\tau)$. Along $D_\xi$ use Lemma~\ref{q1:diagonal} for the countably
+many sequences $a_n(l)$, $\beta_n(\eta)$ for $\eta\in S(\tau)$, and
+the single sequence $a_n(n)$. This gives an infinite index set $D$
+with limits $a(l)$, the scalar limits, and $v$, respectively.
+Outside $S(\tau)$ the scalar sequences vanish identically.
+We have $\|a\|_1\le M$ and $|v_1|\ge\delta>0$ by the bounds for
+the test. All these conclusions persist on any further infinite subset.
+
+On $D$ put $p_n(l)=\|a_n(l)-a(l)\|_1$. These numbers tend to zero in
+each coordinate and have row sums bounded by $2M$.
+Lemma~\ref{q5:exceptions} gives $D'\subset D$ and $H$.
+For any $\eta\notin H$ and any $y$ as in part 3, along $D'$ we have
+\[
+ |A_{a_n}(y)-A_a(y)|\le \|y\|_\infty\sum_{l\in D_\eta}p_n(l)
+ \longrightarrow0 .
+\]
+This estimate works regardless of choices of patterns made later.
+There are at most countably many earlier records with label in $H$,
+by distinctness of the earlier labels. For each of their vectors $y$,
+$|A_{a_n}(y)|\le M$ since $\|y\|_\infty\le1$.
+Apply Lemma~\ref{q1:diagonal} once more to obtain simultaneous
+convergence for these scalar sequences. Adding the already convergent
+$\beta_n(\eta)$ proves part 3 on this further infinite set.
+
+Finally use Lemma~\ref{q1:offDiagonal} on the remaining indices to
+choose $B$ with
+$\sum_{l\in B\setminus\{n\}}\|a_n(l)-a(l)\|_1\to0$ along $B$.
+Cycle through the five values on its increasing enumeration to obtain
+$s$ and define $x$ from the record. Since $\beta_n(\xi)=0$, for
+$n\in B$ the error in part 4 is bounded by
+\[
+ \sum_{l\in B\setminus\{n\}}\|a_n(l)-a(l)\|_1
+ +\|a_n(n)-v\|_1+\|a(n)\|_1 .
+\]
+The diagonal limit and the summability of $a$ send the last two terms
+to zero. This proves all four assertions.
+\end{proof}
+
+\begin{proposition}[A single system for every test]\label{q5:system}\lean{BL.Q5.system}
+\uses{q5:record,q5:tests}
+There is a pattern system such that for every $\tau\in\mathcal T$
+some $\xi\in\Lambda$, $a\in\ell_1(\N;\ell_1^2)$ and $v\ne0$ have
+the following properties along $B_\xi$.
+\begin{enumerate}
+\item $a_n(l)\to a(l)$ for every $l$.
+\item $F_n^\tau(\eta,x_\eta)$ converges for every
+$\eta\in\Lambda\setminus\{\xi\}$.
+\item $F_n^\tau(\xi,x_\xi)-A_a(x_\xi)-\la v,u_{s_\xi(n)}\ra\to0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\uses{q5:stage,q5:order}
+Apply well-founded recursion on the well-order of
+Lemma~\ref{q5:order}, choosing a record at each test by
+Lemma~\ref{q5:stage}. More explicitly, on a history of predecessor
+records with distinct labels, use choice to select one output of that
+lemma. On any history with a collision define the rule arbitrarily,
+for example by a fixed label, empty exceptional set and cycling on
+its entire $D$-set. Induction shows that the rule always uses the
+first clause. Indeed for any two predecessors the later one already
+avoided the label of the earlier one. Thus all chosen labels are
+distinct and all records have the stage properties. Use their range
+for $\Lambda$ and the corresponding $B,s$ for each label.
+For any fixed test, earlier labels are covered by part 3 of its
+stage lemma. Every later label avoided that stage's exceptional set,
+and its vector is bounded and supported in its own $D$-set. Hence it
+too is covered by part 3. The other claims are parts 2 and 4 of the
+same lemma.
+\end{proof}
+
+\subsection{Excluding all compact function spaces}
+
+\begin{lemma}[Five directions force three values]\label{q5:threeValues}\lean{BL.Q5.threeValues}
+\uses{q5:space}
+For every $v\in\R^2\setminus\{0\}$ the five numbers
+$\la v,u_s\ra$, $s\in S_5$, take at least three distinct values.
+\end{lemma}
+\begin{proof}
+\uses{q1:orbit}
+Write $w=v/|v|_2$ and $w'=(-w_2,w_1)$. For a fixed value $c$ the
+coefficient of $w$ in any unit vector $u$ with $\la v,u\ra=c$ is
+$c/|v|_2$. The square of its coefficient of $w'$ is then
+$1-c^2/|v|_2^2$, which admits at most two real square roots.
+Thus at most two of the five distinct unit vectors can have the
+same value, and two values would account for at most four vectors.
+\end{proof}
+
+\begin{lemma}[Three subsequences for bounded functionals]\label{q5:limits}\lean{BL.Q5.limits}
+\uses{q5:system,q5:space}
+Use a system as in Proposition~\ref{q5:system}. Let $(\phi_n)$ be a
+bounded sequence in $X^*$ with $\inf_n|\phi_n(e_{n,1})|>0$.
+There are a label $\xi\in\Lambda$ and three infinite subsets
+$B_1,B_2,B_3\subset B_\xi$ such that the following hold.
+\begin{enumerate}
+\item For every $z\in Z$ and every generator $x_\eta$ with
+$\eta\ne\xi$, the evaluations by $\phi_n$ converge along the full
+set $B_\xi$.
+\item The evaluations on $x_\xi$ converge along $B_j$ to $d_j$,
+where $d_1,d_2,d_3$ are pairwise distinct.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\uses{q5:dual,q5:tests,q5:threeValues,q1:sums}
+Use Lemma~\ref{q5:dual} to obtain $a_n$ and $\beta_n$, extending
+each $\beta_n$ by zero to $\Gamma$. Their norm sums are bounded by
+$3\sup_n\|\phi_n\|$ and $|a_n(n)_1|$ has a positive lower bound.
+This is a test $\tau$, so apply Proposition~\ref{q5:system}.
+On $Z$ the evaluations equal $A_{a_n}$. They converge to $A_a$ on
+finite support vectors by the coordinate limits. For a finite support
+approximant $z'$ to $z$ the additional error is bounded by
+$(\sup_n\|a_n\|_1+\|a\|_1)\|z-z'\|$, proving convergence on $Z$.
+For generators the evaluations equal $F_n^\tau(\eta,x_\eta)$ since
+$q x_\eta$ is the $\eta$th unit vector. Apply parts 2 and 3 of
+Proposition~\ref{q5:system}. By Lemma~\ref{q5:threeValues}, choose
+$s_1,s_2,s_3$ with distinct values of $\la v,u_{s_j}\ra$.
+Take $B_j=\{n\in B_\xi:s_\xi(n)=s_j\}$, infinite by recurrence.
+The limits there are $d_j=A_a(x_\xi)+\la v,u_{s_j}\ra$.
+\end{proof}
+
+% Mathlib support: IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed.
+\begin{lemma}[Limits at compact cluster points]\label{q5:compactLimits}\lean{BL.Q5.compactLimits}
+\uses{q1:sequences}
+Let $L$ be compact Hausdorff, $t_n\in L$ and $B\subset\N$ infinite.
+There is $t\in L$ such that for every continuous $g\colon L\to\R$,
+if $g(t_n)\to d$ along $B$ then $g(t)=d$.
+\end{lemma}
+\begin{proof}
+For each $m$ take the closure of $\{t_n:n\in B,\ n\ge m\}$.
+These are nested nonempty closed sets. Compactness gives a point $t$
+in their intersection. For any $\delta>0$ the preimage under $g$ of
+$[d-\delta,d+\delta]$ contains an entire such tail and, by closedness,
+its closure. Thus $|g(t)-d|\le\delta$ for every $\delta>0$.
+The point was chosen independently of $g$. No subsequence in $L$
+is required to converge.
+\end{proof}
+
+% Mathlib support: exists_continuous_zero_one_of_isClosed.
+\begin{lemma}[Three evaluations cannot have this pattern]\label{q5:independence}\lean{BL.Q5.independence}
+\uses{q5:space}
+Suppose $L$ is compact Hausdorff and $S\colon X\to C(L)$ is a bounded
+linear surjection. Fix $\xi\in\Lambda$. Three points $t_1,t_2,t_3\in L$
+cannot give common values of $(Sz)(t_j)$ for each $z\in Z$ and
+$(Sx_\eta)(t_j)$ for each $\eta\ne\xi$ while the three
+$d_j=(Sx_\xi)(t_j)$ are pairwise distinct.
+\end{lemma}
+\begin{proof}
+Distinct $d_j$ force the $t_j$ to be distinct. Set
+$c_1=d_2-d_3$, $c_2=d_3-d_1$, $c_3=d_1-d_2$. Both
+$\sum_j c_j$ and $\sum_j c_jd_j$ vanish. The functional
+$x\mapsto\sum_j c_j(Sx)(t_j)$ is bounded by
+$\sum_j|c_j|\|S\|\|x\|$ in absolute value. It vanishes on $Z$ and all
+the generators by these two identities, hence on $X$ by density.
+A compact Hausdorff space is normal. By Urysohn's lemma on the disjoint
+closed sets $\{t_2,t_3\}$ and $\{t_1\}$ there is a continuous real
+function zero on the former and one on the latter. Evaluate the
+vanishing functional on a preimage of this function to obtain
+$c_1=0$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Negative answer to Q5]\label{q5:main}\lean{BL.Q5.main}\leanok
+\uses{q1:targets}
+There is a real AM-space $X$ isomorphic to a complemented subspace of
+$C(K)$ for a compact Hausdorff $K$ but not linearly isomorphic to
+$C(L)$ for any compact Hausdorff $L$.
+\end{theorem}
+\begin{proof}\leanok
+\uses{q5:system,q5:quotient,q5:projection,q5:limits,q5:compactLimits,q5:independence}
+Take the system from Proposition~\ref{q5:system}.
+Lemma~\ref{q5:quotient} and Proposition~\ref{q5:projection} give the
+AM identity and the complemented embedding. Suppose there is a Banach
+space isomorphism $S\colon X\to C(L)$. Since $X$ contains unit vectors,
+$L$ is nonempty and $\|S^{-1}\|>0$. For each $n$ choose $t_n\in L$
+where the continuous function $|S e_{n,1}|$ attains its maximum.
+Then $\phi_n(x)=(Sx)(t_n)$ satisfies
+\[
+ \|\phi_n\|\le\|S\|,\qquad
+ |\phi_n(e_{n,1})|=\|S e_{n,1}\|\ge 1/\|S^{-1}\|.
+\]
+Apply Lemma~\ref{q5:limits} to obtain $\xi$ and three infinite sets
+$B_j$. On each $B_j$ apply Lemma~\ref{q5:compactLimits} to obtain a
+point $t_j'$ which realizes all the limits of continuous functions
+that converge there. For each fixed $z\in Z$ and each $x_\eta$ with
+$\eta\ne\xi$, the limits of the images under $S$ agree at all three
+points. The image of $x_\xi$ takes the three distinct values $d_j$.
+This contradicts Lemma~\ref{q5:independence} for the surjection $S$.
+\end{proof}

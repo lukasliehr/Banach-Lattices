@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Check public signatures, blueprint targets, module coverage and transitive axiom use."""
+import argparse
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+ALLOWED = {"propext", "Quot.sound", "Classical.choice"}
+SUPPORTING = [
+    "BL.Q7.functionIdeal", "BL.Q7.sequenceIdeal", "BL.Q6.basis_iff",
+    "BL.F1.free", "BL.F1.freeP", "BL.F1.pConvex_iff", "BL.F1.all_targets",
+    "BL.F8.represent", "BL.A1.joint", "BL.A3.coloring", "BL.F1.wcg_of_complemented",
+    "BL.F1.noCanonicalGenerators", "BL.F1.noCanonicalGeneratorsP",
+]
+
+
+def entries(file, kind):
+    result = {}
+    pattern = re.compile(r"^" + kind + r" ([qraf]\d+)\b(\.\{[a-z,]+\})?")
+    for line, text in enumerate((ROOT / file).read_text().splitlines(), 1):
+        m = pattern.match(text)
+        if m:
+            code = m[1].upper()
+            if code in result:
+                sys.exit(f"Duplicate {kind} for {code} in {file}.")
+            result[code] = (m[2] or "", line)
+    return result
+
+
+def report(plan, names, stmts, proofs, counts, axioms):
+    version = (ROOT / "lean-toolchain").read_text().strip().split(":")[-1]
+    result = [
+        "# Lean verification",
+        "",
+        f"Lean {version} checked all {len(names)} public theorems. "
+        f"The audit covered {int(counts[1]):,} declarations in {counts[2]} project modules. "
+        f"The pinned mathlib revision is [{plan['mathlib'][:12]}]"
+        f"(https://github.com/leanprover-community/mathlib4/tree/{plan['mathlib']}).",
+        "",
+        "Each row links the manuscript to the exact proposition and the theorem proving it. "
+        "The last column names the construction in the proof library.",
+        "",
+        "| Problem | Statement | Proof | Construction |",
+        "| --- | --- | --- | --- |",
+    ]
+    for code in names:
+        goal = plan["targets"][code]
+        base = plan["nodes"][goal["target"]]["name"]
+        result.append(f"| [{code}](../paper.tex#L{goal['paper_start']}) "
+                      f"| [{goal['statement']}](../Showcase.lean#L{stmts[code][1]}) "
+                      f"| [{goal['theorem']}](../Showcase_WithProofs.lean#L{proofs[code][1]}) "
+                      f"| {base} |")
+    result += ["", "## Supplementary results", ""]
+    for node in plan["nodes"].values():
+        if "lean_file" in node:
+            result.append(f"- [{node['name']}](../{node['lean_file']}#L{node['lean_line']})")
+    result += [
+        "",
+        "## Axioms",
+        "",
+        "Every public theorem uses only " + ", ".join(f"`{a}`" for a in sorted(axioms)) + ". "
+        "The [declaration audit](../scripts/Audit.lean) rejects any other axiom, "
+        "including the placeholder axiom, anywhere in the project modules.",
+        "",
+        "Run **make verify-complete** at the repository root to reproduce the checks. "
+        "Run **make report** to refresh this file. For a separate replay of compiled "
+        "proofs by the Lean kernel, run **make replay**.",
+        "",
+        "The theorem inventory refers to the twelve main conclusions. "
+        "[The review](../blueprint/Review.md) records alternate constructions and "
+        "proofs. The mathematical dependency graph has its own granularity.",
+    ]
+    (ROOT / "Results/verification.md").write_text("\n".join(result) + "\n")
+
+
+def check():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--complete", action="store_true", help="require every manuscript target")
+    parser.add_argument("--report", action="store_true", help="regenerate Results/verification.md")
+    args = parser.parse_args()
+    plan = json.loads((ROOT / "blueprint/plan.json").read_text())
+    manifest = json.loads((ROOT / "lake-manifest.json").read_text())
+    rev = next(p["rev"] for p in manifest["packages"] if p["name"] == "mathlib")
+    if plan["mathlib"] != rev:
+        sys.exit("Blueprint and Lake use different mathlib revisions.")
+    goals = plan["targets"]
+    stmts = entries("Showcase.lean", "def")
+    proofs = entries("Showcase_WithProofs.lean", "theorem")
+    names = list(stmts)
+    if not names or names != list(proofs) or any(stmts[n][0] != proofs[n][0] for n in names):
+        sys.exit("Statement/proof mismatch in the public Lean modules.")
+    if names != [n for n in goals if n in stmts]:
+        sys.exit("Unknown or out-of-order result in the Lean showcase.")
+    if names != list(goals) and (args.complete or args.report):
+        sys.exit(f"Missing manuscript results: {sorted(goals.keys() - stmts.keys())}")
+    subprocess.run(["lake", "build"], cwd=ROOT, check=True)
+    public = [goals[n]["theorem"] for n in names]
+    primary = [plan["nodes"][goals[n]["target"]]["name"] for n in names]
+    primary.extend(n["name"] for n in plan["nodes"].values() if "lean_file" in n)
+    commands = (ROOT / "scripts/Audit.lean").read_text() + "\nuniverse u v w\n"
+    for n in names:
+        goal, levels = goals[n], stmts[n][0]
+        if (goal["statement"], goal["theorem"]) != ("BL.Statements." + n.lower(),
+                                                      "BL.Showcase." + n.lower()):
+            sys.exit(f"Mismatched blueprint declaration for {n}.")
+        commands += f"example : {goal['statement']}{levels} := {goal['theorem']}{levels}\n"
+    commands += "".join("#print axioms " + n + "\n" for n in public + primary + SUPPORTING)
+    audit = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=ROOT, input=commands,
+                           capture_output=True, text=True)
+    print(audit.stdout, end="")
+    if audit.returncode:
+        sys.exit(audit.stderr or "Axiom queries failed.")
+    counts = re.search(r"Audited (\d+) declarations across (\d+) project modules\.", audit.stdout)
+    expected = 3 + sum(1 for _ in (ROOT / "Lean_Code").rglob("*.lean"))
+    if not counts or int(counts[2]) != expected:
+        sys.exit(f"Expected {expected} project modules. Check imports in Lean_Code.lean.")
+    found = {}
+    for name in public + primary + SUPPORTING:
+        result = re.search("'" + re.escape(name) + r"' depends on axioms:\s*\[([^]]*)\]", audit.stdout)
+        if not result:
+            sys.exit("Missing axiom report for " + name)
+        found[name] = {a.strip() for a in result[1].split(",")}
+        unexpected = found[name] - ALLOWED
+        if unexpected:
+            sys.exit(f"Unexpected axioms for {name} {unexpected}")
+    print(f"Verified {len(names)} of {len(goals)} public statements.")
+    if args.report:
+        if not all(found[name] == found[public[0]] for name in public):
+            sys.exit("Public axiom sets differ. Report them individually.")
+        report(plan, names, stmts, proofs, counts, found[public[0]])
+
+
+if __name__ == "__main__":
+    check()

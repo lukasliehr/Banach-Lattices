@@ -1,0 +1,1282 @@
+\section{A3. A dual space without a lattice predual up to isomorphism}
+
+All spaces in this chapter are real. We construct a Banach lattice whose
+underlying normed space is isometric to a dual. We then exclude every
+Banach space isomorphism onto the dual of a Banach lattice. The
+underlying space will be a sum of many copies of one space $E$. A coloring
+arranges groups of $n$ copies where the norm of a sum of unit vectors is
+$n^{1/4}$, and other groups where it is $n^{1/3}$. The unbounded ratio
+$n^{1/12}$ will force one copy to retain both its order structure and a
+restricted form of lower semicontinuity under a putative isomorphism.
+The contradiction takes place on that copy. Write $B_Z$ for the closed
+unit ball of a normed space $Z$.
+
+\subsection{The coordinate space}
+
+\begin{definition}[Finite grids]\label{a3:grids}\lean{BL.A3.grids}
+Let $\N_+=\{1,2,\ldots\}$, $\Delta=\{0,1\}^{\N_+}$,
+$I=[0,1]$ and $S=(\N_+\sqcup\Delta)^I$. A stage is
+$\lambda=(J,m)$ with $J\subset I$ finite and $m\in\N_+$. Use inclusion and
+the usual order to compare stages. Write
+\[
+ G_m=\{1,\ldots,m\}\sqcup\{0,1\}^{m},\qquad D_\lambda=G_m^J.
+\]
+Extend a real table $f$ on $D_\lambda$ to a bounded function on $S$ by the
+following finite average. At each $i\in J$ use $s_i$ for an integer at most
+$m$, the length $m$ prefix for a bit sequence, and a uniform length $m$
+word for a larger integer. Multiply the weights for the distinct coordinates
+and sum the weighted table values. Write $F_\lambda$ for the image, $F$ for
+the closed linear span of all images in $\ell^\infty(S)$, and
+\[
+ E=F^*,\qquad H=\bigcup_\lambda\{h\in F_\lambda:0\le h\le\one\}.
+\]
+Order $F$ pointwise and order $E$ by positivity on $F_+$. Let
+$\delta_s(f)=f(s)$. Write $e_{ik}(s)=\one_{\{s_i=k\}}$ for
+$i\in I$, $k\in\N_+$, and $f_{iw}$ for the extension of a word
+indicator at coordinate $i$ and depth $|w|\ge1$. The lattice operations
+on a stage are taken on its tables. For example, a table taking values
+$1,-1$ on the two one-bit words has average zero at a larger integer,
+while the average of its modulus there is one.
+\end{definition}
+
+\begin{lemma}[Stage compatibility]\label{a3:stage}\lean{BL.A3.stage}
+\uses{a3:grids}
+Each extension preserves the constant one and is an isometry and an order
+embedding for the table supremum norm and pointwise order. The spaces
+$F_\lambda$ increase with the stage. Their union is a dense subspace of
+$F$, and $x\in E$ is positive if and only if $x(h)\ge0$ for all $h\in H$.
+A uniformly norm-bounded family of compatible functionals on the stages
+extends uniquely to $F$ with the same bound.
+\end{lemma}
+\begin{proof}
+Every row of weights sums to one and has nonnegative entries. Every table
+entry occurs without averaging by continuing the finitely many chosen
+words with zeros. For a refinement $(J',n)\ge(J,m)$ ignore $J'\setminus J$,
+keep integers through $m$, replace each remaining integer by a uniform
+$m$-word and truncate $n$-words. The two averages compose to the first
+extension, since each $m$-word has exactly $2^{n-m}$ continuations and
+the weights factor. Hence the union is directed and linear. If $f\ge0$
+and a stage function $g$ approximates $f$ within $\eta>0$, then
+$g+\eta\one\ge0$ and approximates $f$ within $2\eta$. Each positive stage
+function is a nonnegative multiple of a member of $H$. This proves the
+order assertion. Compatibility on common refinements defines a linear
+functional on the union, and the bound gives its extension by density.
+\end{proof}
+
+\begin{lemma}[Modulus computed by refinement]\label{a3:modulus}\lean{BL.A3.modulus}
+\uses{a3:grids,core:spaces}
+The ordered dual $E$ is a Banach lattice with
+$\|x\|=|x|(\one)$. Its norm is additive on positive elements. For each
+$h\in H$ the map $p_h(x)=|x|(h)$ is a seminorm bounded by $\|x\|$ and
+lower semicontinuous for $\sigma(E,F)$.
+\end{lemma}
+\begin{proof}
+\uses{a3:stage,core:lattice}
+Write $x_\lambda$ for the restriction of $x$ to the stage, expressed as
+a signed weight at each grid point. Its norm is the sum of absolute weights,
+by testing the table of their signs. For $\gamma\ge\lambda$ denote restriction
+by $R_{\gamma\lambda}$. This positive map preserves total mass. Thus
+$|R_{\gamma\lambda}u|\le R_{\gamma\lambda}|u|$ coordinatewise and the
+weights $R_{\gamma\lambda}|x_\gamma|$, for fixed $\lambda$, increase
+under refinement. Their sums are bounded by $\|x\|$. Take the supremum of
+each weight. The resulting finite vector $z_\lambda$ is the norm limit,
+since finitely many approximating stages have a common refinement.
+The limits commute with restriction by continuity and cofinality of the
+refinements above any fixed stage. They give $z\in E$ of norm at most
+$\|x\|$. Then $z\ge\pm x$. If $w\ge\pm x$, every $w_\gamma$ dominates
+$|x_\gamma|$ and hence $w\ge z$ by restriction and passage to the limit.
+This proves existence of the modulus. The order is a partial order since
+positive functions span $F$ by adding constants. The formula
+$x\vee y=(x+y+|x-y|)/2$ supplies the lattice structure.
+
+For a positive functional $z$ one has $\|z\|=z(\one)$ by testing
+$-\one\le f\le\one$. Also $\|x\|=\sup_\gamma\|x_\gamma\|$ by density
+and rescaling approximants into the unit ball. Consequently
+$|x|(\one)=\|x\|$, giving monotonicity and the asserted additivity.
+Completeness is that of the continuous dual. If $h\in H\cap F_\lambda$,
+\[
+ p_h(x)=\sup_{\gamma\ge\lambda}|x_\gamma|(h).
+\]
+Each term is a finite nonnegative combination of absolute values of
+evaluations on table indicators and is weak-star continuous. The seminorm
+properties follow from the modulus inequalities.
+\end{proof}
+
+\begin{definition}[Atoms]\label{a3:atom}\lean{BL.A3.atom}
+\uses{core:spaces}
+A positive nonzero vector $a$ of a vector lattice is an atom if
+$0\le d\le a$ implies $d=ta$ for some $t\in[0,1]$. A scalar lattice
+homomorphism is a linear functional satisfying $a(|y|)=|a(y)|$.
+\end{definition}
+
+\begin{lemma}[Atomic labels]\label{a3:labels}\lean{BL.A3.labels}
+\uses{a3:grids,a3:atom}
+The positive atoms of norm one in $E$ are the $\delta_s$ for $s\in S$,
+with unique labels.
+\end{lemma}
+\begin{proof}
+\uses{a3:stage,a3:modulus}
+Fix a norm-one atom $x$. Its stage weights are probabilities. For $i\in I$
+and $k\in\N_+$ the test $e_{ik}$ is a grid
+indicator on every stage containing $i$ of depth at least $k$.
+Restrict the weights of $x$ at these stages to the rows with entry $k$ at
+$i$. The restrictions commute with coarsening between these stages because
+the transition never creates or removes this entry. On any earlier stage
+use restriction from a common refinement, which is independent of choice
+by directedness. The new functionals give $0\le d\le x$ with
+$d(\one)=d(e_{ik})=x(e_{ik})$. Since $d=x(e_{ik})x$, it follows that
+$x(e_{ik})\in\{0,1\}$. If one value is one, assign $s_i=k$.
+
+Otherwise all integer weights at $i$ vanish at every stage involving $i$.
+For any word $w$ of length $m$ consider $f_{iw}$. In refinements containing $i$
+of depth at least $m$ restrict the weights to the words beginning with $w$.
+These restrictions are compatible since all rows with integer entry at
+$i$ have zero weight and the word transitions only truncate. Thus again
+$d(\one)=d(f_{iw})=x(f_{iw})$ for some $0\le d\le x$, giving a value
+in $\{0,1\}$. At each depth exactly one word has weight one. Coarsening
+shows that these words are successive prefixes of a unique $s_i\in\Delta$.
+
+On every stage with depth large enough for the integer entries of the
+chosen finite set of coordinates, all marginals are point masses. The
+joint table is a point mass too, since the complement of the prescribed
+row is a finite union of null sets. Hence $x=\delta_s$ on a cofinal set
+of stages, and therefore on $F$. Conversely each $\delta_s$ has norm
+one and point-mass restrictions on these stages. A positive functional
+dominated by it restricts there to its multiple with coefficient given by
+evaluation at $\one$. This proves atomicity. The integer tests and the
+word tests on bit sequences distinguish distinct labels.
+\end{proof}
+
+\begin{lemma}[A state seeing every integer]\label{a3:state}\lean{BL.A3.state}
+\uses{a3:grids}
+There exists $b\in E_+$ of norm one such that, for every $k\ge1$ and
+distinct $i_1,\ldots,i_l\in I$, the function $h_l$ defined below belongs
+to $H$ and has the indicated expectation.
+\[
+ h_l(s)=1-\prod_{j=1}^l(1-\one_{\{s_{i_j}=k\}}),\qquad
+ b(h_l)=1-(1-2^{-k})^l .
+\]
+\end{lemma}
+\begin{proof}
+\uses{a3:stage,a3:modulus}
+Give integer $k\le m$ weight $2^{-k}$ in $G_m$ and distribute mass
+$2^{-m}$ uniformly over the words. These weights sum to one. In passing
+from depth $n$ to $m$ the newly averaged integer masses and the old
+word mass total $\sum_{j=m+1}^n2^{-j}+2^{-n}=2^{-m}$ and remain uniform
+on the shorter words. Thus finite product probabilities give compatible
+functionals and define $b$. At depth at least $k$ the event of having
+entry $k$ at any of the indicated coordinates has exactly the displayed
+extension, since each such equality is deterministic under the extension
+rule. Independence gives the formula.
+\end{proof}
+
+\subsection{A finite block coloring, with its construction}
+
+We give the ordinal-walk argument underlying the coloring of
+Shelah~\cite{Shelah}. The application requires arbitrarily large finite
+cliques, with two different colors prescribed on the two ends of a
+matching. We prove a matrix statement so that doubling finite groups
+requires no additional combinatorics.
+
+The central step is Lemma~\ref{a3:rectangle}. A pair of ordinals
+determines a finite descending walk and hence a word of ordinal heights.
+We arrange two finite blocks so that all walks between them pass through
+one prescribed color class. The decoder must recognize the same visit
+even though the starts and ends of the words can vary. A long common
+part places the midpoint of each word between two groups of large heights.
+The heights in one group specify how far to count back from the other.
+
+\begin{definition}[Cardinals and closed unbounded sets]\label{a3:cards}\lean{BL.A3.cards}
+\uses{a3:grids}
+Use initial ordinals for cardinals. From now on $\lambda$ denotes a
+cardinal. Set $\mu=\omega_1$, take
+$\lambda=(\max\{\aleph_1,|E|,|H|\})^+$ and $\kappa=\lambda^+$.
+A set of size $<\kappa$ is called small. The index type can be any
+well-order of order type $\kappa$. For an uncountable regular cardinal
+$\theta$, a club in $\theta$ is an unbounded subset closed under suprema
+below $\theta$ of nonempty subsets. A stationary subset meets every club.
+For $A\subset\theta$ write $\operatorname{acc}(A)$ for the set of
+nonzero limit ordinals $\delta<\theta$ for which $A\cap\delta$ is
+unbounded in $\delta$. Put
+\[
+ S_*=\{\delta<\kappa:\operatorname{cf}(\delta)=\lambda\}.
+\]
+Here cofinality is the least cardinality of a cofinal subset.
+\end{definition}
+
+\begin{lemma}[Stationary set tools]\label{a3:stationary}\lean{BL.A3.stationary}
+\uses{a3:cards}
+The cardinals $\mu,\lambda,\kappa$ are regular, and a union of at most
+$\lambda$ small sets is small. For uncountable regular $\theta$ the
+following hold.
+\begin{enumerate}
+\item The accumulation points of any unbounded set form a club.
+The nonzero limit ordinals $\delta$ closed under a fixed
+$f:\theta\to\theta$ in the sense $f[\delta]\subset\delta$ form a club.
+\item Intersections of fewer than $\theta$ clubs are clubs. A stationary
+set remains stationary on intersection with a club. A partition of a
+stationary set into fewer than $\theta$ pieces has a stationary piece.
+\item A regressive map $g$ on a stationary set, meaning one satisfying
+$g(\delta)<\delta$, is constant on a stationary subset. We call this
+operation pressing down.
+\item If $\theta=\nu^+$ with $\nu$ infinite, any stationary subset
+contains $\theta$ disjoint stationary subsets.
+\end{enumerate}
+Moreover $S_*$ is stationary in $\kappa$.
+\end{lemma}
+\begin{proof}
+Successor cardinal regularity follows since a union of at most $\nu$
+sets of size at most $\nu$ has size at most $\nu$ for infinite $\nu$.
+For the first assertion take the supremum of an increasing sequence of
+length $\omega$ in the unbounded set above a prescribed bound. For closure
+under $f$, iterate strict increases from any bound $\alpha$ to an ordinal
+above all $f(\xi)$ for $\xi\le\alpha$, then take the supremum. Both sets
+are closed by checking each smaller ordinal. For an intersection of
+$<\theta$ clubs, start above a given bound and at each of countably many
+steps choose one larger point in each club and increase the bound above
+them all. The supremum is in each club by closedness. All suprema used
+are below $\theta$ by regularity. The two stationary consequences follow
+by intersecting clubs, taking one avoiding each piece if none is stationary.
+Stationary sets are unbounded since every final segment contains a club.
+
+If no fiber of $g$ is stationary, choose a club $C_\xi$ avoiding the
+fiber of each $\xi<\theta$. The set of $\delta$ belonging to every $C_\xi$
+for $\xi<\delta$ is closed. Indeed at a supremum $\delta$ of members
+of this set, for each $\xi<\delta$ the terms above $\xi$ lie in
+$C_\xi$ and still have supremum $\delta$. It is unbounded by taking a countable strictly
+increasing sequence whose next point belongs to every $C_\xi$ with
+$\xi$ at most the current point, then taking its supremum. A point of the
+given stationary domain in this club contradicts $g(\delta)<\delta$.
+
+For the splitting assertion choose injections $j_\beta:\beta\to\nu$
+for $\beta<\theta$. For each $\xi<\theta$, on the stationary set in
+question above $\xi$, some value $r_\xi$ of $j_\beta(\xi)$ occurs
+stationarily often. For $\theta$ many $\xi$ the value $r_\xi$ is the
+same. The corresponding stationary fibers are disjoint by injectivity.
+Finally in any club in $\kappa$ choose a strictly increasing family of
+length $\lambda$. Its supremum belongs to the club, is below $\kappa$,
+and has cofinality $\lambda$ since any smaller cofinal family would
+be bounded by one of the chosen terms by regularity of $\lambda$.
+\end{proof}
+
+\begin{definition}[Walks and heights]\label{a3:walk}\lean{BL.A3.walk}
+\uses{a3:cards,a3:stationary}
+Choose maps $d:\kappa\to\kappa$ and $H_*:\kappa\to\mu$ such that
+$S_*\cap d^{-1}\{\xi\}$ and $S_i=S_*\cap H_*^{-1}\{i\}$ are stationary
+for every $\xi<\kappa$ and $i<\mu$. Also choose $r:\mu\to\N$ with all
+fibers $R_j$ stationary, including $j=0$. Apply the splitting assertion
+separately to $S_*$ and $\mu$ and assign unused points arbitrarily.
+For each nonzero limit $\beta<\kappa$ take a strictly increasing cofinal
+sequence $C_\beta$ of order type $\operatorname{cf}(\beta)\le\lambda$,
+viewed as a set. Such a sequence is obtained by successively dominating
+the entries of a cofinal enumeration and the preceding terms. Put
+$C_{\gamma+1}=\{\gamma\}$. For $\alpha<\beta<\kappa$ step from $\beta$
+to the least point of $C_\beta$ at least $\alpha$, stopping at $\alpha$.
+The list $W(\beta,\alpha)$ includes the starting point and omits the
+terminal point. Define $W(\alpha,\alpha)$ to be empty. Write
+$L(\beta,\alpha)$ for its length and $B(\beta,\alpha)$ for the word
+obtained by applying $H_*$ to each entry. Lists are indexed from zero.
+\end{definition}
+
+\begin{lemma}[Concatenation and long walks]\label{a3:concat}\lean{BL.A3.concat}
+\uses{a3:walk}
+Walks are finite. For $\delta\in S_*$ and $\delta<\beta<\kappa$ there
+exists a least $\chi(\beta,\delta)<\delta$ such that
+\[
+ W(\beta,\alpha)=W(\beta,\delta)\ct W(\delta,\alpha)
+ \quad\text{if }\chi(\beta,\delta)<\alpha<\delta.
+\]
+For unbounded $A,B'\subset\kappa$ and $m\in\N$ some $a\in A$, $b\in B'$
+satisfy $a<b$ and $L(b,a)>m$.
+\end{lemma}
+\begin{proof}
+\uses{a3:stationary}
+Steps decrease strictly, giving finiteness by well-foundedness.
+For each visited $\gamma>\delta$ the set $C_\gamma\cap\delta$ has
+cardinality less than $\lambda$, being a proper initial segment of the
+chosen sequence or contained in a singleton. It is bounded below $\delta$.
+Bound the finitely many such sets on the walk to $\delta$ by $\chi<\delta$.
+All next steps down to $\delta$ are unchanged when targeting $\alpha$
+in the indicated interval. The least suitable threshold exists by
+well-ordering.
+
+Put $D_0=\operatorname{acc}(A)$ and
+$D_{j+1}=\operatorname{acc}(S_*\cap D_j)$, all clubs. Choose
+$\delta_m\in S_*\cap D_m$ and $b\in B'$ above it. Descend from $\delta_m$
+by choosing $\delta_{j-1}\in S_*\cap D_{j-1}$ below $\delta_j$ and
+strictly above $\chi(b,\delta_j)$. Each walk from $b$ to the next point
+therefore extends the previous one through its endpoint. Finish with
+$a\in A$ between $\chi(b,\delta_0)$ and $\delta_0$. The walk visits all
+$m+1$ intermediate points.
+\end{proof}
+
+\begin{definition}[Patterns of large entries]\label{a3:pattern}\lean{BL.A3.pattern}
+\uses{a3:walk}
+A pattern is a finite word over $\mu\sqcup\{*\}$ containing at least
+one star. A word over $\mu$ realizes the pattern at level $c<\mu$
+if it has the same length, agrees at the ordinary entries and has
+values at least $c$ at the stars. A realization has code $j$ if the
+minimum value at the stars belongs to $R_j$. Write $p(P)$ for the first
+star position of $P$.
+\end{definition}
+
+\begin{lemma}[Extraction of patterns]\label{a3:extract}\lean{BL.A3.extract}
+\uses{a3:pattern}
+Given a stationary $R\subset\mu$ and a finite word $b_i$ over $\mu$
+containing $i$ for every $i\in R$, there is one pattern $P$ and a
+stationary $R'\subset R$ such that for every $i\in R'$ the word $b_i$
+realizes $P$ at level $i$ with minimum star value exactly $i$.
+\end{lemma}
+\begin{proof}
+\uses{a3:stationary}
+Mark as stars the entries at least $i$. Make the length and the set of
+marked positions constant on a stationary subset, using countably many
+possibilities. Each unmarked value is regressive, so successively make
+these finitely many entries constant on a stationary subset. The occurrence
+of $i$ gives the minimum assertion.
+\end{proof}
+
+\begin{lemma}[Patterns above and below an ordinal]\label{a3:twoSides}\lean{BL.A3.twoSides}
+\uses{a3:pattern,a3:concat}
+Let $T\subset\kappa$ be unbounded.
+\begin{enumerate}
+\item For every sufficiently large $\delta\in S_*$ and every $j\in\N$,
+there are a pattern $P$ and $\xi<\delta$ such that for every $c<\mu$
+some $\beta\in T$ above $\delta$ satisfies $\chi(\beta,\delta)\le\xi$,
+and $B(\beta,\delta)$ realizes $P$ at level $c$ with code $j$.
+\item For all $\delta\in S_*$ in a club there is a pattern $P$ such that
+for every $c<\mu$ and $a<\delta$ some $\beta\in T$ with
+$a<\beta<\delta$ has $B(\delta,\beta)$ realizing $P$ at level $c$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\uses{a3:concat,a3:extract,a3:stationary}
+Fix $i<\mu$. The set of $\delta$ for which no $\beta\in T$ above
+$\delta$ has $i$ in $B(\beta,\delta)$ is bounded. Otherwise take an
+accumulation point $\tau$ of this set in $S_i$ and a $\beta\in T$
+above $\tau$. A point $\delta$ of the set between $\chi(\beta,\tau)$ and
+$\tau$ forces the walk to pass through $\tau$, a contradiction. Bound all
+$\mu$ exceptional sets simultaneously. For $\delta\in S_*$ above this
+bound choose witnesses $\beta_i$ for $i\in R_j$. Extract the pattern from
+their words. The stationary subfamily is unbounded in $\mu$, and all the
+thresholds $\chi(\beta_i,\delta)$ have a common bound below $\delta$
+because $\operatorname{cf}(\delta)=\lambda>\mu$.
+
+For the second assertion use the club
+$\bigcap_{i<\mu}\operatorname{acc}(S_i\cap\operatorname{acc}(T))$.
+Fix $\delta$ as stated and a lower bound $a<\delta$. For each $i<\mu$
+choose $\tau_i\in S_i\cap\operatorname{acc}(T)$ between $a$ and $\delta$,
+then $\beta_i\in T$ between $\max(a,\chi(\delta,\tau_i))$ and $\tau_i$.
+The word $B(\delta,\beta_i)$ contains $i$. Extraction provides a pattern
+for this $a$ with realizations at every level, by taking arbitrarily large
+$i$. There are at most $\mu$ finite patterns. Since
+$\operatorname{cf}(\delta)>\mu$, one pattern works for unboundedly many
+$a$ and hence for all $a<\delta$.
+\end{proof}
+
+\begin{definition}[A color read from a walk]\label{a3:decoder}\lean{BL.A3.decoder}
+\uses{a3:pattern}
+For $\alpha<\beta$ split $W(\beta,\alpha)$ after
+$\lfloor L(\beta,\alpha)/2\rfloor$ entries. Call the sets of positions
+$A$ and $Z$, in that order. Write $b_q$ for the value of $H_*$ at
+position $q$. Form
+\[
+ Z'=\{p\in Z:\forall q\in A,\ b_p>b_q\},\qquad
+ A'=\{q\in A:\forall p\in Z\setminus Z',\ b_q>b_p\}.
+\]
+If $Z'$ and $A'$ are nonempty, let $p_0=\min Z'$ and
+$j=r(\min_{q\in A'}b_q)$. When $j\le p_0$, define
+$c_0(\{\alpha,\beta\})$ to be $d$ of the walk entry at position
+$p_0-j$. In every other case take color zero.
+\end{definition}
+
+\begin{lemma}[Decoding a concatenation]\label{a3:read}\lean{BL.A3.read}
+\uses{a3:decoder}
+Suppose the height word of a walk has six consecutive pieces
+\[
+ v\ct u\ct m\ct q\ct p\ct w .
+\]
+Suppose $|m|>|v|+|u|+|q|+|p|+|w|+2$ where vertical bars on words
+denote lengths. Let $u$ realize $U$ with code $j=|q|+p(P)$ and $p$
+realize $P$. Suppose that every value at a star of $U$ is above every
+value in $v,m,q,w$ and every ordinary value of $U,P$. Suppose also
+that all values at stars of $P$ are above every entry of $u$, and
+that $q$ contains an entry above every entry of $v,m,w$ and above
+all ordinary entries of $U,P$. Then $c_0$ equals $d$ of the walk
+entry at the beginning of $q$.
+\end{lemma}
+\begin{proof}
+The cut lies inside $m$. The maximum in the first half occurs at a star
+of $U$. Thus $Z'$ consists precisely of the star positions of $P$ in
+the last half. The specified entry of $q$ belongs to $Z\setminus Z'$
+and excludes every position of the first half except the stars of $U$
+from $A'$. All these stars belong to $A'$ by the strict inequalities.
+The minimum height on $A'$ has code $j$, and
+$p_0=|v|+|u|+|m|+|q|+p(P)$. Subtraction gives the claimed position.
+\end{proof}
+
+\begin{lemma}[Constant rectangles]\label{a3:rectangle}\lean{BL.A3.rectangle}
+\uses{a3:decoder}
+For any family of $\kappa$ pairwise disjoint $t$-element subsets of
+$\kappa$, $1\le t<\omega$, and any $\zeta<\kappa$, two members $a,b$
+satisfy $\max a<\min b$ and $c_0(\{x,y\})=\zeta$ for all $x\in a$,
+$y\in b$.
+\end{lemma}
+\begin{proof}
+\uses{a3:stationary,a3:concat,a3:twoSides,a3:read}
+Pass by recursion to blocks $a_\alpha$ for $\alpha<\kappa$, writing
+$a_\alpha(l)$ for the $l$-th point in increasing order, $0\le l<t$.
+At each step choose a block lying above $\alpha$ and all earlier blocks.
+The forbidden ordinals are bounded by regularity and meet only a small
+number of blocks by disjointness. On a club of limit ordinals $\delta$
+all $a_\alpha$ with $\alpha<\delta$ lie below $\delta$ by closure under
+$\alpha\mapsto\max a_\alpha$.
+
+First prepare the lower endpoints. For each $\delta\in S_*$ in this
+club the tuple $(B(\delta,a_\alpha(l)))_{l<t}$ has one fixed value
+for unboundedly many $\alpha<\delta$, since there are at most $\mu$
+possible tuples and $\operatorname{cf}(\delta)=\lambda>\mu$.
+On a stationary set $T_1\subset S_*$ the chosen tuple has the same
+value $(w_l)_{l<t}$. Apply part 2 of Lemma~\ref{a3:twoSides} to $T_1$.
+There are a stationary $T_2\subset S_*$ and one pattern $P$ such that
+from each $\delta_2\in T_2$ one can walk to points of $T_1$ arbitrarily
+close below $\delta_2$ realizing $P$ at any specified level.
+Apply the same part to $T_2$, intersecting its club with
+$S_*\cap d^{-1}\{\zeta\}$. Thin to a stationary set $T_3$ and a fixed
+pattern $Q$ for walks from $T_3$ down to $T_2$. Put $j=|Q|+p(P)$.
+
+For the upper endpoints, on a stationary set $T^1\subset S_*$ the
+tuple $(B(a_\beta(l),\beta))_{l<t}$ is constant, say $(v_l)_{l<t}$,
+for $\beta\in T^1$. By pressing down the maximum of the finitely many
+$\chi(a_\beta(l),\beta)$ we may keep a stationary $T^1$ with these
+thresholds at most a fixed $\xi_1$. Apply part 1 of
+Lemma~\ref{a3:twoSides} to $T^1$ with code $j$. Make the pattern $U$
+constant on a stationary set $T^3\subset S_*$ and press down its
+threshold bound $\xi<\sigma$ to a constant $\xi_3$ on $T^3$. Thus
+for each $\sigma\in T^3$ and each level we can find $\beta\in T^1$
+above $\sigma$ with $\chi(\beta,\sigma)\le\xi_3$ and
+$B(\beta,\sigma)$ realizing $U$ with code $j$ at that level.
+
+Take $\delta_3\in T_3$ above $\xi_1,\xi_3$ and $\sigma\in T^3$
+above $\delta_3$ so that $m=B(\sigma,\delta_3)$ has length greater than
+\[
+ 2+\max_l |v_l|+|U|+|Q|+|P|+\max_l |w_l|.
+\]
+This is possible by the long-walk assertion on unbounded tails.
+Make the remaining choices in the following order.
+\begin{enumerate}
+\item Choose a level above all entries of $m,v_l,w_l$ and the ordinary
+entries of $U,P,Q$. For this level take $\delta_2\in T_2$ below
+$\delta_3$ and above
+$\eta_3=\max(\xi_1,\xi_3,\chi(\sigma,\delta_3))$ realizing $Q$
+in $q=B(\delta_3,\delta_2)$.
+\item Raise the level above every entry of $q$. At this level choose
+$\beta\in T^1$ above $\sigma$ as prepared, with
+$u=B(\beta,\sigma)$ realizing $U$ with code $j$.
+\item Raise the level above every entry of $u$. Choose
+$\delta_1\in T_1$ below $\delta_2$ and above
+$\eta_2=\max(\eta_3,\chi(\delta_3,\delta_2))$ realizing $P$
+in $p=B(\delta_2,\delta_1)$.
+\item Finally choose $\alpha<\delta_1$ above
+$\max(\eta_2,\chi(\delta_2,\delta_1))$ with the tuple $(w_l)_{l<t}$
+at $\delta_1$.
+\end{enumerate}
+For $l,l'<t$ the point $a_\alpha(l')$ lies above $\alpha$ and below
+$\delta_1$. All five concatenation thresholds are below this point.
+Therefore the walk from $a_\beta(l)$ to $a_\alpha(l')$ passes in order
+through $\beta,\sigma,\delta_3,\delta_2,\delta_1$ and has height word
+\[
+ v_l\ct u\ct m\ct q\ct p\ct w_{l'} .
+\]
+The stars of $Q$ supply the large entry of $q$ required in
+Lemma~\ref{a3:read}. The three choices of levels give all the other
+strict inequalities there. The decoded vertex is $\delta_3$, so the
+color is $d(\delta_3)=\zeta$ for every $l,l'$.
+\end{proof}
+
+\begin{lemma}[Matrix coloring]\label{a3:matrix}\lean{BL.A3.matrix}
+\uses{a3:cards}
+Put $\mathcal H=H\sqcup\{\star\}$. There is a coloring
+$c:[\kappa]^2\to\mathcal H$ such that, for every family as in
+Lemma~\ref{a3:rectangle} and every matrix $(h_{lm})_{0\le l,m<t}$
+in $\mathcal H$, two blocks $a,b$ with $\max a<\min b$ satisfy
+$c(\{a(l),b(m)\})=h_{lm}$ in their increasing enumerations.
+\end{lemma}
+\begin{proof}
+\uses{a3:rectangle}
+Choose distinct subsets $D_\alpha$ of $\lambda$ for $\alpha<\kappa$,
+using $2^\lambda\ge\lambda^+$. List all pairs
+$(F,g)$ with $F\subset\lambda$ finite and
+$g:\mathcal P(F)\times\mathcal P(F)\to\mathcal H$ by a surjection
+from $\kappa$. There are at most $\lambda$ pairs since each domain
+is finite. For $\alpha<\beta$ look up the pair indexed by
+$c_0(\{\alpha,\beta\})$ and return
+$g(D_\alpha\cap F,D_\beta\cap F)$.
+
+Within each block $a$ one finite set $F$ distinguishes the sets
+$D_{a(l)}$, by taking a witness to each pairwise difference. On
+$\kappa$ many blocks both $F$ and the ordered tuple of intersections
+are constant. Prescribe $g$ on the resulting ordered pairs of traces
+by the requested matrix, which is consistent because the traces in
+a tuple are distinct. Fill other entries arbitrarily. Use the index
+of this $(F,g)$ as the constant rectangle color.
+\end{proof}
+
+\begin{definition}[Cliques]\label{a3:clique}\lean{BL.A3.clique}
+\uses{a3:matrix}
+Fix such a coloring $c$. A set $A\subset\kappa$ is an $h$-clique if
+all its two-element subsets have color $h$. In particular singletons
+are cliques of every color.
+\end{definition}
+
+\begin{lemma}[Two choices of finite configurations]\label{a3:choices}\lean{BL.A3.choices}
+\uses{a3:clique}
+For every positive integer $n$ the following assertions hold.
+\begin{enumerate}
+\item Every subset of size $\kappa$ contains an $n$-element $h$-clique
+for every $h\in\mathcal H$.
+\item From $\kappa$ ordered pairs of distinct indices, with disjoint
+underlying two-element sets, one can select $n$ pairs whose first entries
+form a $\star$-clique and whose second entries form a $\one$-clique.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\uses{a3:matrix,a3:stationary}
+In each case inductively produce $\kappa$ disjoint groups of size $2^k$
+with the desired properties inside the groups. Begin with singletons
+or single pairs. For pairs, retain $\kappa$ groups with the same pattern
+of first and second entries in the increasing enumeration of all endpoints.
+Prescribe a matrix with $\star$ on first-to-first positions and $\one$
+on second-to-second positions, filling the rest arbitrarily. In the
+singleton case use a constant matrix. The matrix property joins two
+groups. Repeat on unused groups for $\kappa$ steps, as at each earlier
+stage only a small number have been used. Truncate a sufficiently large
+group to obtain $n$.
+\end{proof}
+
+\subsection{The norm and the isometric predual}
+
+\begin{definition}[Colored array norm]\label{a3:array}\lean{BL.A3.array}
+\uses{a3:modulus,a3:clique}
+A test $\mathcal A$ is a finite family of pairs $(A,h)$ with pairwise
+disjoint nonempty finite sets $A\subset\kappa$ and $h\in H$ such that
+$A$ is an $h$-clique. For an array $x:\kappa\to E$ set
+\[
+ N_{\mathcal A}(x)=\left(\sum_{(A,h)\in\mathcal A}
+       \left(\sum_{i\in A}p_h(x_i)^3\right)^{4/3}\right)^{1/4}.
+\]
+Let $X$ consist of arrays for which these real numbers have a common
+finite upper bound. Give $X$ the coordinate order and norm
+$\|x\|_X=\sup_{\mathcal A}N_{\mathcal A}(x)$. Write $\pi_i$ and
+$\iota_i$ for evaluation and insertion at $i$, and $P_C$ for restriction
+to a subset $C$ extended by zeros. Write $X_C$ for the arrays supported in $C$.
+\end{definition}
+
+\begin{lemma}[Array estimates]\label{a3:estimates}\lean{BL.A3.estimates}
+\uses{a3:array}
+The formula gives a lattice norm. Insertion is isometric and all
+coordinate restrictions are contractions. For a finite array,
+\[
+ \left(\sum_i\|x_i\|^4\right)^{1/4}\le\|x\|_X
+ \le\left(\sum_i\|x_i\|^3\right)^{1/3}.
+\]
+The lower bound holds with any finite subset of coordinates of any $x\in X$.
+On arrays supported on a finite $\star$-clique the lower bound is an equality.
+For any finite $h$-clique $A$ with $h\in H$ and $|A|=n$,
+\[
+ \left(\sum_{i\in A}p_h(x_i)^3\right)^{1/3}\le\|x\|_X.
+\]
+If $x$ is supported on $A$, $\|x_i\|\le M$ and $p_h(x_i)\le a$
+on $A$ with $a,M\ge0$, then
+\[
+ \|x\|_X\le\left(n^{4/3}a^4+nM^4\right)^{1/4}.
+\]
+\end{lemma}
+\begin{proof}
+\uses{a3:modulus}
+Each test is subadditive by the triangle inequalities for finite
+$\ell^3$ and then $\ell^4$, and absolutely homogeneous. The tests
+are monotone under coordinatewise domination of moduli, so finite
+norm defines a solid subspace and restriction is contractive. The
+singleton tests labeled $\one$ give the lower bound and definiteness.
+Taking the $\ell^3$ norm in place of the outer $\ell^4$ norm increases
+the result and disjointness of test sets gives the upper bound.
+These inequalities also prove the insertion claim. The single test
+$(A,h)$ gives the clique lower bound for $A\ne\varnothing$.
+For the upper estimates intersect all test sets with the support,
+discarding empty intersections. On a $\star$-clique only singletons
+remain because $\star$ is unavailable as a test label. On an $h$-clique
+every nonsingleton must have label $h$. A nonsingleton of size $k$
+contributes at most $k^{4/3}a^4$ to the fourth power, with
+$\sum k^{4/3}\le(\sum k)^{4/3}\le n^{4/3}$. Singletons contribute
+at most $nM^4$.
+\end{proof}
+
+\begin{lemma}[Lower estimate and finite approximation]\label{a3:complete}\lean{BL.A3.complete}
+\uses{a3:array}
+For $v_1,\ldots,v_n\in X$ with pairwise disjoint coordinate supports,
+$\|\sum_j v_j\|_X^4\ge\sum_j\|v_j\|_X^4$. Every $x\in X$ is a norm
+limit of its finite restrictions. The space $X$ is a nonseparable
+Banach lattice.
+\end{lemma}
+\begin{proof}
+\uses{a3:estimates,a3:state}
+Choose a test for each $v_j$ with fourth power as close as desired
+to $\|v_j\|_X^4$, and intersect it with its support. The union is a
+test on the sum whose fourth power is the sum of those fourth powers.
+If finite restrictions fail to approximate $x$, monotonicity of the
+tail norms gives $\eta>0$ with $\|P_{\kappa\setminus F}x\|_X>2\eta$
+for every finite $F$. A test on this tail supplies a finite set outside
+$F$ on which the restriction has norm $>\eta$. Repeating gives $n$
+disjoint such restrictions and $\|x\|_X^4\ge n\eta^4$ for every $n$,
+a contradiction.
+
+A Cauchy sequence has a norm limit at each coordinate since $E$ is
+complete. Its uniform bound transfers to the array of limits by continuity
+of each finite test. Likewise any uniform Cauchy bound on differences
+past a given index transfers to the differences from the limit. Taking
+the supremum proves convergence in $X$. Finally the $\iota_i b$ are
+pairwise at distance at least one, so their disjoint open balls of radius
+$1/3$ cannot all meet a countable dense set.
+\end{proof}
+
+\begin{lemma}[Testing a weak-star closed convex hull]\label{a3:finiteSep}\lean{BL.A3.finiteSep}
+For a real normed space $Z$, a nonempty bounded subset $D\subset Z^*$,
+and $u\in Z^*$, one has
+\[
+ u\in\overline{\operatorname{conv}}^{\,w^*}D
+ \quad\Longleftrightarrow\quad
+ \forall z\in Z,\quad u(z)\le\sup_{v\in D}v(z).
+\]
+\end{lemma}
+\begin{proof}
+The inequalities are weak-star closed and convex. If the hull misses
+$u$, a basic neighborhood using $z_1,\ldots,z_m$ misses the convex hull.
+The vector $(u(z_j))_j$ lies outside the closed convex hull of the
+corresponding vectors from $D$ in $\R^m$. Geometric Hahn--Banach
+separates it strictly. The coefficients of the separating functional
+give a linear combination of the $z_j$ violating the stated inequality.
+\end{proof}
+
+\begin{lemma}[Isometric dual realization]\label{a3:predual}\lean{BL.A3.predual}
+\uses{a3:array}
+Let $G$ be the norm-closed linear span in $X^*$ of the functionals
+$x\mapsto x_i(f)$, $i<\kappa$, $f\in F$. Evaluation defines a
+surjective linear isometry $X\to G^*$.
+\end{lemma}
+\begin{proof}
+\uses{a3:modulus,a3:estimates,a3:complete,a3:finiteSep}
+The closed unit ball $B_X$ is the intersection of the conditions
+$N_{\mathcal A}\le1$ in the product of the weak-star compact balls
+$B_E$. Each condition is closed by lower semicontinuity and the
+monotone continuous finite norm on nonnegative entries. Indeed, any
+strict violation persists if all the finitely many seminorms decrease
+by sufficiently small amounts. Thus $B_X$ is compact by product
+compactness and Banach--Alaoglu. Every $g\in G$ is continuous there
+as a uniform limit of linear combinations of coordinate evaluations.
+Evaluation maps $B_X$ onto a weak-star compact convex subset of
+$B_{G^*}$ with support function $g\mapsto\|g\|$ by the definition
+of the norm on $G$. Lemma~\ref{a3:finiteSep} gives equality with
+$B_{G^*}$. Since the coordinate evaluations separate points, evaluation
+is injective. Equality of the balls then implies surjectivity and
+preservation of the norm by scaling.
+\end{proof}
+
+\subsection{Controlling a proposed isomorphism}
+
+\begin{definition}[Transported coordinates]\label{a3:transport}\lean{BL.A3.transport}
+\uses{a3:array,a3:complete,core:dual}
+For the rest of the argument suppose $Y$ is a Banach lattice and
+$T:X\to Y^*$ a linear bijection with $T,T^{-1}$ bounded. Write
+\[
+ D=\|T\|\|T^{-1}\|,\quad A_i=T\iota_i,\quad V_i=A_iE,\quad
+ B_i=\pi_i T^{-1}:Y^*\longrightarrow E .
+\]
+Thus $B_i A_i=\id_E$ and $B_i A_j=0$ for $i\ne j$. Each $V_i$ is
+norm closed, being the kernel of $\id_{Y^*}-A_i B_i$. Two subspaces are
+disjoint if every vector in one is lattice disjoint from every vector
+in the other. We have $D\ge1$ since $X\ne0$.
+\end{definition}
+
+\begin{lemma}[Finite signs]\label{a3:signs}\lean{BL.A3.signs}
+\uses{core:spaces}
+In any Banach lattice and for $n\ge1$,
+\[
+ \E\left|\sum_{j=1}^n\varepsilon_j v_j\right|
+ \ \ge\ (3n)^{-1/2}\sum_{j=1}^n|v_j|,
+\]
+where $\E$ denotes the average over the $2^n$ sign choices.
+\end{lemma}
+\begin{proof}\uses{core:signs}
+Multiply the sum bound in Lemma~\ref{core:signs} by $(3n)^{-1/2}$.
+\end{proof}
+
+\begin{lemma}[Disjoint sequences in an interval]\label{a3:interval}\lean{BL.A3.interval}
+\uses{a3:transport}
+For every $z\in Y^*_+$ and every pairwise disjoint sequence
+$(u_j)$ in $[0,z]$, one has $\|u_j\|\to0$.
+\end{lemma}
+\begin{proof}
+\uses{a3:signs,a3:modulus,a3:estimates,a3:complete,core:lattice}
+Put $v_j=T^{-1}u_j$. All finite signed subsums of the $v_j$ have norms
+at most $C=\|T^{-1}\|\|z\|$, since the modulus before applying $T^{-1}$
+is the finite sum of the disjoint positives, hence their join, at most
+$z$. For fixed $i$, if arbitrarily many $\|\pi_i v_j\|$ exceed $\eta>0$,
+take $n$ such terms, apply Lemma~\ref{a3:signs} in $E$ and evaluate
+at $\one$. This gives $\eta\sqrt{n/3}\le C$ for all $n$, impossible.
+Thus $\pi_i v_j\to0$ in norm, and the same holds for any fixed finite
+restriction by the upper estimate.
+
+If a subsequence of $\|v_j\|_X$ is at least $\eta>0$, select from it
+$n$ successive terms approximated by vectors with pairwise disjoint
+finite supports, each error below $\eta/(2n)$. At each choice take
+the restriction to all previously used supports to have norm below
+$\eta/(4n)$, then approximate the remaining restriction by a finite
+one within $\eta/(4n)$. Each approximant has norm at least $\eta/2$.
+Their sum has norm at least $n^{1/4}\eta/2$ by the lower estimate of
+Lemma~\ref{a3:complete}, yet at most $C+\eta/2$. This contradiction
+for large $n$ proves $v_j\to0$, hence $u_j\to0$.
+\end{proof}
+
+\begin{lemma}[Countably many positive tests]\label{a3:detect}\lean{BL.A3.detect}
+\uses{a3:transport}
+For each $z\in Y^*_+$ there is a countable $D_z\subset Y_+$ such that
+every nonzero $u\in[0,z]$ has $u(y)>0$ for some $y\in D_z$.
+\end{lemma}
+\begin{proof}
+\uses{a3:interval,core:dual,core:band}
+For $y\ge0$, the ideal $N_y=\{w\in Y^*:|w|(y)=0\}$ is a band. Finite
+joins of positive elements in it are bounded by their sum and hence
+are in the ideal, and increasing bounded suprema in the dual are
+pointwise on $Y_+$. Write $P_y$ for its band projection.
+Start with $z_0=z$. When $z_{j-1}>0$ choose $y_j\ge0$ of norm at most
+one with $z_{j-1}(y_j)>\|z_{j-1}\|/2$, using $|z_{j-1}(y)|\le
+z_{j-1}(|y|)$. Put $z_j=P_{y_j}z_{j-1}$, stopping at zero.
+The differences $z_{j-1}-z_j$ are disjoint since all later differences
+are bounded by $z_j$. Their norms are at least $\|z_{j-1}\|/2$
+by evaluation at $y_j$. Hence $z_j\to0$ if the process is infinite.
+Any $u\in[0,z]$ missed by the chosen tests satisfies $u=P_{y_j}u$
+at every step and therefore $u\le z_j$ by induction. It must vanish.
+\end{proof}
+
+\begin{lemma}[Thinning to disjoint subspaces]\label{a3:thin}\lean{BL.A3.thin}
+\uses{a3:transport,a3:cards}
+Every $V_i$ is disjoint from all but a small set of the other $V_j$.
+Every set of $\kappa$ indices contains $\kappa$ indices whose subspaces
+are pairwise disjoint.
+\end{lemma}
+\begin{proof}
+\uses{a3:detect,a3:signs,a3:estimates,a3:stationary,core:dual}
+For $y\in Y_+$, only countably many $j$ have $|A_j x|(y)>0$ for some
+$x\in E$. Indeed, otherwise on arbitrarily many indices we can take
+unit vectors $x_j$ with $|A_j x_j|(y)>\eta$ for a common $\eta>0$,
+by writing the positive real axis as a countable union of intervals
+$(1/m,\infty)$. On $n$ such indices Lemma~\ref{a3:signs} in $Y^*$ gives
+\[
+ \eta\sqrt{n/3}\le
+ \|y\|\E\left\|\sum_j\varepsilon_j A_j x_j\right\|
+ \le\|y\|\|T\|n^{1/3},
+\]
+which fails for large $n$.
+
+Fix $x\in E$ and put $z=|A_i x|$. If $|A_j v|\wedge z>0$, some
+$y\in D_z$ gives $|A_j v|(y)>0$. Thus only countably many $j$ occur
+for fixed $x$. Union over $|E|\le\lambda$ possible $x$ gives a small
+set. Recursively choose indices from the given family, avoiding all
+previous choices and their exceptional sets. Before any step below
+$\kappa$ only a small set has been excluded.
+\end{proof}
+
+\begin{definition}[Two families of bounded sets]\label{a3:sets}\lean{BL.A3.sets}
+\uses{a3:transport,a3:modulus,core:band}
+For $h\in H$, $M\ge0$, $a\ge0$, write
+$K(h,M,a)=\{x\in E:\|x\|\le M,\ p_h(x)\le a\}$. Define subsets of $Y^*$
+by
+\[
+ \begin{split}
+ Z_i^0(h,M,a)&=\{P A_i x:x\in K(h,M,a),\
+                         P\text{ a band projection of }Y^*\},\\
+ Z_i^1(h,M,a)&=\overline{A_i K(h,M,a)}^{\,\sigma(Y^*,Y)} .
+ \end{split}
+\]
+Put $W_i^e=Z_i^e(\one,1,1)$ for $e=0,1$. In particular
+$W_i^1=\overline{A_i B_E}^{\,w^*}$. For either $e$ and any $c>0$
+with $M\le c$, $Z_i^e(h,M,a)\subset cW_i^e$ by scalar multiplication.
+\end{definition}
+
+\begin{lemma}[One estimate for both families]\label{a3:sum}\lean{BL.A3.sum}
+\uses{a3:sets}
+Fix $e\in\{0,1\}$, $h,M,a$ as in Definition~\ref{a3:sets}, a nonempty
+finite set $F_0$ of indices for which the $V_i$ are pairwise disjoint,
+and $z_i\in Z_i^e(h,M,a)$ for $i\in F_0$. For any signs,
+\[
+ \left\|T^{-1}\sum_{i\in F_0}\varepsilon_i z_i\right\|_X
+ \le D\sup_{x_i\in K(h,M,a)}
+             \left\|\sum_{i\in F_0}\iota_i x_i\right\|_X .
+\]
+\end{lemma}
+\begin{proof}
+\uses{a3:estimates,core:lattice,core:band}
+The supremum is finite by the finite array estimate and is over a
+nonempty set. For $e=0$, writing $z_i=P_iA_i x_i$, we have
+\[
+ \left|\sum_i\varepsilon_i z_i\right|
+ \le\sum_i |A_i x_i|
+ =\left|\sum_i A_i x_i\right|.
+\]
+The equality uses disjointness. Apply norm monotonicity and the bounds
+of $T$ and $T^{-1}$. For $e=1$ the signed sum map is weak-star
+continuous on the finite product. The product of the original sets
+is dense in the product of their closures by the definition of basic
+neighborhoods. On the original sets the sum has norm at most $\|T\|$
+times the supremum since $K(h,M,a)$ is symmetric. This norm bound is
+weak-star closed, being the intersection of its evaluation inequalities
+on $B_Y$. Pass to the closures and then apply $T^{-1}$.
+\end{proof}
+
+\begin{lemma}[No other coordinate occurs]\label{a3:noLeak}\lean{BL.A3.noLeak}
+\uses{a3:sets}
+Outside a small set of indices both $W_i^0$ and $W_i^1$ are contained
+in $V_i$.
+\end{lemma}
+\begin{proof}
+\uses{a3:thin,a3:sum,a3:choices,a3:estimates,a3:stationary}
+Fix $e$ and suppose there are $\kappa$ failures. Retain $\kappa$ of
+them with pairwise disjoint $V_i$. Choose $z_i\in W_i^e$ outside $V_i$
+and $j_i\ne i$ with $B_{j_i} z_i\ne0$, possible since otherwise
+$T^{-1}z_i$ is supported on $\{i\}$. As $|E|\le\lambda$, on $\kappa$
+of them we have a common value
+$B_{j_i}z_i=v\ne0$. Let $\eta=\|v\|$.
+
+For a fixed $j$, the fiber $\{i:j_i=j\}$ is finite. Otherwise on
+$n$ of these indices with all signs positive, evaluation at coordinate
+$j$ and Lemma~\ref{a3:sum} give $n\eta\le Dn^{1/3}$ for all $n$.
+Consequently by recursion we may select $\kappa$ pairs $(i,j_i)$
+with disjoint underlying sets. Avoid the previously used endpoints
+as sources and remove their fibers as targets, excluding only a small
+set at every step. Choose $n$ pairs with $\star$-clique sources and
+$\one$-clique targets by Lemma~\ref{a3:choices}. For
+$w=T^{-1}\sum_i\varepsilon_i z_i$, Lemma~\ref{a3:sum} yields
+$\|w\|_X\le D n^{1/4}$ for every sign choice. Yet for each of the
+selected indices
+\[
+ \E\|\pi_{j_i}w\|\ge\|\E(\varepsilon_i\pi_{j_i}w)\|
+   =\|B_{j_i}z_i\|=\eta
+\]
+by cancellation of all mixed signs. The target clique estimate and
+finite H\"older inequality give
+\[
+ n\eta\le\E\sum_i\|\pi_{j_i}w\|
+ \le n^{2/3}\E\left(\sum_i\|\pi_{j_i}w\|^3\right)^{1/3}
+ \le n^{2/3}D n^{1/4}.
+\]
+This fails for $n^{1/12}>D/\eta$. Taking the union of the two small
+exceptional sets proves the assertion.
+\end{proof}
+
+\begin{lemma}[Step approximation by band projections]\label{a3:steps}\lean{BL.A3.steps}
+\uses{core:band}
+Let $0\le u\le w$ in a Dedekind complete Banach lattice and $n\ge2$.
+There are pairwise disjoint band projections $Q_0,\ldots,Q_{n-1}$
+summing to the identity such that
+\[
+ \frac{k}{n} Q_k w\le Q_k u\le\frac{k+1}{n}Q_k w,\qquad
+ 0\le u-\sum_{k<n}\frac{k}{n}Q_k w\le w/n .
+\]
+A norm-closed subspace invariant under all band projections is an ideal.
+\end{lemma}
+\begin{proof}
+\uses{core:lattice,core:band}
+Let $P_0=\id$, $P_n=0$ and $P_k$ project onto the band of
+$(u-kw/n)^+$ for $0<k<n$. These bands decrease by solidity.
+Thus $Q_k=P_k-P_{k+1}=P_k(\id-P_{k+1})$ are band projections
+onto the intersections of the first band and the disjoint complement
+of the next. They have disjoint ranges and sum to the identity.
+$P_k$ kills the negative part of $u-kw/n$ for $k>0$ and
+$\id-P_{k+1}$ kills the positive part of $u-(k+1)w/n$ for $k+1<n$.
+The two endpoint inequalities follow from $0\le u\le w$. This proves
+the estimates after projecting and summing.
+
+If $v$ lies in the invariant subspace then $v^+$ and $-v^-$ lie there
+by applying the band projections of $v^+$ and $v^-$. Hence so does
+$w=|v|$. For $0\le u\le w$ all displayed approximants belong to the
+subspace and converge in norm to $u$. Applying this to the two parts
+of any $z$ with $|z|\le w$ gives the ideal property.
+\end{proof}
+
+\begin{lemma}[A coordinate band and the seminorm bounds]\label{a3:select}\lean{BL.A3.select}
+\uses{a3:sets}
+There exists $i<\kappa$ for which $V_i$ is a band,
+$\overline{A_i B_E}^{\,w^*}\subset V_i$, and for every $h\in H$,
+$M,a\ge0$, $e\in\{0,1\}$ and $z\in Z_i^e(h,M,a)$,
+\[
+ z\in V_i,\qquad p_h(B_i z)\le D a .
+\]
+\end{lemma}
+\begin{proof}
+\uses{a3:noLeak,a3:steps,a3:sum,a3:thin,a3:choices,a3:estimates,a3:stationary,core:dual}
+Discard the small exceptional set in Lemma~\ref{a3:noLeak}. Scaling
+gives the inclusion in $V_i$ for all parameters. The inclusion for
+$e=0$ implies invariance under all band projections. Hence $V_i$ is
+an ideal by Lemma~\ref{a3:steps}. To see order closedness, take a
+nonempty family of positives in $V_i$ with supremum $z$ in $Y^*$.
+Its finite joins lie in $V_i$ and have norms at most $\|z\|$.
+They increase to $z$ and converge weak-star to it, by the pointwise
+supremum property on $Y_+$ and linearity. They lie in $c A_i B_E$
+for $c=1+\|T^{-1}\|\|z\|$, by applying $B_i$. The inclusion for
+$W_i^1$ puts $z$ in $V_i$.
+
+Fix $e,h$, a positive integer $M$, a nonnegative rational $a$ and
+a positive rational $\eta$. Suppose $\kappa$ of the remaining indices
+admit $z_i\in Z_i^e(h,M,a)$ with $p_h(B_i z_i)>Da+\eta$.
+Thin to pairwise disjoint subspaces and take $n$ such indices
+forming an $h$-clique. As $z_i\in V_i$, the $i$-th coordinate of
+$T^{-1}\sum_j z_j$ is $B_i z_i$. The lower estimate on that clique,
+Lemma~\ref{a3:sum} with positive signs and the upper estimate give
+\[
+ n^{1/3}(Da+\eta)
+ \le D\left(n^{4/3}a^4+nM^4\right)^{1/4}.
+\]
+Taking fourth powers and dividing by $n^{4/3}$ gives
+$(Da+\eta)^4\le D^4(a^4+n^{-1/3}M^4)$ for every $n$, impossible.
+There are at most $\lambda$ parameter choices since $|H|\le\lambda$.
+Remove the union of these small sets. At a remaining index the desired
+inequality holds for integer $M$ and rational $a$ by letting $\eta$
+decrease to zero. For general $M,a$ enlarge $M$ to a positive integer
+and use rationals decreasing to $a$ from above. Monotonicity of the
+sets $Z_i^e$ justifies both enlargements.
+\end{proof}
+
+\subsection{Recovering the lattice order on one copy}
+
+\begin{definition}[The selected copy]\label{a3:copy}\lean{BL.A3.copy}
+\uses{a3:select}
+Fix $i$ as in Lemma~\ref{a3:select}, and write
+$V=V_i$, $A=A_i:E\to V$ and $R=A^{-1}=B_i|_V$. Give $V$ the
+order and norm inherited from $Y^*$.
+\end{definition}
+
+\begin{lemma}[The inverse preserves disjointness]\label{a3:disjoint}\lean{BL.A3.disjoint}
+\uses{a3:copy}
+For every band projection $P$ of $Y^*$ and $v\in V$,
+\[
+ |R P v|\le D|R v|.
+\]
+For $u,v\in V$ with $u\perp v$ one has $Ru\perp Rv$.
+\end{lemma}
+\begin{proof}
+\uses{a3:select,a3:stage,a3:modulus,core:band,core:unit}
+Apply the bound for $e=0$ to $x=Rv$, $M=\|x\|$ and $a=p_h(x)$.
+This puts $Pv$ in $V$ and gives $|RPv|(h)\le D|Rv|(h)$ for each
+$h\in H$. These tests determine the order. For $u\perp v$ take $P$
+onto the band of $|u|$. Then $P(u+tv)=u$ for every $t\in\R$ and
+\[
+ |Ru|\le D|Ru+tRv|\qquad(t\in\R).
+\]
+In the representation of the principal ideal of $|Ru|+|Rv|$, at every
+point where $Rv$ has nonzero value choose $t$ to make the value of
+$Ru+tRv$ zero. Thus $Ru$ vanishes there. The zero ideal case is
+immediate. The meet of the two moduli is therefore zero.
+\end{proof}
+
+\begin{lemma}[Removing the signs of the inverse]\label{a3:isom}\lean{BL.A3.isom}
+\uses{a3:copy}
+There is a surjective lattice isomorphism $U:E\to V$ satisfying
+$|RUx|=|x|$ for all $x\in E$. In particular $RU$ is a surjective
+linear isometry of $E$.
+\end{lemma}
+\begin{proof}
+\uses{a3:disjoint,a3:steps,core:lattice,core:dual}
+For $u,v\ge0$ in $V$ put $w=u+v$ and form
+$u_n=\sum_{k<n}(k/n)Q_k w$ by Lemma~\ref{a3:steps} in $Y^*$.
+The vectors $Q_k w$ are in the ideal $V$ and are mutually disjoint.
+Their images under $R$ in $E$ are therefore mutually disjoint. Hence
+\[
+ |Ru_n|+|R(w-u_n)|
+ =\sum_{k<n}\big(k/n+1-k/n\big)|RQ_kw|=|Rw|.
+\]
+As $\|u-u_n\|\le\|w\|/n$, continuity gives
+$|Ru|+|Rv|=|R(u+v)|$. Thus $u\mapsto |Ru|$ on $V_+$ is additive
+and positively homogeneous. It extends linearly by differences to
+$L:V\to E$, since equality of two differences is equality of the
+cross sums. For arbitrary $v\in V$ we have
+\[
+ |Lv|=\big||Rv^+|-|Rv^-|\big|=|Rv^+|+|Rv^-|=|Rv|=L|v|,
+\]
+using disjointness preservation by $R$. In particular $\|Lv\|=\|Rv\|$,
+so $L$ is bounded and bounded below. For $x\in E_+$ take $v$ with
+$Rv=x$. Then $L|v|=x$. Differences show that $L$ is onto, and its
+inverse $U$ is positive, bounded and preserves modulus by bijectivity.
+The identity $|RUx|=|LUx|=|x|$ proves the final assertion.
+\end{proof}
+
+\begin{definition}[A topology and a compact set]\label{a3:top}\lean{BL.A3.top}
+\uses{a3:isom,a3:atom}
+Fix $U$ as above and identify its values with elements of $Y^*$.
+Write $\tau$ for the topology on $E$ induced by $U$ from
+$\sigma(Y^*,Y)$. Thus $x\mapsto(Ux)(y)$ is continuous for every $y\in Y$,
+and these evaluations define $\tau$. Set $M_*=\|U^{-1}\|\|U\|$ and
+\[
+ \begin{aligned}
+ C&=\{x\in E: Ux\in \overline{U B_E}^{\,w^*},\ Ux\ge0\},\\
+ D_0&=\{0\}\cup\{x\in C:x\text{ is an atom of }E\}.
+ \end{aligned}
+\]
+\end{definition}
+
+\begin{lemma}[Bounded closures in the new topology]\label{a3:closure}\lean{BL.A3.closure}
+\uses{a3:top,a3:sets}
+The weak-star closure of $U B_E$ lies in $V$. The set $C$ is
+$\tau$-compact, convex and contained in $E_+\cap M_* B_E$, and
+contains the positive unit ball of $E$. For any $h\in H$, $M,a\ge0$,
+\[
+ \overline{K(h,M,a)}^{\,\tau}
+ \ \subset\ \{x\in E:p_h(x)\le Da\}.
+\]
+\end{lemma}
+\begin{proof}
+\uses{a3:isom,a3:select,a3:modulus}
+The map $RU$ preserves the norm and all $p_h$ and is onto. It thus
+permutes every $K(h,M,a)$ and $B_E$. As $U=A(RU)$, their images
+under $U$ and $A$ agree. The inclusion for the closure of the ball
+follows from Lemma~\ref{a3:select}. That closure is convex and compact,
+being weak-star closed in the compact ball $\|U\| B_{Y^*}$. Positivity
+is weak-star closed by its defining evaluations. Its intersection
+with that closure is $U C$ since the closure lies in $V$. The
+topological embedding $U$ therefore gives compactness of $C$.
+The norm bound follows by applying $U^{-1}$, and the order assertions
+by the lattice isomorphism. If $x\in\overline{K(h,M,a)}^{\,\tau}$ then
+$Ux\in Z_i^1(h,M,a)$. Lemma~\ref{a3:select} gives
+$p_h(x)=p_h(RUx)\le Da$. No continuity of $RU$ for either weak-star
+topology is used.
+\end{proof}
+
+\subsection{A compact set of atoms}
+
+\begin{lemma}[Atoms of a dual]\label{a3:dualAtom}\lean{BL.A3.dualAtom}
+\uses{a3:atom,core:dual}
+For a Banach lattice $Z$, a nonzero $a\in Z^*$ is an atom of $Z^*$
+if and only if $a$ is a scalar lattice homomorphism. Thus zero together
+with the positive atoms is a weak-star closed set in $Z^*$.
+\end{lemma}
+\begin{proof}
+\uses{core:lattice}
+A scalar lattice homomorphism is positive, and $0\le d\le a$ implies
+$|d(y)|\le a(|y|)=|a(y)|$ for all $y$. Thus $d$ vanishes on the kernel
+of $a$ and is a multiple of $a$, by choosing $y_0$ with $a(y_0)=1$
+and subtracting $a(y)y_0$ from $y$. Conversely fix a positive atom $a$.
+For $u\ge0$ define on $Z_+$
+\[
+ d(v)=\sup\{a(t):0\le t\le v,\ t\le c u\text{ for some }c\ge0\}.
+\]
+This is finite and positively homogeneous. Adding admissible vectors
+gives $d(v_1+v_2)\ge d(v_1)+d(v_2)$, by approximating each supremum.
+For the reverse inequality decompose $0\le t\le v_1+v_2$ as a sum
+of $t_j\in[0,v_j]$ with $t_j\le t$. Both inherit $t\le cu$.
+The additive extension by differences satisfies $|d(x)|\le a(|x|)$
+and belongs to $[0,a]$. It agrees with $a$ on $u$ and vanishes on
+every $v\ge0$ disjoint from $u$. If $a(u)>0$, atomicity forces $d=a$.
+Taking $u=y^+$ and $v=y^-$ shows that at least one of $a(y^+)$,
+$a(y^-)$ is zero, giving the modulus identity. These identities are
+weak-star closed for each fixed $y$, and they include the zero functional.
+\end{proof}
+
+\begin{lemma}[The coordinate adjoint]\label{a3:adjoint}\lean{BL.A3.adjoint}
+\uses{a3:top}
+The operator $J:Y\to E^*$ given by $(Jy)(x)=(Ux)(y)$ is a lattice
+homomorphism of norm $\|U\|$. Its adjoint $J^*:E^{**}\to Y^*$ is
+weak-star continuous, takes the canonical image of $x$ to $Ux$, and
+maps the positive unit ball of $E^{**}$ into $U C$.
+\end{lemma}
+\begin{proof}
+\uses{a3:finiteSep,a3:closure,core:dual}
+Linearity and boundedness follow by evaluation. Taking the supremum of
+$|(Ux)(y)|$ over both unit balls in either order gives the norm
+identity. For $x\ge0$ the interval $[-Ux,Ux]$ of $Y^*$ lies in $V$
+since $V$ is an ideal. The lattice isomorphism maps $[-x,x]$ onto
+that interval. Thus
+\[
+ |Jy|(x)=\sup_{|v|\le x}|(Uv)(y)|
+ =\sup_{|a|\le Ux}|a(y)|=(Ux)(|y|)=(J|y|)(x),
+\]
+where the penultimate equality is the canonical lattice embedding of
+$Y$ into $Y^{**}$. The formula $(J^*z)(y)=z(Jy)$ proves weak-star
+continuity and the assertion about the canonical image. For $z\ge0$,
+$\|z\|\le1$, we have $J^*z\ge0$ and for all $y$
+\[
+ (J^*z)(y)\le\|Jy\|=\sup_{x\in B_E}(Ux)(y).
+\]
+Lemma~\ref{a3:finiteSep} places $J^*z$ in the weak-star closure of the
+convex set $U B_E$, hence in $U C$ by Lemma~\ref{a3:closure}.
+\end{proof}
+
+\begin{lemma}[Extreme points and the convex hull of atoms]\label{a3:hull}\lean{BL.A3.hull}
+\uses{a3:top,a3:state}
+The set $D_0$ is $\tau$-compact, and the state $b$ belongs to
+$\overline{\operatorname{conv}}^{\,\tau}D_0$.
+\end{lemma}
+\begin{proof}
+\uses{a3:dualAtom,a3:adjoint,a3:closure,a3:modulus,core:dual}
+An element of $V_+\setminus\{0\}$ is an atom in $V$ exactly when it
+is one in $Y^*$, since its whole lower interval lies in $V$.
+Consequently $U D_0$ is the intersection of $U C$ with the weak-star
+closed set of scalar lattice homomorphisms on $Y$. This proves compactness.
+
+Let $\omega\in E^*$ be given by $\omega(x)=x(\one)$. The closed unit
+ball of $E^*$ equals $[-\omega,\omega]$. Indeed on positives
+$\omega(x)=\|x\|$, giving one inclusion, and the order bound implies
+$|f(x)|\le\omega(|x|)=\|x\|$, giving the other. Thus for $z\in E^{**}_+$
+one has $\|z\|=z(\omega)$. Let $B$ be the positive unit ball of $E^{**}$.
+Every nonzero extreme point $z$ of $B$ has norm one by scaling in both
+directions. If $0\le d\le z$ with $d,z-d$ both nonzero, their norms sum
+to one, so
+\[
+ z=\|d\|\,\frac d{\|d\|}
+    +\|z-d\|\,\frac{z-d}{\|z-d\|}
+\]
+forces both normalized terms to equal $z$. Hence $z$ is an atom.
+By Lemma~\ref{a3:dualAtom} each extreme point of $B$, including zero,
+is a scalar lattice homomorphism on $E^*$. Its composition with $J$ is
+a scalar lattice homomorphism on $Y$. By Lemma~\ref{a3:adjoint} every
+extreme point is therefore sent by $J^*$ into $U D_0$.
+
+The set $B$ is weak-star compact by Banach--Alaoglu and closedness of
+positivity, and convex. The weak-star topology is Hausdorff and locally
+convex by its defining evaluation seminorms. Apply the Krein--Milman
+theorem to $B$ and weak-star continuity of $J^*$ to the canonical image
+of $b$ in $B$. We obtain $Ub\in\overline{\operatorname{conv}}^{\,w^*}
+(U D_0)$. Pulling back the relative closure by $U$ gives the assertion.
+\end{proof}
+
+\begin{lemma}[Removing a neighborhood of zero]\label{a3:cutoff}\lean{BL.A3.cutoff}
+Let $Z$ be a real normed space, $R_0>0$, and $D'\subset R_0 B_{Z^*}$
+weak-star compact with $0\in D'$. If
+$w\in\overline{\operatorname{conv}}^{\,w^*}D'$, then for each $\eta>0$
+there are a weak-star compact $A'\subset D'\setminus\{0\}$ and
+$w'\in\overline{\operatorname{conv}}^{\,w^*}(A'\cup\{0\})$ with
+$\|w-w'\|\le R_0\eta$.
+\end{lemma}
+\begin{proof}
+\uses{a3:finiteSep}
+On the compact Hausdorff space $D'$ write $g_y(v)=v(y)$ for $y\in Z$.
+On the subspace of $C(D')$ of functions $g_y+c\one$ prescribe
+$\Phi(g_y+c\one)=w(y)+c$. For every such function its value prescribed
+by $\Phi$ lies between its minimum and maximum on $D'$, since this is
+true for every convex combination of evaluations and passes to weak-star
+limits. In particular a zero function gets value zero, so the prescription
+is well defined. It defines a norm-one linear functional taking $\one$
+to one. Extend by norm-preserving Hahn--Banach to $C(D')$. The extension
+is positive since $0\le f\le\one$ implies $\|\one-f\|\le1$ and hence
+$\Phi(f)\ge0$, with general $f\ge0$ obtained by scaling.
+
+Let $\mathcal F$ consist of continuous functions into $[0,1]$ vanishing
+on some neighborhood of zero in $D'$. The family contains zero and
+$\Phi$ is bounded above by one on it. Choose $f\in\mathcal F$ within
+$\eta$ of the supremum of $\Phi$ there. For every $h\in\mathcal F$
+we have $f+(\one-f)h\in\mathcal F$, so $\Phi((\one-f)h)\le\eta$.
+If $0\le g\le\one$ is continuous and $g(0)=0$, apply this to
+$h=(g-\delta\one)^+$ for $\delta>0$. It vanishes on the neighborhood
+$\{g<\delta\}$, and $\|h-g\|\le\delta$. Letting $\delta$ decrease to
+zero gives $\Phi((\one-f)g)\le\eta$.
+
+Let $A'$ be the closure in $D'$ of the nonzero set of $f$. It is
+compact and misses zero. Define $w'(y)=\Phi(fg_y)$. This is linear,
+bounded by $R_0\|y\|$, and at most
+$\sup_{v\in A'\cup\{0\}}v(y)$, since $fg_y$ is pointwise at most this
+nonnegative supremum. Lemma~\ref{a3:finiteSep} gives the required hull
+membership. For $y\in B_Z$ apply the previous estimate to
+$g=|g_y|/R_0$. Positivity gives
+\[
+ |w(y)-w'(y)|=|\Phi((\one-f)g_y)|
+ \le\Phi((\one-f)|g_y|)\le R_0\eta .
+\]
+This construction uses only continuous evaluations from the specified
+predual.
+\end{proof}
+
+\begin{corollary}[Approximation away from zero]\label{a3:away}\lean{BL.A3.away}
+\uses{a3:top,a3:state}
+There are a $\tau$-compact $A_0\subset D_0\setminus\{0\}$ and
+$a\in\overline{\operatorname{conv}}^{\,\tau}(A_0\cup\{0\})$ with
+$\|b-a\|<1/2$.
+\end{corollary}
+\begin{proof}
+\uses{a3:cutoff,a3:closure,a3:hull}
+Take $D'=U D_0$, $w=Ub$, $R_0=\|U\|$ and $\eta=1/(4M_*)$ in
+Lemma~\ref{a3:cutoff}. The weak-star compact convex set $U C$ contains
+the entire closed convex hull of $D'$, so $w'\in V$. Set
+$A_0=U^{-1}A'$ and $a=U^{-1}w'$. The relative topology gives the
+required compactness and hull membership. The norm error is bounded
+by $\|U^{-1}\|\|U\|\eta=1/4$.
+\end{proof}
+
+\subsection{The missing integer}
+
+\begin{lemma}[Continuity of the integer labels]\label{a3:symbols}\lean{BL.A3.symbols}
+\uses{a3:top,a3:labels}
+Each $x\in D_0\setminus\{0\}$ is uniquely $t\delta_s$ with
+$0<t\le M_*$. For each $i\in I$ the map on this punctured set sending
+$x$ to $s_i$ for an integer and to a single symbol $\diamond$ for a bit
+sequence is continuous from $\tau$ to the discrete space
+$\N_+\sqcup\{\diamond\}$.
+\end{lemma}
+\begin{proof}
+\uses{a3:closure,a3:modulus,a3:stage}
+The representation follows by dividing the atom by its norm, and the
+bound follows from $D_0\subset C$. If $s_i=k$ is an integer, take
+$h=e_{ik}$. Then $p_h(x)=t$ and $p_h$ vanishes on all points with
+a different symbol. These points lie in $K(h,M_*,0)$, so their
+$\tau$-closure misses $x$ by Lemma~\ref{a3:closure}. If $s_i$ is a
+bit sequence, choose $m$ with $DM_*2^{-m}<t$ and take $h$ to be the
+grid indicator of its length $m$ prefix at $i$. It equals one at $s$,
+zero at integers at most $m$ and $2^{-m}$ at every larger integer in
+that coordinate. Thus all points with an integer symbol belong to
+$K(h,M_*,M_*2^{-m})$ whereas $p_h(x)=t$. Their $\tau$-closure again
+misses $x$. This gives a relative neighborhood with constant symbol
+at every point.
+\end{proof}
+
+\begin{lemma}[Contradiction on the selected copy]\label{a3:impossible}\lean{BL.A3.impossible}
+\uses{a3:transport}
+For the array space $X$, no real Banach lattice $Y$ admits a Banach
+space isomorphism $T:X\to Y^*$.
+\end{lemma}
+\begin{proof}
+\uses{a3:away,a3:symbols,a3:state,a3:closure,a3:modulus}
+Choose $A_0,a$ from Corollary~\ref{a3:away}. At each $i\in I$ only
+finitely many integers occur on $A_0$, because its image in the discrete
+symbol space is compact and thus has a finite subcover by singletons.
+Choose a missing positive integer at each coordinate. Since $I$ is
+uncountable and there are countably many choices of integer, one integer
+$k$ is missing at infinitely many distinct coordinates $i_1,i_2,\ldots$.
+For each $l\ge1$ use $h_l$ of Lemma~\ref{a3:state} for these coordinates.
+It vanishes at every label represented on $A_0$. Hence $p_{h_l}$ is zero
+on $A_0\cup\{0\}$, and on its convex hull by subadditivity and homogeneity.
+The hull has norm bound $M_*$. Applying Lemma~\ref{a3:closure} with
+threshold zero proves $p_{h_l}(a)=0$. In particular $a(h_l)=0$, since
+$|a(h_l)|\le |a|(h_l)$ by positivity of $h_l$. Thus
+\[
+ 1-(1-2^{-k})^l=b(h_l)=(b-a)(h_l)
+ \le\|b-a\|\,\|h_l\|\le\|b-a\|<1/2 .
+\]
+The left side tends to one as $l$ tends to infinity. This is the desired
+contradiction. The argument never assumes weak-star continuity of $h_l$
+for the topology transported from $Y^*$.
+\end{proof}
+
+\begin{theorem}[A dual Banach space with no lattice predual up to isomorphism]\label{a3:main}\lean{BL.A3.main}\leanok
+\uses{core:spaces}
+There exist a nonseparable real Banach lattice $X$ and a real Banach
+space $G$ with a surjective linear isometry $X\to G^*$ such that,
+for every real Banach lattice $Y$, there is no bounded linear bijection
+$X\to Y^*$ with bounded inverse.
+\end{theorem}
+\begin{proof}\leanok
+\uses{a3:complete,a3:predual,a3:impossible}
+Use the space of colored arrays in Definition~\ref{a3:array}. It is
+a nonseparable Banach lattice by Lemma~\ref{a3:complete}. The space $G$
+in Lemma~\ref{a3:predual} is complete as a closed subspace of the
+continuous dual and realizes the required isometry. Any proposed
+Banach space isomorphism onto a lattice dual gives exactly the data
+excluded by Lemma~\ref{a3:impossible}.
+\end{proof}
