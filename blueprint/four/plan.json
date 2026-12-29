@@ -6,8 +6,8 @@
       "title": "The Riesz–Kantorovich formula",
       "target": "rk:main",
       "paper_start": 125,
-      "statement": "BL.Statements.rk",
-      "theorem": "BL.Showcase.rk",
+      "statement": "BL.Statements.riesz_kantorovich_fails_in_regular_operator_lattice",
+      "theorem": "BL.Showcase.riesz_kantorovich_fails_in_regular_operator_lattice",
       "status": "verified",
       "interface": "blueprint/four/RK.md",
       "anchors": "blueprint/four/RK.json"
@@ -16,8 +16,8 @@
       "title": "Uniformity of Calderón couples",
       "target": "cm:main",
       "paper_start": 913,
-      "statement": "BL.Statements.cm",
-      "theorem": "BL.Showcase.cm",
+      "statement": "BL.Statements.nonuniform_calderon_couple_of_AM_spaces",
+      "theorem": "BL.Showcase.nonuniform_calderon_couple_of_AM_spaces",
       "status": "verified",
       "interface": "blueprint/four/CM.md",
       "anchors": "blueprint/four/CM.json"
@@ -26,8 +26,8 @@
       "title": "Projections from the bidual",
       "target": "fx:main",
       "paper_start": 1597,
-      "statement": "BL.Statements.fx",
-      "theorem": "BL.Showcase.fx",
+      "statement": "BL.Statements.levi_fatou_lattice_uncomplemented_in_its_bidual",
+      "theorem": "BL.Showcase.levi_fatou_lattice_uncomplemented_in_its_bidual",
       "status": "verified",
       "interface": "blueprint/four/FX.md",
       "anchors": "blueprint/four/FX.json"
@@ -36,8 +36,8 @@
       "title": "Weakly Fatou norms on C[0,1]",
       "target": "ab:main",
       "paper_start": 2125,
-      "statement": "BL.Statements.ab",
-      "theorem": "BL.Showcase.ab",
+      "statement": "BL.Statements.prescribed_weak_fatou_constant_without_fatou_renorming",
+      "theorem": "BL.Showcase.prescribed_weak_fatou_constant_without_fatou_renorming",
       "status": "verified",
       "interface": "blueprint/four/AB.md",
       "anchors": "blueprint/four/AB.json"

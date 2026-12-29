@@ -16,7 +16,7 @@ import Lean_Code.Free.Statements
 # Problems in Banach lattice theory · formal statements
 
 Numbering follows `Results/results.pdf`. The proofs are in `Showcase_WithProofs.lean`.
-The blue names in the PDF link to the propositions in `BL.Statements` below.
+The PDF links to each statement here and its matching theorem in `BL.Showcase`.
 
 All scalars are real. A Banach lattice uses the norm and order on the same
 carrier. The compatibility hypotheses are `IsOrderedAddMonoid`,
@@ -30,7 +30,7 @@ namespace BL.Statements
 /-- Theorem 1.1 (Q1). Use N = n+1. Every block has a controlled factorization through a
 real Banach lattice. The lower bound on the cost through any AM-space grows
 as √N. The c₀ sum consequently excludes every AM-space factorization. -/
-def q1.{v} : Prop :=
+def unbounded_AM_factorization_cost.{v} : Prop :=
   ∃ (E : ℕ → Type) (_ : ∀ n, NormedAddCommGroup (E n))
     (_ : ∀ n, NormedSpace ℝ (E n)) (_ : ∀ n, CompleteSpace (E n)),
     (∀ n, Q1.LocalCubes (E n) ∧ Q1.Factors (E n) ∧ Q1.CostLower.{v} (E n) (n+1)) ∧
@@ -38,7 +38,7 @@ def q1.{v} : Prop :=
 
 /-- Theorem 1.2 (Q5). The ambient compact space is part of the construction. The excluded
 compact spaces can have arbitrary weight and live in any universe. -/
-def q5.{w} : Prop :=
+def complemented_AM_space_not_isomorphic_to_any_CK.{w} : Prop :=
     ∃ (X : Type) (_ : NormedAddCommGroup X) (_ : NormedSpace ℝ X) (_ : CompleteSpace X)
       (_ : Lattice X) (_ : IsOrderedAddMonoid X) (_ : PosSMulMono ℝ X) (_ : HasSolidNorm X),
       IsAMSpace X ∧
@@ -49,7 +49,7 @@ def q5.{w} : Prop :=
 
 /-- Theorem 1.3 (Q7). The separable Banach lattice C[0,1] has MAP and admits no complemented
 embedding into any Dedekind σ-complete real Banach lattice. -/
-def q7.{v} : Prop :=
+def C01_not_complemented_in_sigma_complete_lattices.{v} : Prop :=
   TopologicalSpace.SeparableSpace C(Set.Icc (0 : ℝ) 1, ℝ) ∧
   HasMetricApproximationProperty C(Set.Icc (0 : ℝ) 1, ℝ) ∧
   ∀ (X : Type v) [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
@@ -58,7 +58,7 @@ def q7.{v} : Prop :=
 
 /-- Theorem 1.4 (Q8). A reflexive function lattice on the unit interval with no
 complemented closed span of an infinite disjoint sequence. -/
-def q8 : Prop :=
+def reflexive_lattice_without_complemented_disjoint_spans : Prop :=
   ∃ (X : Type) (_ : NormedAddCommGroup X) (_ : NormedSpace ℝ X) (_ : CompleteSpace X)
     (_ : Lattice X) (_ : IsOrderedAddMonoid X) (_ : PosSMulMono ℝ X) (_ : HasSolidNorm X),
     Q8.FunctionLattice X ∧ TopologicalSpace.SeparableSpace X ∧
@@ -66,7 +66,7 @@ def q8 : Prop :=
 
 /-- Theorem 1.5 (Q3). For the Q8 witness every isomorphic Banach lattice is
 atomless, and finite positive codimension excludes every lattice model. -/
-def q3.{v} : Prop :=
+def lattice_with_no_hyperplane_isomorphic_to_a_lattice.{v} : Prop :=
   ∃ (X : Type) (_ : NormedAddCommGroup X) (_ : NormedSpace ℝ X) (_ : CompleteSpace X)
     (_ : Lattice X) (_ : IsOrderedAddMonoid X) (_ : PosSMulMono ℝ X) (_ : HasSolidNorm X),
     Q8.FunctionLattice X ∧ TopologicalSpace.SeparableSpace X ∧
@@ -75,7 +75,7 @@ def q3.{v} : Prop :=
 
 /-- Theorem 1.6 (Q6). The ambient basis has unconditional constant one. In the
 complemented subspace even unique unconditional expansions are impossible. -/
-def q6.{v} : Prop :=
+def complemented_subspace_without_unconditional_basis.{v} : Prop :=
   ∃ (X : Type) (_ : NormedAddCommGroup X) (_ : NormedSpace ℝ X) (_ : CompleteSpace X)
     (_ : Lattice X) (_ : IsOrderedAddMonoid X) (_ : PosSMulMono ℝ X) (_ : HasSolidNorm X),
     Q8.FunctionLattice X ∧ TopologicalSpace.SeparableSpace X ∧
@@ -87,7 +87,7 @@ def q6.{v} : Prop :=
 tending to one. An isometry onto a contractively projected range is impossible.
 The set of norms of bounded linear left inverses of the canonical map into the
 free lattice is nonempty and has unattained infimum one. -/
-def r7.{v} : Prop :=
+def free_lattice_left_inverse_infimum_not_attained.{v} : Prop :=
   ∃ (E : Type) (_ : NormedAddCommGroup E) (_ : NormedSpace ℝ E) (_ : CompleteSpace E),
     TopologicalSpace.SeparableSpace E ∧ R7.Almost E ∧
     (∀ (Y : Type v) [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
@@ -99,7 +99,7 @@ def r7.{v} : Prop :=
 /-- Theorem 1.8 (F1). The witness comes before the exponent. The ordinary free lattice and
 the free lattices for the entire closed range [1,∞] are WCG as Banach spaces.
 The block decomposition uses the Hilbert space ℓ²(ℕ) at every branch. -/
-def f1 : Prop :=
+def non_WCG_space_with_WCG_free_lattices : Prop :=
   ∃ (E : Type) (_ : NormedAddCommGroup E) (_ : NormedSpace ℝ E) (_ : CompleteSpace E),
     ¬ F1.WCG E ∧ F1.HilbertBlocks E ∧ F1.WCG (F1.Free.{0,0} E) ∧
     ∀ p : ℝ≥0∞, ∀ [Fact (1 ≤ p)], F1.WCG (F1.FreeP p E) ∧ F1.LWCG (F1.FreeP p E)
@@ -108,7 +108,7 @@ def f1 : Prop :=
 countable supports, and the separable range criterion. In the converse it
 suffices to test measures on carriers of the input universe. Necessity allows
 any carrier universe, even for the common witness property. -/
-def f8.{u,v} : Prop :=
+def free_lattice_WLD_iff_WLD_and_separable_L1_ranges.{u,v} : Prop :=
   ∀ (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E],
     (F8.WLD (F1.Free.{u,u} E) ↔ F8.WLDAndSeparable.{u,u} E) ∧
     (F8.WLDAndSeparable.{u,u} E ↔ F8.CommonSupport.{u,u} E) ∧
@@ -117,7 +117,7 @@ def f8.{u,v} : Prop :=
 
 /-- Theorem 1.10 (A1). A fixed positive compact test set excludes even positive compact
 approximants with no common operator norm bound. -/
-def a1 : Prop :=
+def metric_approximation_without_positive_approximation : Prop :=
   ∀ p : ℝ, 2 < p →
     ∃ (X : Type) (_ : NormedAddCommGroup X) (_ : NormedSpace ℝ X) (_ : CompleteSpace X)
       (_ : Lattice X) (_ : IsOrderedAddMonoid X) (_ : PosSMulMono ℝ X) (_ : HasSolidNorm X),
@@ -127,7 +127,7 @@ def a1 : Prop :=
 
 /-- Corollary 1.11 (A2). The same space has all the properties in A1.
 Every nuclear expansion yields trace -1. -/
-def a2 : Prop :=
+def positive_nuclear_operator_with_trace_neg_one : Prop :=
   ∀ p : ℝ, 2 < p →
     ∃ (X : Type) (_ : NormedAddCommGroup X) (_ : NormedSpace ℝ X) (_ : CompleteSpace X)
       (_ : Lattice X) (_ : IsOrderedAddMonoid X) (_ : PosSMulMono ℝ X) (_ : HasSolidNorm X),
@@ -138,7 +138,7 @@ def a2 : Prop :=
 
 /-- Theorem 1.12 (A3). This nonseparable lattice admits an isometric Banach-space predual.
 No Banach lattice has an isomorphic dual, in any universe. -/
-def a3.{v} : Prop :=
+def dual_space_not_isomorphic_to_any_lattice_dual.{v} : Prop :=
   ∃ (X : Type) (_ : NormedAddCommGroup X) (_ : NormedSpace ℝ X) (_ : CompleteSpace X)
     (_ : Lattice X) (_ : IsOrderedAddMonoid X) (_ : PosSMulMono ℝ X) (_ : HasSolidNorm X)
     (G : Type) (_ : NormedAddCommGroup G) (_ : NormedSpace ℝ G) (_ : CompleteSpace G),
@@ -152,7 +152,7 @@ open Filter Topology Set
 /-- Theorem 1.13 (RK). The entire regular operator space is a vector lattice.
 Two disjoint contractive lattice homomorphisms agree on a nonzero order
 interval, witnessing failure of the Riesz–Kantorovich formula. -/
-def rk : Prop :=
+def riesz_kantorovich_fails_in_regular_operator_lattice : Prop :=
   ∃ (E : Type) (_ : NormedAddCommGroup E) (_ : NormedSpace ℝ E) (_ : CompleteSpace E)
     (_ : Lattice E) (_ : IsOrderedAddMonoid E) (_ : PosSMulMono ℝ E) (_ : HasSolidNorm E)
     (F : Type) (_ : NormedAddCommGroup F) (_ : NormedSpace ℝ F) (_ : CompleteSpace F)
@@ -185,7 +185,7 @@ def rk : Prop :=
 
 /-- Theorem 1.14 (CM). A nested Calderón couple of AM-spaces with no uniform
 bound for realizing operators, even on pairs with equal K-functionals. -/
-def cm : Prop :=
+def nonuniform_calderon_couple_of_AM_spaces : Prop :=
   ∃ (X : Type) (_ : NormedAddCommGroup X) (_ : NormedSpace ℝ X) (_ : CompleteSpace X)
     (_ : Lattice X) (_ : IsOrderedAddMonoid X) (_ : PosSMulMono ℝ X) (_ : HasSolidNorm X)
     (Y : Type) (_ : NormedAddCommGroup Y) (_ : NormedSpace ℝ Y) (_ : CompleteSpace Y)
@@ -206,7 +206,7 @@ def cm : Prop :=
 /-- Theorem 1.15 (FX). A Dedekind complete Levi lattice with a weak unit
 and a Fatou norm is uncomplemented in its bidual. The same witness
 excludes complementation in any dual, in an arbitrary universe. -/
-def fx.{v} : Prop :=
+def levi_fatou_lattice_uncomplemented_in_its_bidual.{v} : Prop :=
   ∃ (E : Type) (_ : NormedAddCommGroup E) (_ : NormedSpace ℝ E) (_ : CompleteSpace E)
     (_ : Lattice E) (_ : IsOrderedAddMonoid E) (_ : PosSMulMono ℝ E) (_ : HasSolidNorm E),
     let PosDir := fun A : Set E =>
@@ -223,7 +223,7 @@ def fx.{v} : Prop :=
 /-- Theorem 1.16 (AB). An incomplete lattice norm on C[0,1] with prescribed
 optimal weak Fatou constant. Its greatest Fatou minorant also dominates
 every sequentially Fatou lattice norm lying below the constructed norm. -/
-def ab : Prop :=
+def prescribed_weak_fatou_constant_without_fatou_renorming : Prop :=
   ∀ L : ℝ, 1 < L →
     let X := Set.Icc (0 : ℝ) 1
     let E := C(X, ℝ)
@@ -253,5 +253,23 @@ def ab : Prop :=
         0 < a ∧ 0 < b ∧ ∀ f, a * p f ≤ r f ∧ r f ≤ b * p f) ∧
       ∀ n : ℕ, 1 ≤ n → ∃ f : E, 0 ≤ f ∧ f ≤ 1 ∧
         (∀ x ∉ I n, f x = 0) ∧ p f = 1 ∧ q f = (L⁻¹)^n
+
+/- Compatibility with the original problem codes. -/
+alias q1 := unbounded_AM_factorization_cost
+alias q5 := complemented_AM_space_not_isomorphic_to_any_CK
+alias q7 := C01_not_complemented_in_sigma_complete_lattices
+alias q8 := reflexive_lattice_without_complemented_disjoint_spans
+alias q3 := lattice_with_no_hyperplane_isomorphic_to_a_lattice
+alias q6 := complemented_subspace_without_unconditional_basis
+alias r7 := free_lattice_left_inverse_infimum_not_attained
+alias f1 := non_WCG_space_with_WCG_free_lattices
+alias f8 := free_lattice_WLD_iff_WLD_and_separable_L1_ranges
+alias a1 := metric_approximation_without_positive_approximation
+alias a2 := positive_nuclear_operator_with_trace_neg_one
+alias a3 := dual_space_not_isomorphic_to_any_lattice_dual
+alias rk := riesz_kantorovich_fails_in_regular_operator_lattice
+alias cm := nonuniform_calderon_couple_of_AM_spaces
+alias fx := levi_fatou_lattice_uncomplemented_in_its_bidual
+alias ab := prescribed_weak_fatou_constant_without_fatou_renorming
 
 end BL.Statements

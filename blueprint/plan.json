@@ -5,74 +5,74 @@
     "Q1": {
       "paper_start": 198,
       "target": "q1:main",
-      "statement": "BL.Statements.q1",
-      "theorem": "BL.Showcase.q1"
+      "statement": "BL.Statements.unbounded_AM_factorization_cost",
+      "theorem": "BL.Showcase.unbounded_AM_factorization_cost"
     },
     "Q5": {
       "paper_start": 369,
       "target": "q5:main",
-      "statement": "BL.Statements.q5",
-      "theorem": "BL.Showcase.q5"
+      "statement": "BL.Statements.complemented_AM_space_not_isomorphic_to_any_CK",
+      "theorem": "BL.Showcase.complemented_AM_space_not_isomorphic_to_any_CK"
     },
     "Q7": {
       "paper_start": 451,
       "target": "q7:main",
-      "statement": "BL.Statements.q7",
-      "theorem": "BL.Showcase.q7"
+      "statement": "BL.Statements.C01_not_complemented_in_sigma_complete_lattices",
+      "theorem": "BL.Showcase.C01_not_complemented_in_sigma_complete_lattices"
     },
     "Q8": {
       "paper_start": 484,
       "target": "q8:main",
-      "statement": "BL.Statements.q8",
-      "theorem": "BL.Showcase.q8"
+      "statement": "BL.Statements.reflexive_lattice_without_complemented_disjoint_spans",
+      "theorem": "BL.Showcase.reflexive_lattice_without_complemented_disjoint_spans"
     },
     "Q3": {
       "paper_start": 653,
       "target": "q3:main",
-      "statement": "BL.Statements.q3",
-      "theorem": "BL.Showcase.q3"
+      "statement": "BL.Statements.lattice_with_no_hyperplane_isomorphic_to_a_lattice",
+      "theorem": "BL.Showcase.lattice_with_no_hyperplane_isomorphic_to_a_lattice"
     },
     "Q6": {
       "paper_start": 864,
       "target": "q6:main",
-      "statement": "BL.Statements.q6",
-      "theorem": "BL.Showcase.q6"
+      "statement": "BL.Statements.complemented_subspace_without_unconditional_basis",
+      "theorem": "BL.Showcase.complemented_subspace_without_unconditional_basis"
     },
     "R7": {
       "paper_start": 1001,
       "target": "r7:main",
-      "statement": "BL.Statements.r7",
-      "theorem": "BL.Showcase.r7"
+      "statement": "BL.Statements.free_lattice_left_inverse_infimum_not_attained",
+      "theorem": "BL.Showcase.free_lattice_left_inverse_infimum_not_attained"
     },
     "F1": {
       "paper_start": 1151,
       "target": "f1:main",
-      "statement": "BL.Statements.f1",
-      "theorem": "BL.Showcase.f1"
+      "statement": "BL.Statements.non_WCG_space_with_WCG_free_lattices",
+      "theorem": "BL.Showcase.non_WCG_space_with_WCG_free_lattices"
     },
     "F8": {
       "paper_start": 1336,
       "target": "f8:main",
-      "statement": "BL.Statements.f8",
-      "theorem": "BL.Showcase.f8"
+      "statement": "BL.Statements.free_lattice_WLD_iff_WLD_and_separable_L1_ranges",
+      "theorem": "BL.Showcase.free_lattice_WLD_iff_WLD_and_separable_L1_ranges"
     },
     "A1": {
       "paper_start": 1416,
       "target": "a1:main",
-      "statement": "BL.Statements.a1",
-      "theorem": "BL.Showcase.a1"
+      "statement": "BL.Statements.metric_approximation_without_positive_approximation",
+      "theorem": "BL.Showcase.metric_approximation_without_positive_approximation"
     },
     "A2": {
       "paper_start": 1815,
       "target": "a2:main",
-      "statement": "BL.Statements.a2",
-      "theorem": "BL.Showcase.a2"
+      "statement": "BL.Statements.positive_nuclear_operator_with_trace_neg_one",
+      "theorem": "BL.Showcase.positive_nuclear_operator_with_trace_neg_one"
     },
     "A3": {
       "paper_start": 1854,
       "target": "a3:main",
-      "statement": "BL.Statements.a3",
-      "theorem": "BL.Showcase.a3"
+      "statement": "BL.Statements.dual_space_not_isomorphic_to_any_lattice_dual",
+      "theorem": "BL.Showcase.dual_space_not_isomorphic_to_any_lattice_dual"
     }
   },
   "nodes": {

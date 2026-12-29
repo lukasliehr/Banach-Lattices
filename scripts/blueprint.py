@@ -61,13 +61,26 @@ def check_line(path, line, kind, name):
             f"Expected {kind} {name} at {path}:{line}")
 
 
+def public_names(goals):
+    """Keep the original problem codes independent of the public Lean identifiers."""
+    names = {}
+    for code, goal in goals.items():
+        name = goal["statement"].removeprefix("BL.Statements.")
+        require(re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_]*", name) and
+                goal["theorem"] == "BL.Showcase." + name, f"Invalid showcase names for {code}")
+        require(name not in names.values(), f"Duplicate Lean identifier {name}")
+        names[code] = name
+    return names
+
+
 def check_article():
     source = (ROOT / "Results/results.tex").read_text()
-    links = re.findall(r"\\lean\{(\d+)\}\{([a-z]+\d*)\}\{(\d+)\}", source)
-    codes = [k.lower() for kind in (False, True) for k in inventory(kind)[0]["targets"]]
-    require([name for _, name, _ in links] == codes, "Article and public results differ")
+    goals = {k: v for kind in (False, True) for k, v in inventory(kind)[0]["targets"].items()}
+    names = public_names(goals)
+    links = re.findall(r"\\lean\{(\d+)\}\{(\w+)\}\{(\d+)\}", source)
+    require([name for _, name, _ in links] == list(names.values()), "Article and public results differ")
     labels = re.findall(r"\\label\{(?:thm|cor):([a-z]+\d*)\}", source)
-    require(labels == codes, "Missing or out-of-order theorem label")
+    require(labels == [k.lower() for k in goals], "Missing or out-of-order theorem label")
     for statement, name, proof in links:
         check_line("Showcase.lean", int(statement), "def", name)
         check_line("Showcase_WithProofs.lean", int(proof), "theorem", name)

@@ -20,18 +20,18 @@
 \newcommand{\lr}{\mathcal L^r}
 \newcommand{\one}{\mathbf 1}
 
-% Expands to two live links. Arguments are statement line, short name, proof line.
+% Expands to two live links. Arguments are statement line, Lean name, proof line.
 \newcommand{\repo}{https://github.com/lukasliehr/Banach-Lattices/blob/main}
 \newcommand{\lean}[3]{%
-  \mbox{\normalfont\small[%
-    \href{\repo/Showcase.lean\#L#1}{\textcolor{blue}{\texttt{#2} L#1}}%
+  \mbox{\normalfont\footnotesize[%
+    \href{\repo/Showcase.lean\#L#1}{\textcolor{blue}{\texttt{\detokenize{#2}} L#1}}%
     \,\textperiodcentered\,
     \href{\repo/Showcase\string_WithProofs.lean\#L#3}{\textcolor{blue}{proof L#3}}]}}
 \newcommand{\support}[3]{%
   \href{\repo/Lean\string_Code/#1.lean\#L#2}{\textcolor{blue}{#3}}}
 
 \newtheoremstyle{result}{8pt plus 2pt}{8pt plus 2pt}{\itshape}{}%
-  {\bfseries}{.}{.45em}{\thmname{#1}\thmnumber{ #2}\thmnote{ #3}}
+  {\bfseries}{.}{\newline}{\thmname{#1}\thmnumber{ #2}\thmnote{ #3}}
 \theoremstyle{result}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{corollary}[theorem]{Corollary}
@@ -42,10 +42,10 @@
   {Problems in Banach lattice theory\\ Formalized results}
 
 \begin{abstract}
-Each of the sixteen results links to its statement in \texttt{Showcase.lean}
-and its proof in \texttt{Showcase\_WithProofs.lean}. For instance,
-\texttt{q1} denotes \texttt{BL.Statements.q1} and \texttt{BL.Showcase.q1},
-respectively. L gives the line number.
+The sixteen results below have matching names in
+\texttt{BL.Statements} and \texttt{BL.Showcase}. The blue links give
+the corresponding lines in \texttt{Showcase.lean} and
+\texttt{Showcase\_WithProofs.lean}, respectively.
 \end{abstract}
 
 \maketitle
@@ -75,7 +75,7 @@ Here $\ell_\infty^m$ is $\R^m$ with the maximum norm.
 The $c_0$-sum of $(E_N)$ consists of sequences $x_N\in E_N$ with
 $\|x_N\|\to0$, normed by $\sup_N\|x_N\|$.
 
-\begin{theorem}[\lean{33}{q1}{9}]\label{thm:q1}
+\begin{theorem}[\lean{33}{unbounded_AM_factorization_cost}{14}]\label{thm:q1}
 There are $\mathcal L_{\infty,2}$-spaces $(E_N)_{N\ge1}$ such that
 $\id_{E_N}$ factors through a Banach lattice with $\|T\|\le\sqrt2$
 and $\|R\|\le1$. Every factorization through an AM-space satisfies
@@ -90,7 +90,7 @@ in any AM-space.
 For compact Hausdorff $K$, $C(K)$ carries pointwise order and the
 supremum norm on continuous real functions.
 
-\begin{theorem}[\lean{41}{q5}{12}]\label{thm:q5}
+\begin{theorem}[\lean{41}{complemented_AM_space_not_isomorphic_to_any_CK}{18}]\label{thm:q5}
 There are an AM-space $X$ and a compact Hausdorff space $K$ such that
 $X$ is complemented in $C(K)$ and $X$ is not isomorphic to $C(L)$ for
 any compact Hausdorff space $L$.
@@ -102,7 +102,7 @@ bounded above has a supremum. The \emph{metric approximation property}
 means that the identity can be approximated uniformly on each compact
 set by finite-rank contractions.
 
-\begin{theorem}[\lean{52}{q7}{15}]\label{thm:q7}
+\begin{theorem}[\lean{52}{C01_not_complemented_in_sigma_complete_lattices}{23}]\label{thm:q7}
 The Banach lattice $C[0,1]$ is separable and has the metric approximation
 property. No Dedekind $\sigma$-complete Banach lattice contains a
 complemented copy of $C[0,1]$.
@@ -128,14 +128,14 @@ without atoms is \emph{atomless}. Write $\clspan D$ for the norm-closed
 linear span of $D$. A Banach space is \emph{reflexive} when its canonical
 map to the bidual is onto.
 
-\begin{theorem}[\lean{61}{q8}{19}]\label{thm:q8}
+\begin{theorem}[\lean{61}{reflexive_lattice_without_complemented_disjoint_spans}{29}]\label{thm:q8}
 There exists a separable infinite-dimensional reflexive Banach function
 lattice $X$ on $[0,1]$ such that for every sequence $(x_j)_{j=1}^\infty$
 of pairwise disjoint nonzero vectors in $X$, the closed subspace
 $\clspan\{x_j:j\ge1\}$ is not complemented in $X$.
 \end{theorem}
 
-\begin{theorem}[\lean{69}{q3}{22}]\label{thm:q3}
+\begin{theorem}[\lean{69}{lattice_with_no_hyperplane_isomorphic_to_a_lattice}{34}]\label{thm:q3}
 The space $X$ in Theorem~\ref{thm:q8} can be chosen so that every Banach
 lattice isomorphic to $X$ is atomless. For every closed subspace $Y$ of
 $X$ with $0<\dim(X/Y)<\infty$, the space $Y$ is not isomorphic to any
@@ -151,7 +151,7 @@ if for every finite $F\subset I$ and $|s_i|\le1$,
   \left\|\sum_{i\in F}s_i a_i u_i\right\|\le\|y\|.
 \]
 
-\begin{theorem}[\lean{78}{q6}{25}]\label{thm:q6}
+\begin{theorem}[\lean{78}{complemented_subspace_without_unconditional_basis}{39}]\label{thm:q6}
 There is a separable infinite-dimensional reflexive function lattice
 $Z$ on $[0,1]$ with the disjoint sequence property of
 Theorem~\ref{thm:q8}. It is isomorphic to a complemented subspace of
@@ -186,7 +186,7 @@ free AM-space, respectively.
 \subsection*{An unattained infimum}
 The distortion of an isomorphism $T$ is $\|T\|\|T^{-1}\|$.
 
-\begin{theorem}[\lean{90}{r7}{28}]\label{thm:r7}
+\begin{theorem}[\lean{90}{free_lattice_left_inverse_infimum_not_attained}{44}]\label{thm:r7}
 There exists a separable Banach space $E$ such that for every $\eps>0$
 there is an isomorphism of $E$ onto a Banach lattice with distortion at
 most $1+\eps$. No linear isometry identifies $E$ with the range of a
@@ -213,7 +213,7 @@ uniquely as an unconditionally convergent sum
 The blocks are \emph{uniformly Hilbertian} if they are isomorphic to
 Hilbert spaces by isomorphisms of uniformly bounded distortion.
 
-\begin{theorem}[\lean{102}{f1}{31}]\label{thm:f1}
+\begin{theorem}[\lean{102}{non_WCG_space_with_WCG_free_lattices}{49}]\label{thm:f1}
 There exists a Banach space $E$ which fails WCG and has an
 unconditional decomposition into uniformly Hilbertian separable
 blocks. The blocks may be indexed by $\N^\N$ and chosen isomorphic to
@@ -227,7 +227,7 @@ A Banach space $E$ is \emph{weakly Lindel\"of determined} (WLD) if
 there is a bounded set $D\subset E$ with $\clspan D=E$ such that
 $\{x\in D:f(x)\ne0\}$ is countable for every $f\in E^*$.
 
-\begin{theorem}[\lean{111}{f8}{34}]\label{thm:f8}
+\begin{theorem}[\lean{111}{free_lattice_WLD_iff_WLD_and_separable_L1_ranges}{54}]\label{thm:f8}
 For a Banach space $E$ the following conditions are equivalent.
 \begin{enumerate}
 \item $\FBL[E]$ is WLD.
@@ -268,7 +268,7 @@ order on $\ell^p(L^2(\mu))$, the space of sequences $(f_j)$ in $L^2(\mu)$
 with finite norm $(\sum_j\|f_j\|_2^p)^{1/p}$. A sublattice is a linear
 subspace closed under modulus.
 
-\begin{theorem}[\lean{120}{a1}{37}]\label{thm:a1}
+\begin{theorem}[\lean{120}{metric_approximation_without_positive_approximation}{59}]\label{thm:a1}
 Let $2<p<\infty$. There are a probability space $(\Omega,\mu)$ and a
 separable closed sublattice $X$ of $\ell^p(L^2(\mu))$ with the following
 properties.
@@ -296,7 +296,7 @@ The finite-rank contractions in Theorem~\ref{thm:a1} ensure that on this
 space the trace of $U$ is independent of the nuclear representation.
 Positivity refers to the action of $U$ on the lattice.
 
-\begin{corollary}[\lean{130}{a2}{40}]\label{cor:a2}
+\begin{corollary}[\lean{130}{positive_nuclear_operator_with_trace_neg_one}{64}]\label{cor:a2}
 For every $2<p<\infty$, the same lattice $X$ in Theorem~\ref{thm:a1}
 admits a positive nuclear operator $U$ with
 \[
@@ -312,7 +312,7 @@ is linearly isometric to $X$. The next result rules out every Banach
 space isomorphism onto a lattice dual, even without order preservation
 or weak-star continuity.
 
-\begin{theorem}[\lean{141}{a3}{43}]\label{thm:a3}
+\begin{theorem}[\lean{141}{dual_space_not_isomorphic_to_any_lattice_dual}{69}]\label{thm:a3}
 There exist a nonseparable Banach lattice $X$ and a Banach space $G$
 such that $X$ is linearly isometric to $G^*$, but $X$ is not isomorphic
 to $Y^*$ for any Banach lattice $Y$.
@@ -333,7 +333,7 @@ an increasing net with least upper bound $x$ in the given lattice.
 An order interval is $[a,b]=\{y:a\le y\le b\}$. Separability of an
 interval refers to the norm topology.
 
-\begin{theorem}[\lean{155}{rk}{46}]\label{thm:rk}
+\begin{theorem}[\lean{155}{riesz_kantorovich_fails_in_regular_operator_lattice}{74}]\label{thm:rk}
 There exist atomless Banach lattices $E,F$ with separable order intervals
 such that $\lr(E,F)$ is a vector lattice. Neither space is Dedekind
 $\sigma$-complete. On both spaces every continuous Fatou lattice
@@ -370,7 +370,7 @@ An ideal is \emph{order dense} if it contains some $0<x\le y$ for
 each $y>0$ in the ambient lattice. A \emph{weak unit} is an $e\ge0$
 such that $|x|\wedge e=0$ implies $x=0$.
 
-\begin{theorem}[\lean{188}{cm}{49}]\label{thm:cm}
+\begin{theorem}[\lean{188}{nonuniform_calderon_couple_of_AM_spaces}{79}]\label{thm:cm}
 There is a nonuniform Calder\'on couple $\mathbf X=(X_0,X_1)$ of
 AM-spaces. The contractive lattice inclusion identifies $X_0$ with
 an order dense ideal of $X_1$ containing a weak unit of $X_1$.
@@ -399,7 +399,7 @@ $\|x\|=\sup_\alpha\|x_\alpha\|$ whenever $0\le x_\alpha\uparrow x$.
 The canonical embedding $J_E:E\to E^{**}$ is given by $J_E(x)(f)=f(x)$.
 A retraction is an operator $P:E^{**}\to E$ with $PJ_E=\id_E$.
 
-\begin{theorem}[\lean{209}{fx}{52}]\label{thm:fx}
+\begin{theorem}[\lean{209}{levi_fatou_lattice_uncomplemented_in_its_bidual}{84}]\label{thm:fx}
 There exists a Dedekind complete Banach lattice $E$ with a weak unit,
 the Levi property and a Fatou norm. Every nonempty upward directed
 subset of the positive unit ball has a supremum in $E$ belonging
@@ -444,7 +444,7 @@ Fatou} if the estimate with $K=1$ holds for positive increasing
 sequences. Two norms $p,r$ are equivalent if $ap\le r\le bp$ for
 some $a,b>0$.
 
-\begin{theorem}[\lean{226}{ab}{55}]\label{thm:ab}
+\begin{theorem}[\lean{226}{prescribed_weak_fatou_constant_without_fatou_renorming}{89}]\label{thm:ab}
 For each $\lambda>1$ there exists an incomplete lattice norm $p$ on
 $C[0,1]$ whose least weak Fatou constant is $\lambda$. The least
 constant remains $\lambda$ when testing only positive increasing

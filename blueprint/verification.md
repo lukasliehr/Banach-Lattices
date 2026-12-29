@@ -1,27 +1,27 @@
 # Lean verification
 
-Lean v4.33.0 checked all 16 public theorems. The audit covered 10,677 declarations in 576 project modules. The pinned mathlib revision is [db584cd6d46c](https://github.com/leanprover-community/mathlib4/tree/db584cd6d46c92f209a44c0f1c829460d327499d).
+Lean v4.33.0 checked all 16 public theorems. The audit covered 10,709 declarations in 576 project modules. The pinned mathlib revision is [db584cd6d46c](https://github.com/leanprover-community/mathlib4/tree/db584cd6d46c92f209a44c0f1c829460d327499d).
 
 Each row links the results article to the exact proposition and its proof. The last column names the construction in the proof library.
 
 | Problem | Statement | Proof | Construction |
 | --- | --- | --- | --- |
-| [Q1](../Results/results.tex#L78) | [BL.Statements.q1](../Showcase.lean#L33) | [BL.Showcase.q1](../Showcase_WithProofs.lean#L9) | BL.Q1.main |
-| [Q5](../Results/results.tex#L93) | [BL.Statements.q5](../Showcase.lean#L41) | [BL.Showcase.q5](../Showcase_WithProofs.lean#L12) | BL.Q5.main |
-| [Q7](../Results/results.tex#L105) | [BL.Statements.q7](../Showcase.lean#L52) | [BL.Showcase.q7](../Showcase_WithProofs.lean#L15) | BL.Q7.main |
-| [Q8](../Results/results.tex#L131) | [BL.Statements.q8](../Showcase.lean#L61) | [BL.Showcase.q8](../Showcase_WithProofs.lean#L19) | BL.Q8.main |
-| [Q3](../Results/results.tex#L138) | [BL.Statements.q3](../Showcase.lean#L69) | [BL.Showcase.q3](../Showcase_WithProofs.lean#L22) | BL.Q3.main |
-| [Q6](../Results/results.tex#L154) | [BL.Statements.q6](../Showcase.lean#L78) | [BL.Showcase.q6](../Showcase_WithProofs.lean#L25) | BL.Q6.main |
-| [R7](../Results/results.tex#L189) | [BL.Statements.r7](../Showcase.lean#L90) | [BL.Showcase.r7](../Showcase_WithProofs.lean#L28) | BL.R7.main |
-| [F1](../Results/results.tex#L216) | [BL.Statements.f1](../Showcase.lean#L102) | [BL.Showcase.f1](../Showcase_WithProofs.lean#L31) | BL.F1.main |
-| [F8](../Results/results.tex#L230) | [BL.Statements.f8](../Showcase.lean#L111) | [BL.Showcase.f8](../Showcase_WithProofs.lean#L34) | BL.F8.main |
-| [A1](../Results/results.tex#L271) | [BL.Statements.a1](../Showcase.lean#L120) | [BL.Showcase.a1](../Showcase_WithProofs.lean#L37) | BL.A1.main |
-| [A2](../Results/results.tex#L299) | [BL.Statements.a2](../Showcase.lean#L130) | [BL.Showcase.a2](../Showcase_WithProofs.lean#L40) | BL.A2.main |
-| [A3](../Results/results.tex#L315) | [BL.Statements.a3](../Showcase.lean#L141) | [BL.Showcase.a3](../Showcase_WithProofs.lean#L43) | BL.A3.main |
-| [RK](../Results/results.tex#L336) | [BL.Statements.rk](../Showcase.lean#L155) | [BL.Showcase.rk](../Showcase_WithProofs.lean#L46) | BL.RK.main |
-| [CM](../Results/results.tex#L373) | [BL.Statements.cm](../Showcase.lean#L188) | [BL.Showcase.cm](../Showcase_WithProofs.lean#L49) | BL.CM.main |
-| [FX](../Results/results.tex#L402) | [BL.Statements.fx](../Showcase.lean#L209) | [BL.Showcase.fx](../Showcase_WithProofs.lean#L52) | BL.FX.main |
-| [AB](../Results/results.tex#L447) | [BL.Statements.ab](../Showcase.lean#L226) | [BL.Showcase.ab](../Showcase_WithProofs.lean#L55) | BL.AB.main |
+| [Q1](../Results/results.tex#L78) | [BL.Statements.unbounded_AM_factorization_cost](../Showcase.lean#L33) | [BL.Showcase.unbounded_AM_factorization_cost](../Showcase_WithProofs.lean#L14) | BL.Q1.main |
+| [Q5](../Results/results.tex#L93) | [BL.Statements.complemented_AM_space_not_isomorphic_to_any_CK](../Showcase.lean#L41) | [BL.Showcase.complemented_AM_space_not_isomorphic_to_any_CK](../Showcase_WithProofs.lean#L18) | BL.Q5.main |
+| [Q7](../Results/results.tex#L105) | [BL.Statements.C01_not_complemented_in_sigma_complete_lattices](../Showcase.lean#L52) | [BL.Showcase.C01_not_complemented_in_sigma_complete_lattices](../Showcase_WithProofs.lean#L23) | BL.Q7.main |
+| [Q8](../Results/results.tex#L131) | [BL.Statements.reflexive_lattice_without_complemented_disjoint_spans](../Showcase.lean#L61) | [BL.Showcase.reflexive_lattice_without_complemented_disjoint_spans](../Showcase_WithProofs.lean#L29) | BL.Q8.main |
+| [Q3](../Results/results.tex#L138) | [BL.Statements.lattice_with_no_hyperplane_isomorphic_to_a_lattice](../Showcase.lean#L69) | [BL.Showcase.lattice_with_no_hyperplane_isomorphic_to_a_lattice](../Showcase_WithProofs.lean#L34) | BL.Q3.main |
+| [Q6](../Results/results.tex#L154) | [BL.Statements.complemented_subspace_without_unconditional_basis](../Showcase.lean#L78) | [BL.Showcase.complemented_subspace_without_unconditional_basis](../Showcase_WithProofs.lean#L39) | BL.Q6.main |
+| [R7](../Results/results.tex#L189) | [BL.Statements.free_lattice_left_inverse_infimum_not_attained](../Showcase.lean#L90) | [BL.Showcase.free_lattice_left_inverse_infimum_not_attained](../Showcase_WithProofs.lean#L44) | BL.R7.main |
+| [F1](../Results/results.tex#L216) | [BL.Statements.non_WCG_space_with_WCG_free_lattices](../Showcase.lean#L102) | [BL.Showcase.non_WCG_space_with_WCG_free_lattices](../Showcase_WithProofs.lean#L49) | BL.F1.main |
+| [F8](../Results/results.tex#L230) | [BL.Statements.free_lattice_WLD_iff_WLD_and_separable_L1_ranges](../Showcase.lean#L111) | [BL.Showcase.free_lattice_WLD_iff_WLD_and_separable_L1_ranges](../Showcase_WithProofs.lean#L54) | BL.F8.main |
+| [A1](../Results/results.tex#L271) | [BL.Statements.metric_approximation_without_positive_approximation](../Showcase.lean#L120) | [BL.Showcase.metric_approximation_without_positive_approximation](../Showcase_WithProofs.lean#L59) | BL.A1.main |
+| [A2](../Results/results.tex#L299) | [BL.Statements.positive_nuclear_operator_with_trace_neg_one](../Showcase.lean#L130) | [BL.Showcase.positive_nuclear_operator_with_trace_neg_one](../Showcase_WithProofs.lean#L64) | BL.A2.main |
+| [A3](../Results/results.tex#L315) | [BL.Statements.dual_space_not_isomorphic_to_any_lattice_dual](../Showcase.lean#L141) | [BL.Showcase.dual_space_not_isomorphic_to_any_lattice_dual](../Showcase_WithProofs.lean#L69) | BL.A3.main |
+| [RK](../Results/results.tex#L336) | [BL.Statements.riesz_kantorovich_fails_in_regular_operator_lattice](../Showcase.lean#L155) | [BL.Showcase.riesz_kantorovich_fails_in_regular_operator_lattice](../Showcase_WithProofs.lean#L74) | BL.RK.main |
+| [CM](../Results/results.tex#L373) | [BL.Statements.nonuniform_calderon_couple_of_AM_spaces](../Showcase.lean#L188) | [BL.Showcase.nonuniform_calderon_couple_of_AM_spaces](../Showcase_WithProofs.lean#L79) | BL.CM.main |
+| [FX](../Results/results.tex#L402) | [BL.Statements.levi_fatou_lattice_uncomplemented_in_its_bidual](../Showcase.lean#L209) | [BL.Showcase.levi_fatou_lattice_uncomplemented_in_its_bidual](../Showcase_WithProofs.lean#L84) | BL.FX.main |
+| [AB](../Results/results.tex#L447) | [BL.Statements.prescribed_weak_fatou_constant_without_fatou_renorming](../Showcase.lean#L226) | [BL.Showcase.prescribed_weak_fatou_constant_without_fatou_renorming](../Showcase_WithProofs.lean#L89) | BL.AB.main |
 
 ## Supplementary results
 

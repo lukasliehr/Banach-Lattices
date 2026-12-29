@@ -6,10 +6,10 @@ These are Theorems 1.13–1.16 of the [results article](../../Results/results.te
 
 | Problem | Statement | Lean construction | Original design |
 | --- | --- | --- | --- |
-| RK | [`rk`](../../Showcase.lean#L155) | [`BL.RK.main`](../../Lean_Code/RK/Main.lean) | [Notes](RK.md) |
-| CM | [`cm`](../../Showcase.lean#L188) | [`BL.CM.main`](../../Lean_Code/CM/Main.lean) | [Notes](CM.md) |
-| FX | [`fx`](../../Showcase.lean#L209) | [`BL.FX.main`](../../Lean_Code/FX/Main.lean) | [Notes](FX.md) |
-| AB | [`ab`](../../Showcase.lean#L226) | [`BL.AB.main`](../../Lean_Code/AB/Main.lean) | [Notes](AB.md) |
+| RK | [`riesz_kantorovich_fails_in_regular_operator_lattice`](../../Showcase.lean#L155) | [`BL.RK.main`](../../Lean_Code/RK/Main.lean) | [Notes](RK.md) |
+| CM | [`nonuniform_calderon_couple_of_AM_spaces`](../../Showcase.lean#L188) | [`BL.CM.main`](../../Lean_Code/CM/Main.lean) | [Notes](CM.md) |
+| FX | [`levi_fatou_lattice_uncomplemented_in_its_bidual`](../../Showcase.lean#L209) | [`BL.FX.main`](../../Lean_Code/FX/Main.lean) | [Notes](FX.md) |
+| AB | [`prescribed_weak_fatou_constant_without_fatou_renorming`](../../Showcase.lean#L226) | [`BL.AB.main`](../../Lean_Code/AB/Main.lean) | [Notes](AB.md) |
 
 ## Matching the statements
 

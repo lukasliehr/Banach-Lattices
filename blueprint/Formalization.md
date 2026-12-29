@@ -11,13 +11,14 @@ lake env lean --stdin <<'LEAN'
 import Showcase_WithProofs
 
 universe v
-example : BL.Statements.q3.{v} := BL.Showcase.q3.{v}
-#print BL.Statements.q3
-#print axioms BL.Showcase.q3
+example : BL.Statements.lattice_with_no_hyperplane_isomorphic_to_a_lattice.{v} :=
+  BL.Showcase.lattice_with_no_hyperplane_isomorphic_to_a_lattice.{v}
+#print BL.Statements.lattice_with_no_hyperplane_isomorphic_to_a_lattice
+#print axioms BL.Showcase.lattice_with_no_hyperplane_isomorphic_to_a_lattice
 LEAN
 ```
 
-At the repository root, `make verify-complete` checks the inventory and the entire build. The Lean audit inspects the transitive axiom dependencies of each declaration in the project modules. The Python check matches each public statement to its theorem with all universe parameters present. For the four additional results it uses `rfl` to compare each expanded [blueprint proposition](four/Statements.md) with both the public type and the internal target. It then checks the corresponding proofs against both types. `make replay` runs the kernel again on compiled project declarations in each module's import environment.
+At the repository root, `make verify-complete` checks the inventory and the entire build. The Lean audit inspects the transitive axiom dependencies of each declaration in the project modules. The audit checks every public statement against its theorem with all universe parameters present. It also checks that the original problem codes are working aliases. For the four additional results it uses `rfl` to compare each expanded [blueprint proposition](four/Statements.md) with both the public type and the internal target. It then checks the corresponding proofs against both types. `make replay` runs the kernel again on compiled project declarations in each module's import environment.
 
 ## Proof inventories
 
@@ -78,4 +79,4 @@ For a short proof route start with [Q7](../Lean_Code/Continuous/Main.lean). The 
 
 ## Updating the article
 
-After changing a declaration, update its short name and line numbers in [the article](../Results/results.tex). Run `make` to check both showcase links for each result and compile the PDF. Run `make report` to update the verification report after edits to the source.
+After changing a declaration, update its name and line numbers in [the article](../Results/results.tex). Run `make` to check both showcase links for each result and compile the PDF. Run `make report` to update the verification report after edits to the source.

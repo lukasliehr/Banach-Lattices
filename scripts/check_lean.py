@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 from four_interfaces import comparisons
-from blueprint import check_article
+from blueprint import check_article, public_names
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {"propext", "Quot.sound", "Classical.choice"}
@@ -35,13 +35,15 @@ SUPPORTING = [
 ]
 
 
-def entries(file, kind):
+def entries(file, kind, codes):
     result = {}
-    pattern = re.compile(r"^" + kind + r" ([qraf]\d+|rk|cm|fx|ab)\b(\.\{[a-z,]+\})?")
+    pattern = re.compile(r"^" + kind + r" (\w+)\b(\.\{[a-z,]+\})?")
     for line, text in enumerate((ROOT / file).read_text().splitlines(), 1):
         m = pattern.match(text)
         if m:
-            code = m[1].upper()
+            if m[1] not in codes:
+                sys.exit(f"Unlisted {kind} {m[1]} in {file}.")
+            code = codes[m[1]]
             if code in result:
                 sys.exit(f"Duplicate {kind} for {code} in {file}.")
             result[code] = (m[2] or "", line)
@@ -122,8 +124,9 @@ def check():
     if plan["mathlib"] != rev or four["mathlib"] != rev:
         sys.exit("Blueprint and Lake use different mathlib revisions.")
     goals = plan["targets"]
-    stmts = entries("Showcase.lean", "def")
-    proofs = entries("Showcase_WithProofs.lean", "theorem")
+    codes = {name: code for code, name in public_names(goals).items()}
+    stmts = entries("Showcase.lean", "def", codes)
+    proofs = entries("Showcase_WithProofs.lean", "theorem", codes)
     names = list(stmts)
     if not names or names != list(proofs) or any(stmts[n][0] != proofs[n][0] for n in names):
         sys.exit("Statement/proof mismatch in the public Lean modules.")
@@ -138,10 +141,11 @@ def check():
     commands = (ROOT / "scripts/Audit.lean").read_text() + "\nuniverse u v w\n"
     for n in names:
         goal, levels = goals[n], stmts[n][0]
-        if (goal["statement"], goal["theorem"]) != ("BL.Statements." + n.lower(),
-                                                      "BL.Showcase." + n.lower()):
-            sys.exit(f"Mismatched blueprint declaration for {n}.")
-        commands += f"example : {goal['statement']}{levels} := {goal['theorem']}{levels}\n"
+        statement = goal["statement"] + levels
+        theorem = goal["theorem"] + levels
+        commands += f"example : {statement} := {theorem}\n"
+        commands += f"example : BL.Statements.{n.lower()}{levels} = {statement} := rfl\n"
+        commands += f"example : {statement} := BL.Showcase.{n.lower()}{levels}\n"
     commands += "open Filter Topology Set\nopen scoped BL\n" + comparisons(four)
     commands += "".join("#print axioms " + n + "\n" for n in public + primary + SUPPORTING)
     audit = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=ROOT, input=commands,
