@@ -1,6 +1,6 @@
 # Lean formalization
 
-The [statement showcase](../Showcase.lean) defines all sixteen propositions, with the [first manuscript](../paper.tex) followed by [the second](../four-solutions.tex). The [proof showcase](../Showcase_WithProofs.lean) proves each proposition under the matching name in `BL.Showcase`. The library root [Lean_Code.lean](../Lean_Code.lean) imports the construction modules. The [verification report](../Results/verification.md) links to the statements, proofs and manuscript sections.
+The [results article](../Results/results.pdf) follows the [statement showcase](../Showcase.lean) in order. The [proof showcase](../Showcase_WithProofs.lean) proves each proposition under the matching name in `BL.Showcase`. The [verification report](verification.md) links each numbered result to its formal statement and proof.
 
 ## Checking a theorem
 
@@ -19,11 +19,11 @@ LEAN
 
 At the repository root, `make verify-complete` checks the inventory and the entire build. The Lean audit inspects the transitive axiom dependencies of each declaration in the project modules. The Python check matches each public statement to its theorem with all universe parameters present. For the four additional results it uses `rfl` to compare each expanded [blueprint proposition](four/Statements.md) with both the public type and the internal target. It then checks the corresponding proofs against both types. `make replay` runs the kernel again on compiled project declarations in each module's import environment.
 
-## Reading the blueprint
+## Proof inventories
 
-[The annotated source](src/content.tex) and [the mathematical plan](plan.json) describe a proof route. Each node has a label, name, environment, title, source file, inclusive line range and dependencies. The `statement` list belongs to the statement or definition. The `proof` list records additional inputs to the proof. A prerequisite can occur in both. The labels are stable across renumbering. Run `python3 scripts/blueprint.py --target Q7` for one complete route. An individual label such as `r7:mass` also works.
+[The first plan](plan.json) and [the second plan](four/plan.json) preserve the original mathematical dependencies. The source ranges in each refer to the Git revision recorded as `source_revision`. The article and the Lean audit are independent of these archived TeX files. Use `python3 scripts/blueprint.py --target RK` to list a route, or give a label such as `r7:mass` to inspect a single dependency chain.
 
-The sixteen main targets in the [first](plan.json) and [second](four/plan.json) plans and the six [supplementary results](../Lean_Code/Supplements.lean) carry Lean verification markers. Each main target has links by name to its public Lean proposition and proof. Supporting labels are mathematical units of work. One may correspond to several Lean lemmas, and the formal proof can use different auxiliary results. See the [first review](Review.md) and [the second guide](four/README.md) for the changes to the constructions.
+The [review](Review.md) and [second guide](four/README.md) document how the Lean constructions relate to the mathematical plans. A mathematical step may correspond to several Lean lemmas.
 
 ## Mathematical interface
 
@@ -76,8 +76,6 @@ For a short proof route start with [Q7](../Lean_Code/Continuous/Main.lean). The 
 | `FX/` | Borel lattice, finite comparisons, sharp projection constants, triangle and bounded product |
 | `AB/` | Tree coverings, increasing approximation, optimality and the Fatou minorant |
 
-## Regenerating the plans
+## Updating the article
 
-Each theorem-style environment has one label and one blueprint declaration name. Place the dependency list for the statement inside that environment and the proof list inside the immediately following proof. The checker rejects missing proofs, duplicate labels or names, unknown dependencies, unresolved references, referenced nodes outside the declared dependency closure, cycles and unproved obligations. It checks both markers for each of the twenty-two mapped results. It also compares the problem codes in the manuscript and statement guide and verifies the line references in [the results article](../Results/results.tex). It does not infer unnamed mathematical dependencies or validate implications.
-
-After edits run `make plan`, then `make`. The latter runs the checks and rebuilds the four PDFs and the two searchable indices. The optional web build compares the reduced graph with the entire prerequisite closure of every node.
+After changing a declaration, update its short name and line numbers in [the article](../Results/results.tex). Run `make` to check both showcase links for each result and compile the PDF. Run `make report` to update the verification report after edits to the source.

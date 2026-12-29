@@ -2,7 +2,7 @@
 
 > Lean proof available in [`BL.CM.main`](../../Lean_Code/CM/Main.lean). See the [implementation guide](README.md#lean-constructions) for the actual proof route. These design notes preserve the earlier mathematical plan and its suggested interfaces.
 
-The [chapter](../src/four/cm.tex) treats Problem 2 and the proof on lines 907–1570 of [the manuscript](../../four-solutions.tex). The main route ends at `BL.CM.main`. The bound for a single fixed input and the complex corollary are separate routes, `BL.CM.fixedInput` and `BL.CM.complex`. Names in the chapter are proposed declaration names. The [source inventory](CM.json) records literal anchors in the existing project and mathlib.
+The [chapter](https://github.com/lukasliehr/Banach-Lattices/blob/3f901fa446e66a1bb520b90f2352b3236560ed53/blueprint/src/four/cm.tex) treats Problem 2 and the proof on lines 907–1570 of [the manuscript](https://github.com/lukasliehr/Banach-Lattices/blob/3f901fa446e66a1bb520b90f2352b3236560ed53/four-solutions.tex). The main route ends at `BL.CM.main`. The bound for a single fixed input and the complex corollary are separate routes, `BL.CM.fixedInput` and `BL.CM.complex`. Names in the chapter are proposed declaration names. The [source inventory](CM.json) records literal anchors in the existing project and mathlib.
 
 ## Public interface
 

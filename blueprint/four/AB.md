@@ -2,7 +2,7 @@
 
 > Lean proof available in [`BL.AB.main`](../../Lean_Code/AB/Main.lean). See the [implementation guide](README.md#lean-constructions) for the actual proof route. These design notes preserve the earlier mathematical plan and its suggested interfaces.
 
-The [annotated chapter](../src/four/ab.tex) expands [the fourth solution](../../four-solutions.tex#L2112) into 53 nodes. The names under `BL.AB` are proposed declarations. The chapter gives mathematical proofs. [AB.json](AB.json) records literal declarations in the checked-out library and existing project sources.
+The [annotated chapter](https://github.com/lukasliehr/Banach-Lattices/blob/3f901fa446e66a1bb520b90f2352b3236560ed53/blueprint/src/four/ab.tex) expands [the fourth solution](https://github.com/lukasliehr/Banach-Lattices/blob/3f901fa446e66a1bb520b90f2352b3236560ed53/four-solutions.tex#L2112) into 53 nodes. The names under `BL.AB` are proposed declarations. The chapter gives mathematical proofs. [AB.json](AB.json) records literal declarations in the checked-out library and existing project sources.
 
 ## Public interface
 

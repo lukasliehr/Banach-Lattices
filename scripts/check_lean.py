@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 from four_interfaces import comparisons
+from blueprint import check_article
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {"propext", "Quot.sound", "Classical.choice"}
@@ -57,17 +58,19 @@ def report(plan, names, stmts, proofs, counts, axioms):
         f"The pinned mathlib revision is [{plan['mathlib'][:12]}]"
         f"(https://github.com/leanprover-community/mathlib4/tree/{plan['mathlib']}).",
         "",
-        "Each row links the manuscript to the exact proposition and the theorem proving it. "
+        "Each row links the results article to the exact proposition and its proof. "
         "The last column names the construction in the proof library.",
         "",
         "| Problem | Statement | Proof | Construction |",
         "| --- | --- | --- | --- |",
     ]
+    article = (ROOT / "Results/results.tex").read_text().splitlines()
     for code in names:
         goal = plan["targets"][code]
         base = plan["nodes"][goal["target"]]["name"]
-        source = "four-solutions.tex" if code in plan["four"] else "paper.tex"
-        result.append(f"| [{code}](../{source}#L{goal['paper_start']}) "
+        line, = [i for i, t in enumerate(article, 1)
+                 if re.search(r"\\label\{(?:thm|cor):" + code.lower() + r"\}", t)]
+        result.append(f"| [{code}](../Results/results.tex#L{line}) "
                       f"| [{goal['statement']}](../Showcase.lean#L{stmts[code][1]}) "
                       f"| [{goal['theorem']}](../Showcase_WithProofs.lean#L{proofs[code][1]}) "
                       f"| {base} |")
@@ -94,24 +97,24 @@ def report(plan, names, stmts, proofs, counts, axioms):
         "Run **make report** to refresh this file. For a separate replay of compiled "
         "proofs by the Lean kernel, run **make replay**.",
         "",
-        "The theorem inventory covers both manuscripts. Lean checks the four "
+        "Lean checks the four additional "
         "[expanded propositions](../blueprint/four/Statements.md) against the public "
         "statements and the internal construction targets by definitional equality. "
         "[The second guide](../blueprint/four/README.md) and "
         "[the review](../blueprint/Review.md) record alternate constructions and "
-        "proofs. The graphs track dependencies between mathematical arguments.",
+        "proofs. The graphs record the original mathematical dependencies.",
     ]
-    (ROOT / "Results/verification.md").write_text("\n".join(result) + "\n")
+    (ROOT / "blueprint/verification.md").write_text("\n".join(result) + "\n")
 
 
 def check():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--complete", action="store_true", help="require every manuscript target")
-    parser.add_argument("--report", action="store_true", help="regenerate Results/verification.md")
+    parser.add_argument("--report", action="store_true", help="regenerate blueprint/verification.md")
     args = parser.parse_args()
+    check_article()
     plan = json.loads((ROOT / "blueprint/plan.json").read_text())
     four = json.loads((ROOT / "blueprint/four/plan.json").read_text())
-    plan["four"] = set(four["targets"])
     plan["targets"].update(four["targets"])
     plan["nodes"].update(four["nodes"])
     manifest = json.loads((ROOT / "lake-manifest.json").read_text())

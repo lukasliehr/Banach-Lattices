@@ -2,7 +2,7 @@
 
 > Lean proof available in [`BL.FX.main`](../../Lean_Code/FX/Main.lean). See the [implementation guide](README.md#lean-constructions) for the actual proof route. These design notes preserve the earlier mathematical plan and its suggested interfaces.
 
-The [annotated chapter](../src/four/fx.tex) develops [the third solution](../../four-solutions.tex#L1572) in 61 nodes. The proposed declarations live in `BL.FX`. [FX.json](FX.json) records literal text checked in this checkout, including the project dual order, the germ quotient, Baire category, countable measurable suprema, cardinal arithmetic and operator norms.
+The [annotated chapter](https://github.com/lukasliehr/Banach-Lattices/blob/3f901fa446e66a1bb520b90f2352b3236560ed53/blueprint/src/four/fx.tex) develops [the third solution](https://github.com/lukasliehr/Banach-Lattices/blob/3f901fa446e66a1bb520b90f2352b3236560ed53/four-solutions.tex#L1572) in 61 nodes. The proposed declarations live in `BL.FX`. [FX.json](FX.json) records literal text checked in this checkout, including the project dual order, the germ quotient, Baire category, countable measurable suprema, cardinal arithmetic and operator norms.
 
 ## Public statements
 

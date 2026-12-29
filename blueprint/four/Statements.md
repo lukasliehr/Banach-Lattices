@@ -12,7 +12,7 @@ universe v
 
 ## RK
 
-Use separate suprema and infima in the operator order on all regular maps. A least upper bound in this order need not be the pointwise supremum. The last condition on an interval is an actual least upper bound in the codomain. The same two spaces witness the vanishing of every continuous Fatou lattice seminorm, as in the [chapter](../src/four/rk.tex).
+Use separate suprema and infima in the operator order on all regular maps. A least upper bound in this order need not be the pointwise supremum. The last condition on an interval is an actual least upper bound in the codomain. The same two spaces witness the vanishing of every continuous Fatou lattice seminorm, as in the [chapter](https://github.com/lukasliehr/Banach-Lattices/blob/3f901fa446e66a1bb520b90f2352b3236560ed53/blueprint/src/four/rk.tex).
 
 ```lean
 #check (show Prop from

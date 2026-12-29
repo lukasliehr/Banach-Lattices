@@ -1,15 +1,27 @@
 #!/usr/bin/env python3
-"""Extract a mathematical statement, its proof and the related Lean interface."""
+"""Read an original mathematical proof from Git history without restoring the TeX files."""
 import argparse
+from functools import cache
 import json
 import re
 import sys
+import subprocess
 
-from blueprint import FOUR, FOUR_TITLES, NODE, PIN, ROOT, SRC, USES, four_targets, require, scan
+from blueprint import FOUR, FOUR_TITLES, NODE, ROOT, USES, require, inventory as graph
+
+REVISION = json.loads((FOUR / "plan.json").read_text())["source_revision"]
+
+
+@cache
+def archived(path):
+    result = subprocess.run(["git", "show", f"{REVISION}:{path}"], cwd=ROOT,
+                            capture_output=True, text=True)
+    require(result.returncode == 0, f"The optional proof archive needs commit {REVISION} in local Git history.")
+    return result.stdout
 
 
 def sections(path):
-    source = re.sub(r"(?<!\\)%[^\n]*", "", path.read_text())
+    source = re.sub(r"(?<!\\)%[^\n]*", "", archived(path))
     context, items, previous = [], {}, 0
     for m in NODE.finditer(source):
         gap = source[previous:m.start()].strip()
@@ -26,17 +38,14 @@ def sections(path):
 
 
 def inventory():
-    nodes, _, closure, missing = scan(four=True)
-    require(not missing, f"Incomplete graph {missing}")
-    plan = json.loads((FOUR / "plan.json").read_text())
-    require(plan["mathlib"] == PIN and plan["nodes"] == nodes and
-            plan["targets"] == four_targets(nodes), "Stale plan. Run make four-plan")
+    plan, closure = graph(True)
+    nodes = plan["nodes"]
     docs = {tag: (FOUR / f"{tag}.md").read_text() for tag in FOUR_TITLES}
     anchors = {tag: json.loads((FOUR / f"{tag}.json").read_text()) for tag in FOUR_TITLES}
     statements = {key: value for tag in FOUR_TITLES
-                  for key, value in sections(SRC / "four" / (tag.lower() + ".tex")).items()}
+                  for key, value in sections("blueprint/src/four/" + tag.lower() + ".tex").items()}
     require(statements.keys() == nodes.keys(), "Plan and chapter inventories differ")
-    macros = "\n".join((SRC / "macros" / name).read_text() for name in ("common.tex", "four.tex"))
+    macros = "\n".join(archived("blueprint/src/macros/" + name) for name in ("common.tex", "four.tex"))
     names = json.loads((FOUR / "interfaces.json").read_text())
     goals = (FOUR / "Statements.md").read_text()
     parts = re.split(r"^## ([A-Z]+)$", goals, flags=re.M)
@@ -59,6 +68,7 @@ def packet(key, data):
         "toolchain": plan["toolchain"],
         "mathlib": plan["mathlib"],
         "problem": tag,
+        "source_revision": REVISION,
         "manuscript": plan["manuscript"],
         "target": {"id": key, **nodes[key], **statements[key]},
         "chapter_goal_markdown": target_types[tag],
@@ -91,7 +101,7 @@ def main():
                 seen.add(item["id"])
             node = task["target"]
             require((node["kind"] == "definition") == (not node["proof_tex"]), key)
-            lines = (ROOT / node["file"]).read_text().splitlines()
+            lines = archived(node["file"]).splitlines()
             block = "\n".join(lines[node["start"]-1:node["end"]])
             require(r"\label{" + key + "}" in block, f"Stale source range for {key}")
         print(f"Checked {len(nodes)} tasks and their complete prerequisite order.")
