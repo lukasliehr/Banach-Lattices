@@ -1,0 +1,1299 @@
+\section{FX. Projections from the bidual}
+
+The first example compares pairs of coordinates. It forces a lower
+bound of $7/6$ without any positivity hypothesis on the projection.
+Comparisons involving $k$ coordinates give an attained minimum of $k$.
+Taking the bounded product over $k$ rules out a bounded projection.
+
+\subsection{Order, norms and the canonical copy}
+
+\begin{definition}[Banach lattices and the ball property]\label{fx:framework}\lean{BL.FX.framework}
+A real Banach lattice $E$ has a complete normed real vector space
+structure and a lattice order. Translation preserves order, multiplication
+by a nonnegative scalar preserves order and $|x|\le |y|$ implies
+$\|x\|\le\|y\|$. Use the same addition in all these structures.
+Write $\mathrm{DC}(E)$ for \texttt{BL.IsDedekindComplete}, existence of
+a least upper bound in $E$ for every nonempty subset bounded above in
+order. We use $\mathrm{Ball}(E)$ for the following assertion. Every
+nonempty upward directed $H\subseteq\{x:0\le x,\ \|x\|\le1\}$ has a
+least upper bound in $E$ belonging to that ball. Directed means that
+any two members have a common upper bound in $H$.
+
+Levi means existence of a least upper bound for every nonempty norm
+bounded directed positive set. Fatou means that if a nonempty directed
+positive set $H$ has least upper bound $y$, then $\|y\|$ is the least
+upper bound of $\{\|x\|:x\in H\}$ in $\R$. These set formulations
+include monotone nets on arbitrary nonempty directed preorders by
+taking ranges. Conversely a directed set indexes its own inclusion net.
+
+For a real normed space $G$, $G^*$ denotes \texttt{StrongDual} over
+$\R$ and $J_G:G\to G^{**}$ is evaluation. A retraction is a bounded
+linear $P:G^{**}\to G$ with $P J_G=\id_G$. A positive linear map takes
+nonnegative elements to nonnegative elements. We use the dual order
+from the \texttt{BL} scope, given by testing on positive elements.
+\end{definition}
+
+\begin{lemma}[Scaling and signed directed sets]\label{fx:levi}\lean{BL.FX.levi}
+\uses{fx:framework}
+For a real Banach lattice $E$, $\mathrm{Ball}(E)$ is equivalent to
+Levi and Fatou together. If also $\mathrm{DC}(E)$ holds, the ball
+property extends to nonempty directed subsets of the full unit ball.
+\end{lemma}
+\begin{proof}\uses{fx:framework}
+Given a nonempty norm bounded directed positive $H$, let
+$b=\sup_{h\in H}\|h\|$. If $b=0$, $H=\{0\}$. Otherwise use
+$\mathrm{Ball}(E)$ on $b^{-1}H$ and scale the result by $b$.
+Positive scaling by $b>0$ is an order isomorphism, so the resulting
+$y$ is a least upper bound. Its norm is at most $b$ and is at least
+every $\|h\|$ by solidity. If $H$ already has a least upper bound,
+its norm bounds the norms in $H$, so this proves Fatou as well.
+Levi followed by Fatou gives the converse.
+
+For a nonempty directed $H$ in the full unit ball, the directed family
+of $h^+=h\vee0$ lies in the positive unit ball by solidity. Its upper
+bound also bounds $H$, so $\mathrm{DC}(E)$ gives $y=\sup H$. The least
+upper bound of the $h^+$ is $y^+$, since any upper bound dominates both
+$0$ and all $h$. Hence $h^++y^-$ has supremum $|y|$ by translation,
+where $y^-=(-y)\vee0$. Each term lies between $0$ and
+$h^++h^-=|h|$ because $h\le y$. Apply the ball property and
+$\||y|\|=\|y\|$.
+\end{proof}
+
+\begin{lemma}[Adjoints and projections]\label{fx:adjoint}\lean{BL.FX.adjoint}
+\uses{fx:framework}
+For a bounded real linear $T:G\to H$, set $T^*\phi=\phi\circ T$,
+$T^{**}=(T^*)^*$. Then $\|T^*\|,\|T^{**}\|\le\|T\|$,
+$T^{**}J_G=J_HT$, and the second adjoint preserves compositions,
+linearity in $T$, and positivity. The map $J_G$ is a linear isometry
+and, for a Banach lattice, preserves and reflects order. Retractions
+correspond to idempotent bounded linear operators on $G^{**}$ with
+range $J_G(G)$, preserving norms and, in the lattice case, positivity.
+\end{lemma}
+\begin{proof}\uses{fx:framework}
+The composition bound $\|\phi\circ T\|\le\|\phi\|\|T\|$ bundles the
+linear map as continuous and gives the first estimate. Apply it twice.
+Evaluation at each test functional proves the identities. A positive
+$T$ takes a positive test to a positive test by precomposition, twice.
+Use \texttt{NormedSpace.inclusionInDoubleDualLi} for isometry and
+\texttt{BL.bidual\_abs} for preservation of modulus. Thus $J_G x\ge0$
+implies $J_G|x|=J_G x$, hence $x=|x|$. A retraction gives the
+idempotent $J_GP$. Conversely an idempotent fixes its range, so each
+output is $J_G x$ for a unique $x$. Sending the input to this $x$
+is linear by injectivity and has exactly the original pointwise output
+norms by isometry. The order statements follow from preservation and
+reflection.
+\end{proof}
+
+\subsection{A Borel quotient on arbitrarily large Cantor cubes}
+
+\begin{definition}[Bits and basic cylinders]\label{fx:bits}\lean{BL.FX.bits}
+Index sequences by $\N$ starting at zero. Put $D=\{0,1\}^{\N}$ with
+discrete bits and product topology. For a type $J$, put
+$\Omega_J=(\N\sqcup J)\to D$ with product topology. Write
+$t_l(\omega)=\omega(\mathrm{inl}\,l)$ and
+$s_a(\omega)=\omega(\mathrm{inr}\,a)$. Let $B=(\N\sqcup J)\times\N$.
+A cylinder code is a finite $F\subset B$ and a function
+$b:F\to\{0,1\}$. Its set $W(F,b)$ consists of the points whose
+bits agree with $b$ on $F$. A code uses $a\in J$ if some bit of
+$s_a$ belongs to $F$. On $\Omega_J$ use the Borel $\sigma$-algebra
+of its topology explicitly, also when $J$ is uncountable.
+\end{definition}
+
+\begin{lemma}[Cylinders and residual sets]\label{fx:cylinders}\lean{BL.FX.cylinders}
+\uses{fx:bits}
+For any $J$, $\Omega_J$ is nonempty compact Hausdorff and the
+cylinder sets form a basis of nonempty clopens. Every residual set
+meets every nonempty open set. Countably many residual assertions may
+be used simultaneously. Every Borel set agrees on a residual set
+with an open set. Homeomorphisms pull residual sets back to residual
+sets.
+\end{lemma}
+\begin{proof}\uses{fx:bits}
+The zero point gives nonemptiness. Apply compactness and the Hausdorff
+property of products twice to the finite discrete bit space. A specified
+bit is a continuous evaluation into that space. Finite intersections of
+its level sets are clopen and extend to points by filling unspecified
+bits with zero. Applying the product neighborhood basis twice restricts
+finitely many coordinates and then finitely many bits in each, giving
+the asserted basis.
+
+Use the residual filter, whose members contain countable intersections
+of dense open sets. It is closed under countable intersections.
+The Baire theorem for locally compact Hausdorff spaces gives density
+of each member. For the Borel assertion use the theorem
+\texttt{MeasurableSet.residualEq\_isOpen}.
+Indeed the sets agreeing residually with opens form a
+$\sigma$-algebra, since the complement of an open agrees with its
+interior away from the nowhere dense boundary. Inverse images under
+homeomorphisms preserve open dense sets and countable intersections.
+We call the complement of a residual set meagre.
+\end{proof}
+
+\begin{lemma}[Counting disjoint cylinders]\label{fx:ccc}\lean{BL.FX.ccc}
+\uses{fx:bits}
+For any $J$ a set of cylinder codes with pairwise disjoint sets is
+countable.
+\end{lemma}
+\begin{proof}\uses{fx:cylinders}
+For fixed $r$, take any nonempty finite subfamily all of whose supports
+have size $r$. Write $T$ for their union and $d=|T|\ge r$. There are
+$2^d$ assignments on $T$. Exactly $2^{d-r}$ of them extend any given
+code, by restriction to the complement of its support in $T$ and
+extension by the prescribed values. These sets of assignments are
+disjoint since every assignment extends to a point of the cube. Thus
+the subfamily has size at most $2^r$. An infinite set would have a
+finite subset of size $2^r+1$. The union over $r$ is countable.
+\end{proof}
+
+\begin{lemma}[Countable selection in open sets]\label{fx:extract}\lean{BL.FX.extract}
+\uses{fx:bits}
+Let $(O_i)_{i\in I}$ be any family of open subsets of $\Omega_J$.
+There are countably many cylinder codes, each tagged by an $i$ with
+$W\subseteq O_i$, whose union is dense in $\bigcup_i O_i$. For the
+countable set of tags $I_0$, every $O_i$ is contained in
+$\bigcup_{j\in I_0} O_j$ off a meagre set.
+\end{lemma}
+\begin{proof}\uses{fx:ccc,fx:cylinders}
+Among sets of codes for which a tag exists for each member and
+distinct members have disjoint cylinders, apply \texttt{zorn\_subset}.
+The union of a chain works since any two codes occur together in one
+member. The maximal set is countable. Pick a tag for each code.
+If an open piece of some $O_i$ missed their union, a cylinder in that
+piece could be added. Thus the original union lies in the closure of
+the selected union, and also in the closure of the open union $O$
+of the selected tags. The difference $\overline O\setminus O$ is
+closed with empty interior, since every open set meeting $\overline O$
+meets $O$. This also covers the empty family.
+\end{proof}
+
+\begin{definition}[Bounded Borel germs]\label{fx:germs}\lean{BL.FX.germs}
+\uses{fx:bits,fx:cylinders}
+For any $J$ use the real vector subspace $X_J$ of
+$\mathrm{Germ}(\mathrm{residual}\ \Omega_J,\R)$ consisting of germs
+with a bounded Borel representative. Write $[f]$ for a germ,
+$\one=[1]$ and $\one_A=[\mathbf{1}_A]$ for Borel $A$.
+The order is $[f]\le[g]$ if $f\le g$ on a residual set. Put
+\[
+ p(x)=\inf\{b\in\R:0\le b,\ |x|\le b\one\}.
+\]
+\end{definition}
+
+\begin{lemma}[The order unit norm]\label{fx:norm}\lean{BL.FX.norm}
+\uses{fx:germs,fx:framework}
+For each $J$, pointwise operations on representatives give a real
+vector lattice on $X_J$. The function $p$ is a solid norm, denoted
+$\|\cdot\|_\infty$, and for $b\ge0$ one has
+\[
+ \|x\|_\infty\le b\quad\Longleftrightarrow\quad |x|\le b\one .
+\]
+For a nonempty clopen $A$ the indicator has norm one. The norm is the
+quotient of the uniform norm by the closed ideal of bounded Borel
+functions zero on a residual set.
+\end{lemma}
+\begin{proof}\uses{fx:cylinders}
+Addition, scalar multiplication, maximum and minimum preserve bounded
+Borel functions. Finite intersections of residual sets give independence
+of representatives and all real lattice identities and inequalities,
+including order compatibility. This realizes a submodule closed under
+both lattice operations. Boundedness gives a nonempty set of admissible
+$b$ bounded below by zero. Every $p(x)+1/(n+1)$ is admissible by the
+infimum property and upward closure. Intersect the residual sets for
+these bounds, then take the real limit to obtain $|x|\le p(x)\one$.
+This proves the equivalence and definiteness. The order triangle
+inequality gives subadditivity, and $|a x|=|a||x|$ gives the scalar
+inequality, with equality by scaling back if $a\ne0$. Solidity follows
+from inclusion of the sets of bounds. On any nonempty clopen one can
+test a residual inequality at a point of that clopen, giving the
+indicator claim and reflection of scalar inequalities by $a\mapsto a\one$.
+
+The kernel of the quotient map is solid by the residual description
+and closed since $p([f])\le\sup_\omega |f(\omega)|$. Clipping $f$
+to $[-p([f]),p([f])]$ preserves its germ and gives a representative
+of uniform norm at most $p([f])$, proving the quotient formula.
+\end{proof}
+
+\begin{lemma}[Countable reduction of an order supremum]\label{fx:sups}\lean{BL.FX.sups}
+\uses{fx:norm,fx:framework}
+For every $J$, a nonempty family $\mathcal F\subseteq X_J$ bounded
+above in order has a countable nonempty subfamily with the same upper
+bounds. Both have a least upper bound in $X_J$.
+\end{lemma}
+\begin{proof}\uses{fx:extract,fx:cylinders}
+Choose a bounded Borel representative $u_f$ for each $f$, a fixed
+$f_0\in\mathcal F$ and a representative $b$ of an upper bound.
+For each rational $r$ replace $\{u_f>r\}$ by a residually equal open
+$O_{f,r}$. Apply the open selection lemma for this $r$. Retain its
+countable set of tags and take the union over rational $r$, adjoining
+$f_0$, to obtain $\mathcal F_0$.
+
+If $[a]$ bounds $\mathcal F_0$ above, fix a single $f\in\mathcal F$.
+For each $r$, on a residual set the condition $u_f>r$ gives membership
+in $O_{f,r}$ and then in a selected $O_{g,r}$. On one further residual
+set all selected comparisons there give $r<u_g\le a$. Intersect over
+$r$ and use a rational strictly between $a$ and $u_f$ if $a<u_f$.
+This proves $f\le[a]$ for each $f$ separately.
+
+For existence take the pointwise supremum
+\[
+ u=\sup_{g\in\mathcal F_0}\max(u_{f_0},\min(b,u_g)).
+\]
+This is Borel by countable measurable suprema and globally bounded
+between $u_{f_0}$ and $\max(u_{f_0},b)$. On a common residual set
+$u_g\le b$ for all selected $g$, so $[u]$ is an upper bound. Any
+upper bound dominates all selected representatives simultaneously
+off a meagre set, hence dominates $u$ there. This gives leastness.
+\end{proof}
+
+\begin{lemma}[Completeness of the quotient]\label{fx:complete}\lean{BL.FX.complete}
+\uses{fx:norm,fx:framework}
+For each $J$, $X_J$ is a Dedekind complete real Banach lattice with
+$\mathrm{Ball}(X_J)$.
+\end{lemma}
+\begin{proof}\uses{fx:sups,fx:norm}
+The preceding result gives order completeness. A nonempty positive
+unit ball family has upper bound $\one$, so its supremum lies in
+$[0,\one]$. For norm completeness, a Cauchy sequence $(x_i)$ has
+bounded norms, hence is bounded above and below by constant functions.
+Form $b_N=\sup_{i\ge N}x_i$ and $y=\inf_N b_N$ using negation for
+infima. Given $\eps>0$, choose $N$ so that for $n,i\ge N$,
+$|x_n-x_i|\le(\eps/2)\one$. For fixed $n\ge N$ this bounds $b_N$
+above by $x_n+(\eps/2)\one$. Every $b_M$ dominates
+$x_n-(\eps/2)\one$ by taking $i\ge M,N$. Thus
+$\|x_n-y\|_\infty\le\eps/2$. Apply the metric sequence criterion
+for completeness.
+\end{proof}
+
+\begin{lemma}[Restriction and change of variables]\label{fx:masks}\lean{BL.FX.masks}
+\uses{fx:complete}
+On any $X_J$, a clopen $C\subseteq\Omega_J$ gives the positive
+contraction $M_C[f]=[\mathbf{1}_C f]$. A homeomorphism $\theta$ of
+$\Omega_J$ gives a unital isometric linear order automorphism
+$U_\theta[f]=[f\circ\theta]$. Both maps preserve modulus and existing
+nonempty suprema and infima. They satisfy
+\[
+ M_C M_D=M_{C\cap D},\qquad M_C+M_{C^c}=\id,\qquad
+ U_\theta M_C=M_{\theta^{-1}C}U_\theta
+\]
+for clopen $C,D$. A finite disjoint clopen union gives the sum of its
+restriction maps. If $C\subseteq D$ then $M_C\le M_D$ on positive inputs.
+\end{lemma}
+\begin{proof}\uses{fx:cylinders,fx:norm}
+The formulas on representatives preserve bounded Borel functions and
+residual equality. Pointwise calculation proves the identities, positivity
+and modulus formulas. The norm assertions follow from
+$|M_C x|\le|x|$, $U_\theta\one=\one$ and the inverse
+$U_{\theta^{-1}}$. An order isomorphism transports the defining universal
+property of a supremum. If $y=\sup H$ and $t$ bounds every $M_C x$ for
+$x\in H$, then $x\le t+M_{C^c}y$ for each $x\in H$. Consequently
+$y\le t+M_{C^c}y$, hence $M_C y\le t$. Monotonicity gives the upper
+bound property. Negation gives infima.
+\end{proof}
+
+\begin{lemma}[Small values on a dense family of cylinders]\label{fx:borel}\lean{BL.FX.borel}
+\uses{fx:masks,fx:bits}
+Let $J$ be arbitrary, $m\ge1$ a natural number and
+$f:\mathrm{Fin}(m)\to X_J$ satisfy $\sum_i f_i=\one$. There is a
+countable set of cylinder codes with dense open union, each tagged by
+an $i$ with $M_W f_i\le (1/m)\one_W$ on its cylinder $W$.
+\end{lemma}
+\begin{proof}\uses{fx:cylinders,fx:extract}
+Choose representatives $u_i$. On a residual set their sum is one and
+some $u_i$ is at most $1/m$. Replace the Borel sets
+$\{u_i\le1/m\}$ by residually equal opens. Their union contains a
+residual set, hence is dense. Apply the countable selection lemma.
+On each selected cylinder the tagged bound holds off a meagre set,
+as required by the order definition.
+\end{proof}
+
+\begin{definition}[Tail actions and indicators]\label{fx:actions}\lean{BL.FX.actions}
+\uses{fx:bits,fx:masks}
+For $J$ arbitrary, $n\in\N$ and $h:D\to D$ a homeomorphism, let
+$\theta_{n,h}$ replace $t_l$ by $h(t_l)$ when $l>n$, keeping earlier
+$t_l$ and all $s_a$ unchanged. Put $U_{n,h}=U_{\theta_{n,h}}$.
+For clopen $A\subseteq D$ and $l\in\N$ define
+$e_l(A)=\one_{\{t_l\in A\}}\in X_J$.
+\end{definition}
+
+\begin{lemma}[Invariance of finite prescriptions]\label{fx:invariance}\lean{BL.FX.invariance}
+\uses{fx:actions}
+For any $J,h,n$ as above, $\theta_{n,h}$ is a homeomorphism,
+$U_{n,h}e_l(A)=e_l(h^{-1}A)$ when $l>n$, and every cylinder using
+only $t_l$ with $l\le n$ and arbitrary $s_a$ is invariant under
+$\theta_{n,h}$. For a finite family of cylinders one such $n$
+works simultaneously for all $h$.
+\end{lemma}
+\begin{proof}\uses{fx:bits,fx:masks}
+Each component is a continuous evaluation or its composition with $h$,
+and $\theta_{n,h^{-1}}$ is the continuous inverse. Evaluate the
+indicator at each point. Every bit prescribed in an indicated cylinder
+is unchanged, and the same is true for the inverse. Take the maximum
+of zero and all finitely many prescribed distinguished indices.
+\end{proof}
+
+\begin{lemma}[Removing a tail action]\label{fx:tail}\lean{BL.FX.tail}
+\uses{fx:actions}
+For any $J$, homeomorphism $h$ of $D$, $f,g\in X_J$ and $d\in\R$,
+if $\|U_{n,h}f-g\|_\infty\le d$ for every $n\in\N$, then
+$\|f-g\|_\infty\le d$.
+\end{lemma}
+\begin{proof}\uses{fx:invariance,fx:norm,fx:cylinders}
+The hypothesis gives $d\ge0$. If the conclusion fails, for
+representatives $u,v$ the set $\{|u-v|>d\}$ is nonmeagre. Negating
+both if necessary, $\{u-v>d\}$ is nonmeagre. It is the countable union
+of $\{u>r,\ v<s\}$ over rational $r,s$ with $r-s>d$, by density of
+the rationals. Some such Borel set is nonmeagre and agrees residually
+with a nonempty open. Choose a cylinder $W$ inside that open and $n$
+large enough to preserve $W$. Both the original residual condition and
+its pullback by $\theta_{n,h}$ hold on a common residual set, as does
+$|u\circ\theta_{n,h}-v|\le d$. Test at a point of this set in $W$.
+Then $u\circ\theta_{n,h}>r$ and $v<s$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Finite partitions and matching clopens]\label{fx:clopens}\lean{BL.FX.clopens}
+\uses{fx:bits}
+The clopen subsets of $D$ are countable in number. For each integer
+$m\ge1$ there is a partition indexed by $\mathrm{Fin}(m)$ into
+nonempty clopens. For any two nonempty proper clopens $B,S\subset D$
+there is a homeomorphism $h$ of $D$ with $h^{-1}S=B$.
+\end{lemma}
+\begin{proof}\uses{fx:bits}
+A prefix cylinder prescribes the first $r$ bits. These form a countable
+basis since the words of length $r$ form a finite type and every finite
+bit prescription is decided by a long enough prefix. Each clopen is
+compact, so is a finite union of these basis sets, giving countability.
+Refining finitely many prefixes to the largest length expresses each
+nonempty clopen as a finite disjoint union of nonempty prefix cylinders.
+A partition of $D$ into $m$ such cylinders is obtained starting with
+the empty word and replacing one leaf by its two extensions until the
+number of leaves is $m$. Index the leaves by any finite enumeration.
+Each cylinder is homeomorphic to $D$ by prefixing the word, with inverse
+deleting that prefix. Continuity in both directions follows by testing
+each output bit. For a clopen with $m$ pieces, match the partition of
+$D$ to its pieces using these homeomorphisms. The resulting bijection
+and inverse are continuous because preimages of opens are unions of
+opens in clopen pieces. Hence each nonempty clopen is homeomorphic
+to $D$. Match $B$ to $S$ and $B^c$ to $S^c$ separately and glue by
+the same argument.
+\end{proof}
+
+\subsection{Ultralimits and comparison norms}
+
+\begin{lemma}[Scalar tests for a bidual ultralimit]\label{fx:ultra}\lean{BL.FX.ultra}
+\uses{fx:framework}
+Use one fixed ultrafilter $\mathcal U$ on $\N$ containing every tail,
+for example \texttt{hyperfilter}. For any real normed space $G$ and
+bounded sequence $a:\N\to G$ there is a unique $Z_G(a)\in G^{**}$
+satisfying
+\[
+ Z_G(a)(\phi)=\lim_{l\to\mathcal U}\phi(a_l)\qquad(\phi\in G^*).
+\]
+If $\|a_l\|\le b$ eventually, then $\|Z_G(a)\|\le b$. The construction
+is linear on bounded sequences, sends constants to their evaluations
+and satisfies $Z_H(Ta)=T^{**}Z_G(a)$ for bounded linear $T:G\to H$.
+\end{lemma}
+\begin{proof}\uses{fx:adjoint}
+A tail bound implies $b\ge0$. For fixed $\phi$ the image ultrafilter
+contains the compact real interval
+$[-b\|\phi\|,b\|\phi\|]$, so converges to a point in it by the compact
+ultrafilter criterion. Uniqueness holds since $\R$ is Hausdorff.
+Continuity of real addition and multiplication by scalars gives
+linearity in $\phi$, and the interval bound gives continuity of the
+resulting functional with norm at most $b$. It also proves the same
+estimate for any later choice of eventual bound by uniqueness.
+The same scalar limit laws give linearity in $a$. Constant sequences
+and tests $\phi\circ T$ give the remaining identities by extensionality.
+\end{proof}
+
+\begin{lemma}[Charges from moving coordinates]\label{fx:charge}\lean{BL.FX.charge}
+\uses{fx:actions,fx:ultra}
+For each $J$ put $z_A=Z_{X_J}((e_l(A))_l)$ for clopen $A\subseteq D$.
+Then $\|z_A\|\le1$, $z_D=J_{X_J}\one$, and $A\mapsto z_A$ is
+finitely additive. For any bounded linear $R:X_J^{**}\to X_J$ with
+$R J_{X_J}=\id$, the function $f(A)=Rz_A$ satisfies
+$f(A^c)=\one-f(A)$ and $\sum_i f(A_i)=\one$ for every finite clopen
+partition of $D$.
+\end{lemma}
+\begin{proof}\uses{fx:norm,fx:ultra}
+The indicator sequences are bounded by one, the full indicator is
+constant, the empty indicator is zero, and disjoint unions add
+pointwise. Apply linearity first to the ultralimit and then to $R$,
+using the retraction identity on the full indicator.
+\end{proof}
+
+\begin{definition}[Bounded dependent product]\label{fx:bounded}\lean{BL.FX.bounded}
+\uses{fx:framework}
+For a nonempty index type $I$ and real Banach lattices $G_i$, use
+$B(G)=\ell_\infty(i:I,G_i)$, the type \texttt{lp} at exponent
+$\infty$. Its elements are families with bounded coordinate norms.
+Use coordinate order and norm $\sup_i\|x_i\|$. Write $j_i$ for
+insertion into one coordinate, zero elsewhere, and $r_i$ for evaluation.
+\end{definition}
+
+\begin{lemma}[Products and order bounds]\label{fx:product}\lean{BL.FX.product}
+\uses{fx:bounded}
+For any nonempty family as in the definition, $B(G)$ is a Banach
+lattice with positive contractive coordinate maps, $r_i j_i=\id$.
+If every factor has $\mathrm{DC}$ and $\mathrm{Ball}$, so does the
+product.
+\end{lemma}
+\begin{proof}\uses{fx:framework,fx:bounded}
+Use the norm and completeness of \texttt{lp} at infinity. Coordinate
+joins and meets stay bounded since
+$\|a\vee b\|,\|a\wedge b\|\le\|a\|+\|b\|$ by the solid norm lattice
+inequalities. The lattice laws and compatibility follow coordinatewise,
+and solidity by taking the supremum of the coordinate estimates. The
+coordinate formulas give linearity and positivity, and
+$\|r_i x\|\le\|x\|$, $\|j_i a\|=\|a\|$ give the claimed bounds.
+
+For a nonempty family $H$ bounded above by $b$ choose $a\in H$.
+The coordinate suprema $y_i$ exist and $a_i\le y_i\le b_i$, whence
+$|y_i|\le |a_i|+|b_i|$. Thus $\|y_i\|\le\|a\|+\|b\|$, so $y$ belongs
+to the product and is the least upper bound by testing coordinates.
+For nonempty directed positive unit ball families the coordinate
+images are also nonempty directed positive unit ball families, whose
+coordinate suprema have norms at most one by hypothesis. This directly
+gives the product assertion without an initial order bound.
+\end{proof}
+
+\begin{definition}[Rows of comparisons]\label{fx:rows}\lean{BL.FX.rows}
+\uses{fx:bounded,fx:masks}
+A row system consists of a type $J$, a nonempty vertex type $V$,
+a natural $k\ge1$, a row type $A$, and for each $a:A$ a clopen
+$C_a\subseteq\Omega_J$, an injection $v_a:\mathrm{Fin}(k)\to V$ and
+homeomorphisms $\theta_{a,i}$ of $\Omega_J$ for $i\in\mathrm{Fin}(k)$.
+Write $X=X_J$, $Y=\ell_\infty(V,X)$, $U_{a,i}=U_{\theta_{a,i}}$ and
+$T_{a,i}=M_{C_a} U_{a,i}$. On a distinct copy $E$ of the ordered
+vector space $Y$ put
+\[
+ L_a(x)=\sum_{i\in\mathrm{Fin}(k)} T_{a,i}|x_{v_a(i)}|,\qquad
+ p(x)=\sup\big(\{\|x\|_Y\}\cup\{\|L_a(x)\|_\infty:a\in A\}\big).
+\]
+The singleton permits empty row types. Use the same symbols $j_v,r_v$
+for insertion into and evaluation on $E$.
+\end{definition}
+
+\begin{lemma}[Norm and finite coordinates]\label{fx:rownorm}\lean{BL.FX.rownorm}
+\uses{fx:rows}
+For any row system, $p$ makes $E$ a Dedekind complete real Banach
+lattice with $\|x\|_Y\le\|x\|_E\le k\|x\|_Y$. For $b\ge0$ its norm
+bound $\|x\|_E\le b$ is equivalent to
+\[
+ |x_v|\le b\one\quad(v\in V),\qquad L_a(x)\le b\one\quad(a\in A).
+\]
+Each $j_v$ is an isometry, each $r_v$ a contraction, and for signs
+$\epsilon_i\in\{-1,1\}$ one has
+\[\left\|\sum_i\epsilon_i T_{a,i}x_{v_a(i)}\right\|_\infty\le\|x\|_E.\]
+\end{lemma}
+\begin{proof}\uses{fx:product,fx:complete,fx:masks,fx:norm}
+Each term of $L_a$ has norm at most $\|x\|_Y$ by contraction and
+solidity. This gives both bounds on the nonempty real supremum and
+its stated test, since $L_a\ge0$. The lattice triangle inequality
+and positivity give $L_a(x+y)\le L_a(x)+L_a(y)$. The real norm
+triangle inequality now bounds every entry of the supremum by
+$p(x)+p(y)$. Each entry scales by the absolute value of a scalar
+and is monotone in coordinate moduli. Together with the lower norm
+bound this gives a solid norm. A Cauchy sequence for $p$ is Cauchy
+in $Y$ and converges there, hence also for $p$ by the upper bound.
+The unchanged order gives $\mathrm{DC}$ by the product lemma.
+
+Insertion has at most one nonzero entry per row by injectivity,
+so every row norm is at most the inserted norm. The coordinate bound
+gives equality and also bounds $r_v$. Finally the modulus of the
+signed sum is dominated by $L_a(x)$ by the lattice triangle inequality
+and preservation of modulus by each $T_{a,i}$.
+\end{proof}
+
+\begin{lemma}[Passing directed suprema through rows]\label{fx:rowlevi}\lean{BL.FX.rowlevi}
+\uses{fx:rownorm,fx:framework}
+For every row system, $\mathrm{Ball}(E)$ holds.
+\end{lemma}
+\begin{proof}\uses{fx:product,fx:complete,fx:masks,fx:rownorm}
+Take a nonempty directed positive unit ball family $H$.
+In $Y$ its coordinate supremum $y$ exists and satisfies
+$0\le y_v\le\one$. Fix a row $a$. For each choice of $x^i\in H$ the
+sum of $T_{a,i}x^i_{v_a(i)}$ over $i$ is at most $\one$. Indeed,
+by induction on the finite set of indices, starting with any member
+of $H$, directedness gives a single member above all $x^i$.
+Replace entries successively by $T_{a,i}y_{v_a(i)}$. At one step
+freeze the other summands with sum $u$. For every $x^i\in H$ the
+remaining summand is bounded by $\one-u$. Its supremum is
+$T_{a,i}y_{v_a(i)}$ by preservation of suprema, so the bound survives
+this replacement. Induction gives $L_a(y)\le\one$. Thus $y$ lies
+in the required ball and is least in the unchanged order.
+\end{proof}
+
+\subsection{The triangle example}
+
+\begin{definition}[Two changes of variables on triangles]\label{fx:triangle}\lean{BL.FX.triangle}
+\uses{fx:clopens,fx:actions,fx:rows,fx:invariance}
+Choose a partition $A_1,A_2,A_3,A_4$ of $D$ into nonempty clopens
+and homeomorphisms $h_1,h_2$ with
+$h_1^{-1}A_1=A_2^c$, $h_2^{-1}A_3=A_4^c$ by the matching lemma.
+Here and below numbered finite families can be enumerated from one
+on paper. Take $J=\varnothing$, $I=\N\times\{1,2\}$,
+$V=\{o\}\sqcup(I\times\{a,b\})$, with vertices written $o,a_i,b_i$.
+Use $k=2$, full clopen masks, and the following rows for each
+$i=(n,r)\in I$, with the second action always the identity.
+\[
+ (o,a_i,\id),\qquad(a_i,b_i,\id),\qquad(o,b_i,U_{n,h_r}).
+\]
+A triple lists the two vertices and the first action. Denote the
+resulting space by $E_\triangle$ and its coordinate space by $X$.
+\end{definition}
+
+\begin{lemma}[Pair norm and incidence]\label{fx:pairs}\lean{BL.FX.pairs}
+\uses{fx:triangle}
+The rows of $E_\triangle$ have distinct endpoints, cover every vertex
+and use each unordered pair at most once. Its norm is the supremum
+of $\|U|x_v|+|x_w|\|_\infty$ over the listed triples $(v,w,U)$.
+The space is a Dedekind complete Banach lattice with the ball property.
+\end{lemma}
+\begin{proof}\uses{fx:invariance,fx:rownorm,fx:rowlevi}
+The endpoint types distinguish the three rows, and either noncentral
+endpoint determines the index within its type. Every $a_i,b_i$
+occurs, and $I$ is nonempty. The actions are induced by homeomorphisms.
+Each row dominates both coordinate norms by positivity and isometry,
+so the coordinate supremum in the general norm is redundant. Apply
+the two row lemmas.
+\end{proof}
+
+\begin{lemma}[The two sign estimate]\label{fx:edge}\lean{BL.FX.edge}
+\uses{fx:pairs,fx:charge}
+Let $P:E_\triangle^{**}\to E_\triangle$ be a retraction and write
+$C=\|P\|$, $f_v(A)=r_vPj_v^{**}z_A$ for each clopen $A\subseteq D$.
+Each $f_v$ is finitely additive with $f_v(D)=\one$.
+For any listed row $(v,w,U)$ and clopens $A,B\subseteq D$ satisfying
+$U e_l(A)=e_l(B)$ for all sufficiently large $l$,
+\[
+                 \|U f_v(A)-f_w(B)\|_\infty\le C-1 .
+\]
+\end{lemma}
+\begin{proof}\uses{fx:adjoint,fx:charge,fx:ultra,fx:rownorm,fx:norm,fx:masks}
+Naturality of evaluation gives $r_vPj_v^{**}J_X=r_v j_v=\id$.
+Apply the charge lemma. Testing $P$ on $J_{E_\triangle} j_v\one$
+gives $C\ge1$. For both signs $\epsilon$ and large $l$ the vector
+$j_v e_l(A)+\epsilon j_w e_l(B^c)$ has norm at most one. At the
+specified row the two transformed moduli sum to $\one$ and any
+other row meets at most one endpoint. The vectors have norm at most
+two even at earlier indices. Taking the bidual ultralimit gives
+\[
+             \|j_v^{**}z_A+\epsilon j_w^{**}z_{B^c}\|\le1.
+\]
+Write $s=P j_v^{**}z_A$, $t=P j_w^{**}z_{B^c}$. Apply the signed row
+bound to $s+\epsilon t$, using signs $1,\epsilon$ in that order.
+The two resulting expressions have norms at most $C$. Their average is
+\[
+ \tfrac12\big(U(s_v+t_v)+(s_w+t_w)+U(s_v-t_v)-(s_w-t_w)\big)
+ =U f_v(A)+\one-f_w(B).
+\]
+Its norm is at most $C$, giving
+$U f_v(A)-f_w(B)\le(C-1)\one$. The eventual identity also holds
+for $A^c,B^c$ by unitality. Repeating the upper inequality with these
+complements gives its negative counterpart. Use the order unit norm.
+\end{proof}
+
+\begin{proposition}[The lower bound of seven sixths]\label{fx:short}\lean{BL.FX.short}
+\uses{fx:triangle,fx:framework}
+The space $E_\triangle$ is a Dedekind complete real Banach lattice
+with Fatou and Levi. Every retraction from its bidual has norm at
+least $7/6$, so no positive contractive retraction exists.
+\end{proposition}
+\begin{proof}\uses{fx:pairs,fx:levi,fx:edge,fx:tail,fx:invariance,fx:norm}
+The structural assertions follow from the pair and scaling lemmas.
+Fix a retraction $P$. Write $f=f_o$, $d=\|P\|-1$ as in the two sign
+estimate. For any clopen $B$ and $i=(n,r)$ the first two rows and
+the norm triangle inequality give $\|f(B)-f_{b_i}(B)\|_\infty\le2d$.
+For a clopen $A$ put $B=h_r^{-1}A$. The last row has the required
+eventual identity for $l>n$, so
+$\|U_{n,h_r} f(A)-f(B)\|_\infty\le3d$ for every $n$. Remove the tail
+action. Substitution of $(r,A)=(1,A_1),(2,A_3)$ and additivity give
+\[
+ f(A_1)+f(A_2)\ge(1-3d)\one,\qquad
+ f(A_3)+f(A_4)\ge(1-3d)\one .
+\]
+The left sides add to $\one$, so $1\ge2-6d$ by reflection of scalar
+inequalities. Thus $\|P\|\ge7/6$.
+\end{proof}
+
+\begin{definition}[Decreasing net test]\label{fx:oc}\lean{BL.FX.oc}
+\uses{fx:framework}
+For a real Banach lattice $G$, an order null net $(x_i)$ admits a
+net $u_j\downarrow0$ with $|x_i|\le u_j$ eventually in $i$ for each
+$j$. Here $u_j\downarrow0$ means antitone with greatest lower bound
+zero. A real linear functional $\phi:G\to\R$ is order continuous if
+$\phi(x_i)\to0$ for every order null net. Say a real linear functional
+passes the decreasing net test if for every nonempty downward directed $H\subseteq G_+$
+with $\inf H=0$, and every $\eps>0$, there is $a\in H$ such that
+$|\phi(b)|<\eps$ for all $b\in H$ with $b\le a$.
+\end{definition}
+
+\begin{lemma}[Boundedness from the decreasing net test]\label{fx:ocbound}\lean{BL.FX.ocbound}
+\uses{fx:oc}
+Let $G$ be a real Banach lattice. Order continuity implies the decreasing
+net test, and every linear functional passing the test is bounded.
+\end{lemma}
+\begin{proof}\uses{fx:framework}
+Index $H$ by its reverse order. Its inclusion net decreases to zero
+and is its own order bound, so order continuity implies the test.
+Conversely the test implies convergence of the functional to zero
+along every decreasing net with infimum zero. Apply it to the range
+and take any index realizing the witness.
+
+If a linear functional is bounded in absolute value on the positive
+unit ball by $b\ge0$, then it is bounded by $2b$ on the whole unit
+ball by positive and negative parts, hence continuous by scaling.
+Otherwise choose $a_n\ge0$ with $\|a_n\|\le1$ and
+$|\phi(a_n)|>2^n$. Put $x_n=2^{-n}a_n$. The series $\sum_n x_n$
+converges by comparison of norms with the geometric series and
+completeness. Its tails $y_N=\sum_{n\ge N}x_n$ converge in norm to zero
+and decrease to zero in order. Indeed finite tail sums are positive,
+the positive cone is closed by continuity of modulus, and
+$y_N-y_{N+1}=x_N\ge0$. Every lower bound is at most the norm limit
+by closedness of the same cone. The test gives $\phi(y_N)\to0$,
+so $\phi(x_N)=\phi(y_N)-\phi(y_{N+1})\to0$, contradicting
+$|\phi(x_N)|>1$.
+\end{proof}
+
+\begin{lemma}[Vanishing on the countable cube]\label{fx:nocube}\lean{BL.FX.nocube}
+\uses{fx:oc,fx:triangle}
+For $X=X_{\varnothing}$ every $\phi\in X^*$ passing the decreasing
+net test is zero.
+\end{lemma}
+\begin{proof}\uses{fx:cylinders,fx:masks,fx:norm,fx:bits}
+The cylinder codes are countable since the bit type is countable
+and each finite support admits finitely many assignments. Enumerate
+all cylinders as $W_n$ for $n\ge0$, allowing repetitions. Fix
+$\eps>0$. Within each $W_n$ take $r$ fresh bits. Their $2^r$ assignments
+split it into that many disjoint nonempty subcylinders. The sum of
+the values of the positive dual modulus $|\phi|$ on their indicators
+is at most $|\phi|(\one)$. Choosing $2^r$ larger than
+$|\phi|(\one)2^{n+1}/\eps$ gives a subcylinder $V_n$ with
+$|\phi|(\one_{V_n})<2^{-n-1}\eps$.
+
+Let $B_N=\bigcup_{n<N}V_n$. Their union over $N$ is dense open
+since it meets every basic cylinder. For $x\ge0$ the vectors
+$x-M_{B_N}x$ decrease to zero in order. Indeed, any lower bound
+satisfies the countably many inequalities simultaneously on a
+residual set. Intersect with the dense open union, where for each
+point a term is zero. This proves that lower bound is at most zero.
+For all $N$, the dual inequality \texttt{BL.abs\_eval\_le} gives
+\[
+ |\phi(M_{B_N}x)|\le |\phi|(M_{B_N}x)
+ \le\|x\|_\infty\sum_{n<N}|\phi|(\one_{V_n})
+ \le\|x\|_\infty\eps .
+\]
+Here the indicator of a union is bounded by the sum, so overlap
+causes no problem. Apply the test to the remainders with tolerance
+$\eps$ to obtain $|\phi(x)|\le (1+\|x\|_\infty)\eps$.
+Let $\eps$ decrease to zero and use $x=x^+-x^-$ for general $x$.
+\end{proof}
+
+\begin{corollary}[The order continuous dual is zero]\label{fx:nodual}\lean{BL.FX.nodual}
+\uses{fx:oc,fx:triangle}
+Every real linear functional on $E_\triangle$ passing the decreasing
+net test vanishes. In particular the order continuous dual of this example is zero.
+\end{corollary}
+\begin{proof}\uses{fx:nocube,fx:rownorm,fx:ocbound}
+The preceding boundedness lemma permits us to work in $E_\triangle^*$.
+For each $v$, composing with $j_v$ preserves the test. The inserted
+family is still downward directed with infimum zero by checking $v$
+and all other coordinates separately. A witnessing member in the image
+comes from one in the original family, and order is preserved. Thus the
+functional vanishes on every single insertion. For $x\ge0$ consider
+$x-\sum_{v\in F}j_v x_v$ over finite subsets $F$ of vertices.
+The remainders are positive, downward directed by union, and any lower
+bound is at most zero by testing each coordinate after including it.
+Their functional values all equal the value at $x$. The test makes
+this value zero. Positive and negative parts finish the proof.
+\end{proof}
+
+\subsection{Comparisons of arbitrary finite size}
+
+\begin{definition}[Finite subsets]\label{fx:subsets}\lean{BL.FX.subsets}
+For a type $\Lambda$ and $r\in\N$, write $[\Lambda]^r$ for the subtype
+of finite subsets of $\Lambda$ of cardinality $r$. Write $\aleph_k$
+for the cardinal indexed by the finite ordinal $k$.
+\end{definition}
+
+\begin{lemma}[A free finite set]\label{fx:free}\lean{BL.FX.free}
+\uses{fx:subsets}
+Let $k\ge1$, $|\Lambda|=\aleph_k$, and let
+$F:[\Lambda]^{k-1}\to\mathcal P(\Lambda)$ have countable values.
+There exists $H\in[\Lambda]^k$ such that
+$t\notin F(H\setminus\{t\})$ for every $t\in H$.
+\end{lemma}
+\begin{proof}\uses{fx:subsets}
+For $k=1$ take a singleton outside $F(\varnothing)$ using
+$\aleph_0<\aleph_1$. For the step from $r\ge1$ to $k=r+1$, take
+$\Lambda_0\subseteq\Lambda$ of size $\aleph_r$ as the range of an
+embedding of a type of that cardinal. Finite subsets of the infinite
+$\Lambda_0$ have cardinality $\aleph_r$ as a family, so
+$[\Lambda_0]^r$ has cardinality at most $\aleph_r$. View these subsets
+in $\Lambda$ by the inclusion. Since each value is countable,
+\[
+ \left|\Lambda_0\cup\bigcup_{v\in[\Lambda_0]^r}F(v)\right|
+ \le \aleph_r+\aleph_r\cdot\aleph_0=\aleph_r<\aleph_{r+1}.
+\]
+Take $t$ outside that union. On $[\Lambda_0]^{r-1}$ use
+$w\mapsto F(w\cup\{t\})\cap\Lambda_0$, interpreted by inverse image
+along the inclusion. Its values are countable by injectivity.
+Induction yields $H_0$ of size $r$. In $H=H_0\cup\{t\}$ the condition
+for $t$ holds by its choice, and for $u\in H_0$ use
+$H\setminus\{u\}=(H_0\setminus\{u\})\cup\{t\}$ and the induction
+condition at $u$.
+\end{proof}
+
+\begin{definition}[Vertices and faces]\label{fx:faces}\lean{BL.FX.faces}
+\uses{fx:subsets}
+For each $k\ge2$ use $\Lambda=\texttt{(Cardinal.aleph k).out}$
+in universe zero. Its cardinality is $\aleph_k$ by
+\texttt{Cardinal.mk\_out}. Set
+$V=[\Lambda]^{k-1}$, $\mathcal H=[\Lambda]^k$. For each $H\in\mathcal H$
+choose a bijection $t_H:\mathrm{Fin}(k)\to H$ and write
+$v_j(H)=H\setminus\{t_H(j)\}$. The enumeration is fixed before the
+row labels are used.
+\end{definition}
+
+\begin{lemma}[Two vertices determine their face]\label{fx:incidence}\lean{BL.FX.incidence}
+\uses{fx:faces}
+For $k\ge2$, both $V$ and $\mathcal H$ are nonempty,
+$j\mapsto v_j(H)$ is injective, and distinct faces have at most
+one common vertex.
+\end{lemma}
+\begin{proof}\uses{fx:subsets}
+The infinite carrier contains $k$ distinct points. Removing one
+point gives size $k-1$. For distinct indices $i,j$, $t_H(i)$ belongs
+to $v_j(H)$ and is missing from $v_i(H)$. Moreover every element of
+$H$ belongs to at least one of these two vertices. Thus their union is
+$H$. Two common distinct vertices would give identical faces.
+\end{proof}
+
+\begin{definition}[Labels and the space of width k]\label{fx:knorm}\lean{BL.FX.knorm}
+\uses{fx:faces,fx:incidence,fx:clopens,fx:actions,fx:rows,fx:invariance}
+For $k\ge2$ use $J=\mathcal H$, $X=X_{\mathcal H}$,
+$\Omega=\Omega_{\mathcal H}$, and the vertex type $V$ above.
+Let $\mathcal A$ be the type of nonempty proper clopens in $D$.
+Choose a clopen partition $(B_j)_{j\in\mathrm{Fin}(k)}$ into nonempty
+pieces and homeomorphisms $h_{j,S}$ with $h_{j,S}^{-1}S=B_j$
+for $S\in\mathcal A$. Each $B_j$ is proper since $k\ge2$.
+The label type $Q=\N\times(\mathrm{Fin}(k)\to\mathcal A)$ is countable
+by the clopen lemma and countability of finite products. Fix an
+injection $d:Q\to\N$. Let $L_q$ be the prefix cylinder with $d(q)$
+zeros followed by one. For $q=(n,(S_j)_j)$ use
+\[
+ C_{H,q}=\{\omega:s_H(\omega)\in L_q\},\qquad
+ U_{q,j}=U_{n,h_{j,S_j}}.
+\]
+Define $E_k$ by the row system of pairs $(H,q)$, using mask $C_{H,q}$,
+vertices $v_j(H)$ and actions $U_{q,j}$. Thus $E_k$ has norm
+\[
+ \|x\|_k=\sup\left(\{\|x\|_Y\}\cup
+ \left\{\left\|M_{C_{H,q}}\sum_j U_{q,j}|x_{v_j(H)}|\right\|_\infty:
+                    H\in\mathcal H,\ q\in Q\right\}\right),
+ \quad Y=\ell_\infty(V,X).
+\]
+\end{definition}
+
+\begin{lemma}[Label masks and structure]\label{fx:geometry}\lean{BL.FX.geometry}
+\uses{fx:knorm,fx:framework}
+For $k\ge2$ the masks are clopen and invariant under every tail action.
+For fixed $H$ different labels give disjoint nonempty masks.
+The space $E_k$ is a Dedekind complete real Banach lattice satisfying
+$\mathrm{Ball}(E_k)$ and $\|x\|_Y\le\|x\|_k\le k\|x\|_Y$.
+\end{lemma}
+\begin{proof}\uses{fx:invariance,fx:incidence,fx:rownorm,fx:rowlevi}
+The prefixes for different labels disagree at the first one of the
+shorter prefix. Each can be extended by zeros and placed in $s_H$.
+The evaluation $s_H$ is continuous and fixed by all the changes of
+variables. Thus the mask claims follow. The face injections and the
+homeomorphisms supply the hypotheses of both row lemmas.
+\end{proof}
+
+\subsection{Localizing arbitrary retractions}
+
+\begin{lemma}[Positive decomposition of a bounded map]\label{fx:regular}\lean{BL.FX.regular}
+\uses{fx:complete,fx:framework}
+For any $J$ and $X=X_J$, every bounded real linear map
+$R:X^{**}\to X$ is a difference of two bounded positive linear maps.
+\end{lemma}
+\begin{proof}\uses{fx:norm,fx:sups}
+The scoped dual lattice and solid norm apply twice. For $z\ge0$ put
+$q(z)=\sup\{Ru:0\le u\le z\}$. The set contains zero and is bounded
+above by $\|R\|\|z\|\one$ by solidity and the order unit formula.
+Thus $0\le q(z)\le\|R\|\|z\|\one$ and $Rz\le q(z)$.
+
+For $z,w\ge0$ the interval $[0,z+w]$ is $[0,z]+[0,w]$ by
+\texttt{BL.interval\_sum\_pos}. Linearity gives
+$q(z+w)\le q(z)+q(w)$. For the reverse inequality,
+$Ru+Rv\le q(z+w)$ for $u\in[0,z]$, $v\in[0,w]$. Subtract $Rv$
+and take the supremum in $u$, then subtract $q(z)$ and take the
+supremum in $v$. Positive scaling of the interval and the order
+isomorphism of positive scaling in $X$ give $q(cz)=cq(z)$ for
+$c>0$. At zero use the bound.
+
+For $x=u-v$ with $u,v\ge0$, set $Qx=q(u)-q(v)$. The value agrees
+for any two decompositions because $u+v'=u'+v$ and $q$ is additive.
+Use $u=x^+$ and $v=x^-$ to define it everywhere. Adding pairs,
+scaling them by nonnegative scalars, and swapping them for negation
+proves real linearity. Since $0\le x^\pm\le |x|$,
+$\|Qx\|\le2\|R\|\|x\|$. Both $Q$ and $Q-R$ are positive and bounded,
+and $R=Q-(Q-R)$.
+\end{proof}
+
+\begin{definition}[Order limits with a decreasing bound]\label{fx:control}\lean{BL.FX.control}
+\uses{fx:complete}
+For $X=X_J$ and a nonempty directed preorder $I$, write
+$a_i\longrightarrow_o a$ for the following sufficient form of order
+convergence in $X$. There is an antitone $u:I\to X$ with
+$\inf_i u_i=0$ and $|a_i-a|\le u_i$ for every $i$. Use
+$\mathrm{IsGLB}(\mathrm{range}(u),0)$ for the infimum condition.
+\end{definition}
+
+\begin{lemma}[Calculus of order limits]\label{fx:calculus}\lean{BL.FX.calculus}
+\uses{fx:control,fx:masks}
+For $X=X_J$ and a nonempty directed preorder $I$, positive antitone
+nets have limits in this sense. Such limits respect eventual inequalities,
+are unique, and commute with finite linear combinations, modulus,
+$M_C$ and $U_\theta$.
+\end{lemma}
+\begin{proof}\uses{fx:complete,fx:masks}
+If $a_i$ is positive antitone, take $a=\inf_i a_i$ and $u_i=a_i-a$.
+This has infimum zero by translation. The zero net controls constants.
+For controls $u,v$, a lower bound $b$ of the sums $u_i+v_i$ satisfies
+$b\le u_i+v_j$ for arbitrary $i,j$ by passing to a common later index.
+For fixed $j$, $b-v_j\le0$, and taking the other infimum gives $b\le0$.
+Thus $u+v$ is a control for sums. For scalar multiplication by $c$
+use $|c|u$, by the order isomorphism when $c\ne0$, and the zero
+control otherwise. For modulus use
+$\big||a_i|-|a|\big|\le|a_i-a|$, a consequence of the two order
+triangle inequalities. Each indicated map preserves modulus, order,
+zero and infima, so maps controls to controls.
+
+If $a_i\le b_i$ eventually and the two limits have controls $u,v$,
+then $a-b\le u_i+v_i$ eventually. It holds for every $i$ by going to
+a later index where it holds and using antitonicity. Hence $a\le b$.
+Two limits of the same net agree by applying this in both directions.
+\end{proof}
+
+\begin{definition}[Finite clopen partitions]\label{fx:partitions}\lean{BL.FX.partitions}
+\uses{fx:masks,fx:adjoint}
+For $X=X_J$ take the directed set of finite subsets $F$ of
+$\mathrm{Clopens}(\Omega_J)$ ordered by inclusion. Its cells are indexed
+by $\sigma:F\to\{0,1\}$, with
+\[
+ D_{F,\sigma}=\{\omega:\forall C\in F,\
+                  (\omega\in C\ \Longleftrightarrow\ \sigma(C)=1)\}.
+\]
+Allow empty cells. For any bounded linear $R:X^{**}\to X$ define
+\[
+ Q_F(R)=\sum_\sigma M_{D_{F,\sigma}} R M_{D_{F,\sigma}}^{**}.
+\]
+\end{definition}
+
+\begin{lemma}[Refinement and commutation]\label{fx:refine}\lean{BL.FX.refine}
+\uses{fx:partitions}
+Let $X=X_J$ and $R:X^{**}\to X$ be bounded and linear. If $R$
+is positive and $z\ge0$, the net $Q_F(R)z$ is positive antitone.
+For every $R$ one has $M_CQ_F(R)=Q_F(R)M_C^{**}$ whenever $C\in F$.
+If in addition $RJ_X=\id$ then $Q_F(R)J_X=\id$.
+\end{lemma}
+\begin{proof}\uses{fx:masks,fx:adjoint}
+The cells are clopen by finite intersection. Each point has a unique
+membership pattern, giving a disjoint cover and
+$\sum_\sigma M_{D_{F,\sigma}}=\id$. For $F\subseteq G$, a cell $B$
+of $G$ is contained in the cell $D$ of its restricted pattern on $F$.
+For positive $R,z$ the inequalities
+$0\le M_B^{**}z\le M_D^{**}z$ follow by positivity of the second
+adjoints of $M_B$ and $M_D-M_B$. Thus
+\[
+ 0\le M_B Q_G(R)z=M_B R M_B^{**}z
+       \le M_B R M_D^{**}z=M_B Q_F(R)z.
+\]
+Only the corresponding pattern survives each restriction, with all
+terms zero if $B$ is empty. Sum over the fine cells.
+
+For the identity on $J_X$ use $M_D^{**}J_X=J_XM_D$ and $M_D^2=M_D$
+in each summand. If $C\in F$, each cell is contained in $C$ or
+disjoint from $C$. Composing a summand on the left with $M_C$ or
+on the right with $M_C^{**}$ respectively keeps it or kills it
+in exactly the same cases.
+\end{proof}
+
+\begin{lemma}[Limit of the compressions]\label{fx:localize}\lean{BL.FX.localize}
+\uses{fx:partitions,fx:control}
+For $X=X_J$ and bounded linear $R:X^{**}\to X$ there is a linear
+$S:X^{**}\to X$ with $Q_F(R)z\longrightarrow_o Sz$ for all $z$.
+If $R J_X=\id$ then $S J_X=\id$. For every clopen $C$,
+$S M_C^{**}=M_C S$.
+\end{lemma}
+\begin{proof}\uses{fx:regular,fx:refine,fx:calculus}
+Split $R=R_1-R_2$ into bounded positive maps and $z=z^+-z^-$.
+The four nets $Q_F(R_i)z^\pm$ are positive antitone. Their signed
+combination has a limit in this sense, giving $Sz$. Uniqueness and
+linearity of each $Q_F(R)$ give additivity and real homogeneity by
+the calculus lemma. The identity on $J_X$ follows by uniqueness for
+constant nets. For fixed $C$, all $F$ containing $\{C\}$ give
+commutation, so take order limits on both sides, using
+preservation by $M_C$ and equality from eventual equality.
+\end{proof}
+
+\begin{lemma}[Finite sign averaging]\label{fx:average}\lean{BL.FX.average}
+\uses{fx:rownorm,fx:partitions}
+Let $E$ be any row space over $X=X_J$, let $P:E^{**}\to E$ be
+bounded linear, and write $R_v=r_vPj_v^{**}$. For a finite type $I$,
+injection $w:I\to V$, $z:I\to X^{**}$ and any finite clopen family
+$F$, one has
+\[
+ \left\|\sum_i j_{w(i)} Q_F(R_{w(i)})z_i\right\|_E
+ \le\|P\|\left\|\sum_i j_{w(i)}^{**}z_i\right\|.
+\]
+\end{lemma}
+\begin{proof}\uses{fx:refine,fx:adjoint,fx:masks,fx:rownorm}
+Write $D_\sigma$ for the cells of $F$. Average uniformly over all
+assignments of signs $\epsilon_{i,\sigma}\in\{-1,1\}$, a finite
+nonempty set even for $I=\varnothing$. Each sign has average zero
+by the bijection flipping that sign. Products of distinct signs
+have average zero by flipping the first one, and squared signs have
+average one.
+
+Define $D_\epsilon$ on $E$ by applying
+$A_i=\sum_\sigma\epsilon_{i,\sigma}M_{D_\sigma}$ at $w(i)$ and
+the identity elsewhere. This is well defined by injectivity.
+On each cell $A_i$ multiplies the input by one sign. Thus $|A_i x|=|x|$
+for every $x\in X$, so the resulting family is bounded and the row norm is
+unchanged. Thus $D_\epsilon$ is linear of norm at most one. For
+$u=\sum_i j_{w(i)}^{**}z_i$,
+\[
+ D_\epsilon^{**}u
+   =\sum_{i,\sigma}\epsilon_{i,\sigma}
+       j_{w(i)}^{**}M_{D_\sigma}^{**}z_i
+\]
+by $D_\epsilon j_{w(i)}=j_{w(i)} A_i$. Every vector
+$D_\epsilon P D_\epsilon^{**}u$ has norm at most $\|P\|\|u\|$.
+At a vertex outside the image of $w$ the linear expansion has only
+single signs and averages to zero. At $w(b)$ it is
+\[
+ \sum_{\tau,i,\sigma}\epsilon_{b,\tau}\epsilon_{i,\sigma}
+ M_{D_\tau}r_{w(b)}Pj_{w(i)}^{**}M_{D_\sigma}^{**}z_i .
+\]
+Finite sums commute with averaging. Only $i=b$ and $\sigma=\tau$
+survive, giving $Q_F(R_{w(b)})z_b$. This identifies the average
+coordinatewise. Its norm satisfies the same bound by the triangle
+inequality divided by the number of assignments.
+\end{proof}
+
+\begin{lemma}[Simultaneous diagonal maps]\label{fx:diagonal}\lean{BL.FX.diagonal}
+\uses{fx:rownorm,fx:framework,fx:masks}
+For any row space $E$ over $X=X_J$ and retraction $P:E^{**}\to E$,
+there are bounded real linear maps $S_v:X^{**}\to X$ for all $v\in V$
+such that
+\[
+ S_vJ_X=\id,\qquad S_vM_C^{**}=M_C S_v\quad(C\text{ clopen}).
+\]
+Simultaneously for every finite type $I$, injection $w:I\to V$ and
+$z:I\to X^{**}$,
+\[
+ \left\|\sum_i j_{w(i)} S_{w(i)}z_i\right\|_E
+ \le\|P\|\left\|\sum_i j_{w(i)}^{**}z_i\right\|.
+\]
+\end{lemma}
+\begin{proof}\uses{fx:adjoint,fx:localize,fx:calculus,fx:average,fx:rownorm}
+Set $R_v=r_vPj_v^{**}$. Then $R_vJ_X=r_v j_v=\id$.
+Choose the linear maps $S_v$ from the compression limits independently
+of $I,w,z$. For a fixed finite test let $b$ be the nonnegative right
+side and $y_F=\sum_i j_{w(i)} Q_F(R_{w(i)})z_i$.
+The averaging lemma gives $\|y_F\|_E\le b$ for all $F$.
+Each coordinate of $y_F$ converges in order to the
+corresponding coordinate of $y=\sum_i j_{w(i)} S_{w(i)}z_i$.
+At vertices in the image this is precisely the compression limit,
+and elsewhere it is the constant zero limit.
+
+Thus $|(y_F)_v|\le b\one$ passes to the limit for each $v$.
+For any one row the inequality $L_a(y_F)\le b\one$ passes to the
+limit by preservation under modulus, the two types of maps and
+finite sums. This proves $\|y\|_E\le b$. In particular the singleton
+test gives
+$\|S_v z\|_\infty\le\|P\|\|j_v^{**}z\|\le\|P\|\|z\|$ by isometry of
+$j_v$ and the adjoint estimate. This supplies continuity of every
+$S_v$.
+\end{proof}
+
+\subsection{Forcing a large projection norm}
+
+\begin{lemma}[Large values on dense open unions]\label{fx:covers}\lean{BL.FX.covers}
+\uses{fx:knorm,fx:charge}
+Fix $k,m\ge2$ and let $S_v:X^{**}\to X$ be retractions for every
+vertex of $E_k$. Write $f_v(A)=S_v z_A$ for clopen $A\subseteq D$ and
+$c_m=1-1/m$. For each $v$ there is a countable family $\mathcal W_v$
+of cylinder codes with dense open union. Each code has a tag
+$S\in\mathcal A$ with
+\[
+                       M_W f_v(S)\ge c_m\one_W
+\]
+on its cylinder $W$.
+\end{lemma}
+\begin{proof}\uses{fx:clopens,fx:borel,fx:charge,fx:masks}
+Take a partition into $m$ nonempty clopens $A_i$. The sum of
+$f_v(A_i)$ is $\one$. Apply the small values lemma and replace each
+index tag $i$ by $S=A_i^c$, a nonempty proper clopen. Restrict
+$f_v(S)=\one-f_v(A_i)$ to the cylinder. This proves the inequality
+without any sign assumption on the functions.
+\end{proof}
+
+\begin{lemma}[Choosing an unused coordinate]\label{fx:choose}\lean{BL.FX.choose}
+\uses{fx:knorm,fx:covers}
+For $k,m\ge2$ and the maps and charges of the previous lemma there
+are $H\in\mathcal H$, $q=(n,(S_j)_j)\in Q$ and a clopen
+$W\subseteq\Omega$ such that, writing $C=C_{H,q}$ and $w_j=v_j(H)$,
+\[
+ W\cap C\ne\varnothing,\qquad
+ M_W f_{w_j}(S_j)\ge c_m\one_W\quad\text{for all }j.
+\]
+Both $W$ and $C$ are invariant under each change of variables
+defining $U_{q,j}$.
+\end{lemma}
+\begin{proof}\uses{fx:covers,fx:free,fx:cylinders,fx:invariance,fx:geometry,fx:masks}
+Choose the tagged families for all $v$. Let $F(v)\subseteq\Lambda$
+be the union of all faces $K$ for which some code in $\mathcal W_v$
+uses $s_K$. Each code prescribes finitely many bits and each face is
+finite, so $F(v)$ is countable. Apply the free set lemma. For the
+resulting $H$, use of $s_H$ at $w_j$ would imply
+$t_H(j)\in F(w_j)$, contradicting freeness.
+
+The $k$ dense open unions for $w_j$ have a common point, since a
+finite intersection of dense opens is dense in the nonempty cube.
+At that point select one cylinder $W_j$ from each family with its tag
+$S_j$, and take $W=\bigcap_j W_j$. Restriction from $W_j$ to $W$
+gives the claimed inequalities. Choose $n$ bounding all distinguished
+indices in the chosen codes, so their intersection is invariant under
+each indicated change. With the resulting $q$, replace $s_H$ at the
+chosen point by an element of $L_q$. The point remains in each
+$W_j$ and now belongs to $C$. The mask invariance was proved above.
+\end{proof}
+
+\begin{lemma}[A bidual input in the unit ball]\label{fx:input}\lean{BL.FX.input}
+\uses{fx:knorm,fx:charge}
+Let $k\ge2$, $H\in\mathcal H$, $q=(n,(S_j)_j)\in Q$,
+$C=C_{H,q}$ and $w_j=v_j(H)$. Then
+\[
+             \left\|\sum_j j_{w_j}^{**} M_C^{**} z_{S_j}\right\|\le1
+             \quad\text{in }E_k^{**}.
+\]
+\end{lemma}
+\begin{proof}\uses{fx:geometry,fx:incidence,fx:invariance,fx:rownorm,fx:masks,fx:ultra}
+Take $x_l=\sum_j j_{w_j}M_Ce_l(S_j)$. Injectivity gives precisely
+these entries on the specified vertices and zero elsewhere. The
+coordinate norms are at most one, so $\|x_l\|_k\le k$ always.
+For $l>n$ test the chosen row. All its input functions are positive.
+Invariance of $C$ and the prescription $h_{j,S_j}^{-1}S_j=B_j$ give
+\[
+ L_{H,q}(x_l)= M_C\sum_j e_l(B_j)=\one_C .
+\]
+For another label $q'$ on $H$, every action fixes $C$, and
+$M_{C_{H,q'}}M_C=0$, so that row vanishes. For a different face
+at most one vertex appears, hence its row has norm at most one.
+The row test gives $\|x_l\|_k\le1$ eventually. Its bidual ultralimit
+has norm at most one and is the displayed sum by linearity and
+naturality for each fixed composition $j_{w_j}M_C$.
+\end{proof}
+
+\begin{lemma}[The output comparison]\label{fx:output}\lean{BL.FX.output}
+\uses{fx:choose,fx:diagonal}
+For $k,m\ge2$, let $P:E_k^{**}\to E_k$ be a retraction, take
+the maps of the diagonal lemma and the data $H,q,W,C,w_j,S_j$
+of the unused coordinate lemma for these maps. With $f_v(A)=S_v z_A$,
+\[
+  k(1-1/m)\le\left\|\sum_j j_{w_j}M_C f_{w_j}(S_j)\right\|_k
+             \le\|P\|.
+\]
+\end{lemma}
+\begin{proof}\uses{fx:input,fx:diagonal,fx:incidence,fx:masks,fx:norm,fx:rownorm}
+Apply the diagonal inequality to the injection $j\mapsto w_j$ and
+the inputs $M_C^{**}z_{S_j}$. Commutation gives the middle expression
+as the output norm. The input lemma gives the upper estimate.
+
+Write $y$ for this output and $B=W\cap C$. Restrict the large values
+inequalities to $B$ and use $B\subseteq C$ and $|x|\ge x$ to get
+$M_B|M_C f_{w_j}(S_j)|\ge c_m\one_B$. Because each transformation
+preserves $B$, it commutes with $M_B$ and fixes $\one_B$.
+Apply it to each inequality and add, obtaining
+$M_B L_{H,q}(y)\ge k c_m\one_B$. The nonempty clopen $B$ has
+$\|\one_B\|_\infty=1$. Solidity, $c_m\ge0$ and contractivity of
+$M_B$ now give the lower estimate from this row alone.
+\end{proof}
+
+\begin{lemma}[Sharp lower estimate]\label{fx:lower}\lean{BL.FX.lower}
+\uses{fx:knorm,fx:framework}
+For every $k\ge2$ and every retraction $P:E_k^{**}\to E_k$ one has
+$\|P\|\ge k$.
+\end{lemma}
+\begin{proof}\uses{fx:geometry,fx:diagonal,fx:choose,fx:output}
+Choose the simultaneous maps for $P$. For every integer $m\ge2$
+the unused coordinate and output lemmas give $\|P\|\ge k-k/m$.
+If $\|P\|<k$, take an integer $m>\max(1,k/(k-\|P\|))$ to
+contradict that inequality.
+\end{proof}
+
+\subsection{Positive attainment and the bounded product}
+
+\begin{lemma}[An order unit in the bidual]\label{fx:unit}\lean{BL.FX.unit}
+\uses{fx:framework}
+Let $Y$ be a real Banach lattice with $e\ge0$, $\|e\|=1$ and
+$|x|\le\|x\|e$ for every $x\in Y$. Then for positive $\phi\in Y^*$
+one has $\|\phi\|=\phi(e)$. For every $z\in Y^{**}$ one has
+$|z|\le\|z\|J_Y e$.
+\end{lemma}
+\begin{proof}\uses{fx:adjoint}
+Monotonicity gives $|\phi(x)|\le\|x\|\phi(e)$ and testing at $e$
+gives the reverse norm inequality. Now
+$\pm z(\phi)\le\|z\|\|\phi\|=\|z\|J_Y e(\phi)$ for every positive
+$\phi$. This is precisely the pair of dual order inequalities whose
+join gives the conclusion.
+\end{proof}
+
+\begin{lemma}[Extending a positive partial inverse by one dimension]\label{fx:step}\lean{BL.FX.step}
+\uses{fx:unit,fx:framework}
+Let $Y,e$ satisfy the order unit hypotheses of the previous lemma
+and suppose $\mathrm{DC}(Y)$. Let $M\subseteq Y^{**}$ be a linear
+subspace containing $J_Y(Y)$ and $T:M\to Y$ an algebraic positive
+linear map with $T J_Y=\id$. For $z\notin M$, $T$ extends positively
+to $M+\R z$.
+\end{lemma}
+\begin{proof}\uses{fx:unit}
+Both $-\|z\|J_Y e$ and $\|z\|J_Y e$ lie in $M$ and bound $z$
+from below and above. The set $\{Tw:w\in M,\ w\le z\}$ is therefore
+nonempty and bounded above by $\|z\|e$. Its supremum $a$ satisfies
+$Tw\le a\le Tw'$ whenever $w,w'\in M$ and $w\le z\le w'$,
+the second inequality following since each such $Tw'$ is an upper
+bound. Set $\widetilde T(w+\lambda z)=Tw+\lambda a$.
+Representations are unique since two differing coefficients would
+place $z$ in $M$. Adding and scaling representations proves linearity.
+
+If $w+\lambda z\ge0$ and $\lambda>0$, then
+$-w/\lambda\le z$, giving $-Tw/\lambda\le a$. For $\lambda<0$,
+$z\le-w/\lambda$ gives $a\le-Tw/\lambda$. Both imply
+$Tw+\lambda a\ge0$. At $\lambda=0$ use positivity of $T$.
+\end{proof}
+
+\begin{lemma}[Positive retraction in the order unit norm]\label{fx:extend}\lean{BL.FX.extend}
+\uses{fx:unit,fx:framework}
+For $Y,e$ satisfying the order unit hypotheses and $\mathrm{DC}(Y)$
+there exists a positive contractive retraction $R:Y^{**}\to Y$.
+\end{lemma}
+\begin{proof}\uses{fx:step,fx:adjoint,fx:unit}
+Order by inclusion the graphs in $Y^{**}\times Y$ of all positive
+partial inverses as in the one dimensional extension lemma.
+The initial graph consists of $(J_Y y,y)$, a function on its domain
+by injectivity and positive by reflection of order. For a nonempty
+chain, the union is a graph since any two pairs lie together in some
+member. The same observation gives closure under addition, and
+each pair belongs to a member giving closure under scaling and
+positivity. The union contains the initial graph. Thus it is an
+admissible upper bound, and for the empty chain take the initial graph.
+Apply \texttt{zorn\_subset}. The maximal graph must have full domain
+by the one dimensional extension. Its map $R$ satisfies
+$-\|z\|e\le Rz\le\|z\|e$ by the bidual order unit bound and
+$R J_Y e=e$. Solidity and $\|e\|=1$ give continuity and contractivity.
+\end{proof}
+
+\begin{lemma}[Changing back to the row norm]\label{fx:upper}\lean{BL.FX.upper}
+\uses{fx:rownorm,fx:framework}
+Every row space $E$ of width $k$ has a positive retraction from its
+bidual with norm at most $k$.
+\end{lemma}
+\begin{proof}\uses{fx:complete,fx:product,fx:norm,fx:extend,fx:adjoint}
+On $Y=\ell_\infty(V,X_J)$ take $e=(\one)_v$. Its norm is one by
+nonemptiness of $V$, and $|x|\le\|x\|_Y e$ follows on each coordinate.
+The product is Dedekind complete, so take a positive contractive
+retraction $R:Y^{**}\to Y$. The identity on underlying vectors
+$I:E\to Y$ is a positive contraction with positive inverse of norm
+at most $k$. Thus $I^{-1}RI^{**}$ is positive of norm at most $k$,
+and its composite with $J_E$ is $I^{-1}R J_Y I=\id$.
+\end{proof}
+
+\begin{theorem}[Attained integer projection constants]\label{fx:constants}\lean{BL.FX.constants}
+\uses{fx:knorm,fx:framework}
+For every integer $k\ge2$ the real Banach lattice $E_k$ is Dedekind
+complete with Fatou and Levi. The least norm of a retraction of
+$E_k^{**}$ onto $E_k$ is $k$, attained by a positive retraction.
+The same is true of projections onto the canonical copy.
+\end{theorem}
+\begin{proof}\uses{fx:geometry,fx:levi,fx:lower,fx:upper,fx:adjoint}
+The geometric and scaling lemmas give the lattice properties. Apply
+the upper lemma to obtain a positive retraction and the lower lemma
+both to this map and to every competitor. The correspondence with
+projections preserves positivity and norm.
+\end{proof}
+
+\begin{definition}[One product over the integers]\label{fx:total}\lean{BL.FX.total}
+\uses{fx:bounded,fx:knorm,fx:geometry}
+Use the type $K=\{k\in\N:2\le k\}$ and the dependent bounded product
+$E_\infty=\ell_\infty(k:K,E_k)$. Let $i_k:E_k\to E_\infty$ and
+$p_k:E_\infty\to E_k$ be insertion and evaluation.
+A weak unit in a lattice is a positive $u$ such that
+$x\ge0$ and $x\wedge u=0$ imply $x=0$.
+\end{definition}
+
+\begin{lemma}[The product has a weak unit]\label{fx:weakunit}\lean{BL.FX.weakunit}
+\uses{fx:total}
+The lattice $E_\infty$ is a Dedekind complete real Banach lattice
+satisfying the ball property. It has a weak unit
+$u=(e_k/k)_k$, where $e_k=(\one)_v$ in $E_k$.
+\end{lemma}
+\begin{proof}\uses{fx:product,fx:geometry,fx:norm}
+Use the product result with the nonempty index type $K$.
+Since $\|e_k\|_Y=1$ in the corresponding supremum norm, the row
+bound gives $\|e_k/k\|_k\le1$. This defines a positive product element.
+If $x\ge0$ is nonzero, some $k,v$ have $a=(x_k)_v>0$. Then
+$a\le\|a\|_\infty\one$. With
+$\delta=\min(1,1/(k\|a\|_\infty))>0$ the meet of $a$ and $\one/k$
+dominates $\delta a>0$. Both products use coordinate meets, so
+$x\wedge u\ne0$.
+\end{proof}
+
+\begin{lemma}[No bounded retraction on the product]\label{fx:unbounded}\lean{BL.FX.unbounded}
+\uses{fx:total,fx:framework}
+No bounded linear $P:E_\infty^{**}\to E_\infty$ satisfies
+$P J_{E_\infty}=\id$.
+\end{lemma}
+\begin{proof}\uses{fx:product,fx:constants,fx:adjoint}
+If such a map existed, $p_k P i_k^{**}$ would have norm at most
+$\|P\|$ and satisfy
+\[
+ p_k P i_k^{**}J_{E_k}=p_k P J_{E_\infty} i_k=p_k i_k=\id .
+\]
+Thus $k\le\|P\|$ for each $k\in K$, contradicting the existence of
+a natural number larger than $\max(1,\|P\|)$.
+\end{proof}
+
+\begin{lemma}[A complemented subspace of a dual retracts]\label{fx:factor}\lean{BL.FX.factor}
+\uses{fx:framework}
+For real normed spaces $G,Z$ of arbitrary universes, suppose there
+are bounded real linear maps $A:G\to Z^*$ and $B:Z^*\to G$ with
+$BA=\id$. Then a bounded retraction $G^{**}\to G$ exists.
+\end{lemma}
+\begin{proof}\uses{fx:adjoint}
+Use $B J_Z^* A^{**}$. Indeed for $\phi\in Z^*$ and $z\in Z$,
+$(J_Z^*J_{Z^*}\phi)(z)=J_{Z^*}\phi(J_Z z)=\phi(z)$.
+Therefore $B J_Z^* A^{**}J_G=B J_Z^*J_{Z^*}A=BA=\id$.
+Each factor is bounded by the adjoint estimate or by hypothesis.
+\end{proof}
+
+\newpart
+\begin{theorem}[Fremlin X]\label{fx:main}\lean{BL.FX.main}\leanok
+\uses{fx:framework,fx:total}
+There exists a Dedekind complete real Banach lattice with Fatou,
+Levi and a weak unit which is uncomplemented in its bidual under the
+canonical embedding. The same lattice is not isomorphic as a Banach
+space to a complemented subspace of any real dual.
+\end{theorem}
+\begin{proof}\leanok\uses{fx:weakunit,fx:levi,fx:unbounded,fx:adjoint,fx:factor}
+Use $E_\infty$ throughout. The ball property gives Fatou and Levi.
+The absence of a bounded retraction excludes a bounded projection
+onto the canonical copy. If there were a Banach space isomorphism
+onto a complemented subspace of $Z^*$, composing it with the inclusion
+would give $A$ in the factorization lemma. Composing a bounded
+projection onto that subspace with the inverse isomorphism would give
+$B$ with $BA=\id$. The resulting retraction is impossible. The product
+and all of its choices are independent of $Z$.
+\end{proof}

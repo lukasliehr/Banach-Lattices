@@ -1,0 +1,5015 @@
+{
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "targets": {
+    "RK": {
+      "title": "The Riesz–Kantorovich formula",
+      "target": "rk:main",
+      "paper_start": 125,
+      "statement": "BL.Statements.rk",
+      "theorem": "BL.Showcase.rk",
+      "status": "verified",
+      "interface": "blueprint/four/RK.md",
+      "anchors": "blueprint/four/RK.json"
+    },
+    "CM": {
+      "title": "Uniformity of Calderón couples",
+      "target": "cm:main",
+      "paper_start": 913,
+      "statement": "BL.Statements.cm",
+      "theorem": "BL.Showcase.cm",
+      "status": "verified",
+      "interface": "blueprint/four/CM.md",
+      "anchors": "blueprint/four/CM.json"
+    },
+    "FX": {
+      "title": "Projections from the bidual",
+      "target": "fx:main",
+      "paper_start": 1597,
+      "statement": "BL.Statements.fx",
+      "theorem": "BL.Showcase.fx",
+      "status": "verified",
+      "interface": "blueprint/four/FX.md",
+      "anchors": "blueprint/four/FX.json"
+    },
+    "AB": {
+      "title": "Weakly Fatou norms on C[0,1]",
+      "target": "ab:main",
+      "paper_start": 2125,
+      "statement": "BL.Statements.ab",
+      "theorem": "BL.Showcase.ab",
+      "status": "verified",
+      "interface": "blueprint/four/AB.md",
+      "anchors": "blueprint/four/AB.json"
+    }
+  },
+  "nodes": {
+    "rk:problem": {
+      "kind": "definition",
+      "title": "Regular operators and the formula",
+      "name": "BL.RK.problem",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 12,
+      "end": 31,
+      "statement": [],
+      "proof": [],
+      "order": 1,
+      "status": "blueprint"
+    },
+    "rk:forest": {
+      "kind": "definition",
+      "title": "Vertices, rows and masks",
+      "name": "BL.RK.forest",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 82,
+      "end": 103,
+      "statement": [],
+      "proof": [],
+      "order": 2,
+      "status": "blueprint"
+    },
+    "cm:spaces": {
+      "kind": "definition",
+      "title": "Scalar and order conventions",
+      "name": "BL.CM.spaces",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 11,
+      "end": 24,
+      "statement": [],
+      "proof": [],
+      "order": 3,
+      "status": "blueprint"
+    },
+    "fx:framework": {
+      "kind": "definition",
+      "title": "Banach lattices and the ball property",
+      "name": "BL.FX.framework",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 10,
+      "end": 34,
+      "statement": [],
+      "proof": [],
+      "order": 4,
+      "status": "blueprint"
+    },
+    "fx:bits": {
+      "kind": "definition",
+      "title": "Bits and basic cylinders",
+      "name": "BL.FX.bits",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 89,
+      "end": 100,
+      "statement": [],
+      "proof": [],
+      "order": 5,
+      "status": "blueprint"
+    },
+    "fx:subsets": {
+      "kind": "definition",
+      "title": "Finite subsets",
+      "name": "BL.FX.subsets",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 712,
+      "end": 716,
+      "statement": [],
+      "proof": [],
+      "order": 6,
+      "status": "blueprint"
+    },
+    "ab:latticeNorm": {
+      "kind": "definition",
+      "title": "Functions and lattice norms",
+      "name": "BL.AB.latticeNorm",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 12,
+      "end": 29,
+      "statement": [],
+      "proof": [],
+      "order": 7,
+      "status": "blueprint"
+    },
+    "rk:solid": {
+      "kind": "lemma",
+      "title": "Order estimates and continuity",
+      "name": "BL.RK.solid",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 33,
+      "end": 57,
+      "statement": [
+        "rk:problem"
+      ],
+      "proof": [
+        "rk:problem"
+      ],
+      "order": 8,
+      "status": "blueprint"
+    },
+    "rk:properties": {
+      "kind": "definition",
+      "title": "Order properties",
+      "name": "BL.RK.properties",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1585,
+      "end": 1598,
+      "statement": [
+        "rk:problem"
+      ],
+      "proof": [],
+      "order": 9,
+      "status": "blueprint"
+    },
+    "rk:partition": {
+      "kind": "lemma",
+      "title": "Word partitions",
+      "name": "BL.RK.partition",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 105,
+      "end": 117,
+      "statement": [
+        "rk:forest"
+      ],
+      "proof": [
+        "rk:forest"
+      ],
+      "order": 10,
+      "status": "blueprint"
+    },
+    "rk:ambient": {
+      "kind": "definition",
+      "title": "Admissible tests and the ambient space",
+      "name": "BL.RK.ambient",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 119,
+      "end": 128,
+      "statement": [
+        "rk:forest"
+      ],
+      "proof": [],
+      "order": 11,
+      "status": "blueprint"
+    },
+    "rk:letters": {
+      "kind": "definition",
+      "title": "Letters for the selection",
+      "name": "BL.RK.letters",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 401,
+      "end": 408,
+      "statement": [
+        "rk:forest"
+      ],
+      "proof": [],
+      "order": 12,
+      "status": "blueprint"
+    },
+    "cm:couple": {
+      "kind": "definition",
+      "title": "Banach presentations and operators",
+      "name": "BL.CM.couple",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 26,
+      "end": 48,
+      "statement": [
+        "cm:spaces"
+      ],
+      "proof": [],
+      "order": 13,
+      "status": "blueprint"
+    },
+    "cm:families": {
+      "kind": "definition",
+      "title": "Bounded families and null families",
+      "name": "BL.CM.families",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 178,
+      "end": 188,
+      "statement": [
+        "cm:spaces"
+      ],
+      "proof": [],
+      "order": 14,
+      "status": "blueprint"
+    },
+    "fx:levi": {
+      "kind": "lemma",
+      "title": "Scaling and signed directed sets",
+      "name": "BL.FX.levi",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 36,
+      "end": 60,
+      "statement": [
+        "fx:framework"
+      ],
+      "proof": [
+        "fx:framework"
+      ],
+      "order": 15,
+      "status": "blueprint"
+    },
+    "fx:adjoint": {
+      "kind": "lemma",
+      "title": "Adjoints and projections",
+      "name": "BL.FX.adjoint",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 62,
+      "end": 85,
+      "statement": [
+        "fx:framework"
+      ],
+      "proof": [
+        "fx:framework"
+      ],
+      "order": 16,
+      "status": "blueprint"
+    },
+    "fx:bounded": {
+      "kind": "definition",
+      "title": "Bounded dependent product",
+      "name": "BL.FX.bounded",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 423,
+      "end": 430,
+      "statement": [
+        "fx:framework"
+      ],
+      "proof": [],
+      "order": 17,
+      "status": "blueprint"
+    },
+    "fx:oc": {
+      "kind": "definition",
+      "title": "Decreasing net test",
+      "name": "BL.FX.oc",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 618,
+      "end": 628,
+      "statement": [
+        "fx:framework"
+      ],
+      "proof": [],
+      "order": 18,
+      "status": "blueprint"
+    },
+    "fx:cylinders": {
+      "kind": "lemma",
+      "title": "Cylinders and residual sets",
+      "name": "BL.FX.cylinders",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 102,
+      "end": 130,
+      "statement": [
+        "fx:bits"
+      ],
+      "proof": [
+        "fx:bits"
+      ],
+      "order": 19,
+      "status": "blueprint"
+    },
+    "fx:clopens": {
+      "kind": "lemma",
+      "title": "Finite partitions and matching clopens",
+      "name": "BL.FX.clopens",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 352,
+      "end": 377,
+      "statement": [
+        "fx:bits"
+      ],
+      "proof": [
+        "fx:bits"
+      ],
+      "order": 20,
+      "status": "blueprint"
+    },
+    "fx:free": {
+      "kind": "lemma",
+      "title": "A free finite set",
+      "name": "BL.FX.free",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 718,
+      "end": 744,
+      "statement": [
+        "fx:subsets"
+      ],
+      "proof": [
+        "fx:subsets"
+      ],
+      "order": 21,
+      "status": "blueprint"
+    },
+    "fx:faces": {
+      "kind": "definition",
+      "title": "Vertices and faces",
+      "name": "BL.FX.faces",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 746,
+      "end": 755,
+      "statement": [
+        "fx:subsets"
+      ],
+      "proof": [],
+      "order": 22,
+      "status": "blueprint"
+    },
+    "ab:unit": {
+      "kind": "lemma",
+      "title": "The order unit",
+      "name": "BL.AB.unit",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 31,
+      "end": 43,
+      "statement": [
+        "ab:latticeNorm"
+      ],
+      "proof": [
+        "ab:latticeNorm"
+      ],
+      "order": 23,
+      "status": "blueprint"
+    },
+    "ab:weakFatou": {
+      "kind": "definition",
+      "title": "Increasing families and Fatou estimates",
+      "name": "BL.AB.weakFatou",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 45,
+      "end": 64,
+      "statement": [
+        "ab:latticeNorm"
+      ],
+      "proof": [],
+      "order": 24,
+      "status": "blueprint"
+    },
+    "ab:intervals": {
+      "kind": "definition",
+      "title": "Scales and open intervals",
+      "name": "BL.AB.intervals",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 163,
+      "end": 170,
+      "statement": [
+        "ab:latticeNorm"
+      ],
+      "proof": [],
+      "order": 25,
+      "status": "blueprint"
+    },
+    "ab:supNorm": {
+      "kind": "lemma",
+      "title": "Suprema of lattice seminorms",
+      "name": "BL.AB.supNorm",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 490,
+      "end": 502,
+      "statement": [
+        "ab:latticeNorm"
+      ],
+      "proof": [
+        "ab:latticeNorm"
+      ],
+      "order": 26,
+      "status": "blueprint"
+    },
+    "rk:series": {
+      "kind": "lemma",
+      "title": "Finite sums and tails",
+      "name": "BL.RK.series",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 59,
+      "end": 78,
+      "statement": [
+        "rk:problem"
+      ],
+      "proof": [
+        "rk:solid"
+      ],
+      "order": 27,
+      "status": "blueprint"
+    },
+    "rk:color": {
+      "kind": "lemma",
+      "title": "A finite two-color estimate",
+      "name": "BL.RK.color",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 770,
+      "end": 782,
+      "statement": [
+        "rk:forest"
+      ],
+      "proof": [
+        "rk:partition"
+      ],
+      "order": 28,
+      "status": "blueprint"
+    },
+    "rk:recursion": {
+      "kind": "lemma",
+      "title": "Tests and recursion",
+      "name": "BL.RK.recursion",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 130,
+      "end": 151,
+      "statement": [
+        "rk:ambient"
+      ],
+      "proof": [
+        "rk:partition"
+      ],
+      "order": 29,
+      "status": "blueprint"
+    },
+    "rk:roots": {
+      "kind": "definition",
+      "title": "Cone vectors and their span",
+      "name": "BL.RK.roots",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 198,
+      "end": 205,
+      "statement": [
+        "rk:ambient"
+      ],
+      "proof": [],
+      "order": 30,
+      "status": "blueprint"
+    },
+    "rk:matrixData": {
+      "kind": "definition",
+      "title": "Matrices on the ambient spaces",
+      "name": "BL.RK.matrixData",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 336,
+      "end": 347,
+      "statement": [
+        "rk:ambient"
+      ],
+      "proof": [],
+      "order": 31,
+      "status": "blueprint"
+    },
+    "rk:codes": {
+      "kind": "lemma",
+      "title": "Codes and almost disjoint selections",
+      "name": "BL.RK.codes",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 410,
+      "end": 426,
+      "statement": [
+        "rk:letters"
+      ],
+      "proof": [
+        "rk:partition"
+      ],
+      "order": 32,
+      "status": "blueprint"
+    },
+    "rk:lines": {
+      "kind": "lemma",
+      "title": "Finite score selection",
+      "name": "BL.RK.lines",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 428,
+      "end": 449,
+      "statement": [
+        "rk:letters"
+      ],
+      "proof": [
+        "rk:forest"
+      ],
+      "order": 33,
+      "status": "blueprint"
+    },
+    "cm:calculus": {
+      "kind": "lemma",
+      "title": "Calculus of the functional",
+      "name": "BL.CM.calculus",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 50,
+      "end": 78,
+      "statement": [
+        "cm:couple"
+      ],
+      "proof": [
+        "cm:couple"
+      ],
+      "order": 34,
+      "status": "blueprint"
+    },
+    "cm:idealSum": {
+      "kind": "lemma",
+      "title": "The sum of two ideals",
+      "name": "BL.CM.idealSum",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 80,
+      "end": 110,
+      "statement": [
+        "cm:couple"
+      ],
+      "proof": [
+        "cm:spaces"
+      ],
+      "order": 35,
+      "status": "blueprint"
+    },
+    "cm:supNorm": {
+      "kind": "lemma",
+      "title": "Supremum norms and closed subspaces",
+      "name": "BL.CM.supNorm",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 190,
+      "end": 213,
+      "statement": [
+        "cm:families"
+      ],
+      "proof": [
+        "cm:spaces"
+      ],
+      "order": 36,
+      "status": "blueprint"
+    },
+    "cm:finiteSums": {
+      "kind": "lemma",
+      "title": "Finite sums and small tails",
+      "name": "BL.CM.finiteSums",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 215,
+      "end": 233,
+      "statement": [
+        "cm:families"
+      ],
+      "proof": [
+        "cm:spaces"
+      ],
+      "order": 37,
+      "status": "blueprint"
+    },
+    "cm:free": {
+      "kind": "definition",
+      "title": "Free points and traces",
+      "name": "BL.CM.free",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 237,
+      "end": 246,
+      "statement": [
+        "cm:families"
+      ],
+      "proof": [],
+      "order": 38,
+      "status": "blueprint"
+    },
+    "cm:charge": {
+      "kind": "definition",
+      "title": "Charges and restriction norms",
+      "name": "BL.CM.charge",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 409,
+      "end": 415,
+      "statement": [
+        "cm:families"
+      ],
+      "proof": [],
+      "order": 39,
+      "status": "blueprint"
+    },
+    "fx:ultra": {
+      "kind": "lemma",
+      "title": "Scalar tests for a bidual ultralimit",
+      "name": "BL.FX.ultra",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 381,
+      "end": 405,
+      "statement": [
+        "fx:framework"
+      ],
+      "proof": [
+        "fx:adjoint"
+      ],
+      "order": 40,
+      "status": "blueprint"
+    },
+    "fx:unit": {
+      "kind": "lemma",
+      "title": "An order unit in the bidual",
+      "name": "BL.FX.unit",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 1139,
+      "end": 1152,
+      "statement": [
+        "fx:framework"
+      ],
+      "proof": [
+        "fx:adjoint"
+      ],
+      "order": 41,
+      "status": "blueprint"
+    },
+    "fx:factor": {
+      "kind": "lemma",
+      "title": "A complemented subspace of a dual retracts",
+      "name": "BL.FX.factor",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 1269,
+      "end": 1280,
+      "statement": [
+        "fx:framework"
+      ],
+      "proof": [
+        "fx:adjoint"
+      ],
+      "order": 42,
+      "status": "blueprint"
+    },
+    "fx:product": {
+      "kind": "lemma",
+      "title": "Products and order bounds",
+      "name": "BL.FX.product",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 432,
+      "end": 456,
+      "statement": [
+        "fx:bounded"
+      ],
+      "proof": [
+        "fx:framework",
+        "fx:bounded"
+      ],
+      "order": 43,
+      "status": "blueprint"
+    },
+    "fx:ocbound": {
+      "kind": "lemma",
+      "title": "Boundedness from the decreasing net test",
+      "name": "BL.FX.ocbound",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 630,
+      "end": 655,
+      "statement": [
+        "fx:oc"
+      ],
+      "proof": [
+        "fx:framework"
+      ],
+      "order": 44,
+      "status": "blueprint"
+    },
+    "fx:ccc": {
+      "kind": "lemma",
+      "title": "Counting disjoint cylinders",
+      "name": "BL.FX.ccc",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 132,
+      "end": 146,
+      "statement": [
+        "fx:bits"
+      ],
+      "proof": [
+        "fx:cylinders"
+      ],
+      "order": 45,
+      "status": "blueprint"
+    },
+    "fx:germs": {
+      "kind": "definition",
+      "title": "Bounded Borel germs",
+      "name": "BL.FX.germs",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 169,
+      "end": 179,
+      "statement": [
+        "fx:bits",
+        "fx:cylinders"
+      ],
+      "proof": [],
+      "order": 46,
+      "status": "blueprint"
+    },
+    "fx:incidence": {
+      "kind": "lemma",
+      "title": "Two vertices determine their face",
+      "name": "BL.FX.incidence",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 757,
+      "end": 769,
+      "statement": [
+        "fx:faces"
+      ],
+      "proof": [
+        "fx:subsets"
+      ],
+      "order": 47,
+      "status": "blueprint"
+    },
+    "ab:complete": {
+      "kind": "proposition",
+      "title": "Completeness forces equivalence",
+      "name": "BL.AB.complete",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 133,
+      "end": 153,
+      "statement": [
+        "ab:latticeNorm"
+      ],
+      "proof": [
+        "ab:unit"
+      ],
+      "order": 48,
+      "status": "blueprint"
+    },
+    "ab:ranges": {
+      "kind": "lemma",
+      "title": "Ranges and real suprema",
+      "name": "BL.AB.ranges",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 66,
+      "end": 82,
+      "statement": [
+        "ab:weakFatou"
+      ],
+      "proof": [
+        "ab:latticeNorm",
+        "ab:weakFatou"
+      ],
+      "order": 49,
+      "status": "blueprint"
+    },
+    "ab:signed": {
+      "kind": "lemma",
+      "title": "Signed directed families",
+      "name": "BL.AB.signed",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 84,
+      "end": 100,
+      "statement": [
+        "ab:weakFatou"
+      ],
+      "proof": [
+        "ab:unit",
+        "ab:weakFatou"
+      ],
+      "order": 50,
+      "status": "blueprint"
+    },
+    "ab:localBound": {
+      "kind": "lemma",
+      "title": "Local bounds pass to the least upper bound",
+      "name": "BL.AB.localBound",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 102,
+      "end": 121,
+      "statement": [
+        "ab:weakFatou"
+      ],
+      "proof": [
+        "ab:latticeNorm",
+        "ab:weakFatou"
+      ],
+      "order": 51,
+      "status": "blueprint"
+    },
+    "ab:cluster": {
+      "kind": "lemma",
+      "title": "A common point of the closures of all tails",
+      "name": "BL.AB.cluster",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 631,
+      "end": 648,
+      "statement": [
+        "ab:weakFatou"
+      ],
+      "proof": [
+        "ab:weakFatou"
+      ],
+      "order": 52,
+      "status": "blueprint"
+    },
+    "ab:scales": {
+      "kind": "lemma",
+      "title": "The dyadic scales",
+      "name": "BL.AB.scales",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 172,
+      "end": 190,
+      "statement": [
+        "ab:intervals"
+      ],
+      "proof": [
+        "ab:intervals"
+      ],
+      "order": 53,
+      "status": "blueprint"
+    },
+    "ab:prefix": {
+      "kind": "definition",
+      "title": "Affine coding of the tail",
+      "name": "BL.AB.prefix",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 192,
+      "end": 202,
+      "statement": [
+        "ab:intervals"
+      ],
+      "proof": [],
+      "order": 54,
+      "status": "blueprint"
+    },
+    "ab:bump": {
+      "kind": "definition",
+      "title": "Plateau functions",
+      "name": "BL.AB.bump",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 522,
+      "end": 528,
+      "statement": [
+        "ab:intervals"
+      ],
+      "proof": [],
+      "order": 55,
+      "status": "blueprint"
+    },
+    "rk:complete": {
+      "kind": "lemma",
+      "title": "Completeness by finite tests",
+      "name": "BL.RK.complete",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 153,
+      "end": 171,
+      "statement": [
+        "rk:ambient",
+        "rk:problem"
+      ],
+      "proof": [
+        "rk:recursion"
+      ],
+      "order": 56,
+      "status": "blueprint"
+    },
+    "rk:baseline": {
+      "kind": "definition",
+      "title": "A truncated row condition",
+      "name": "BL.RK.baseline",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 545,
+      "end": 553,
+      "statement": [
+        "rk:roots"
+      ],
+      "proof": [],
+      "order": 57,
+      "status": "blueprint"
+    },
+    "rk:finiteCut": {
+      "kind": "definition",
+      "title": "Finite approximation for a matrix",
+      "name": "BL.RK.finiteCut",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1453,
+      "end": 1460,
+      "statement": [
+        "rk:matrixData"
+      ],
+      "proof": [],
+      "order": 58,
+      "status": "blueprint"
+    },
+    "rk:arrays": {
+      "kind": "definition",
+      "title": "The array of a path",
+      "name": "BL.RK.arrays",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 451,
+      "end": 464,
+      "statement": [
+        "rk:codes",
+        "rk:lines"
+      ],
+      "proof": [],
+      "order": 59,
+      "status": "blueprint"
+    },
+    "cm:closure": {
+      "kind": "lemma",
+      "title": "Closure detected at infinity",
+      "name": "BL.CM.closure",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 142,
+      "end": 158,
+      "statement": [
+        "cm:couple"
+      ],
+      "proof": [
+        "cm:calculus"
+      ],
+      "order": 60,
+      "status": "blueprint"
+    },
+    "cm:fixedInput": {
+      "kind": "proposition",
+      "title": "Bound for each fixed input",
+      "name": "BL.CM.fixedInput",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 112,
+      "end": 140,
+      "statement": [
+        "cm:couple"
+      ],
+      "proof": [
+        "cm:calculus",
+        "cm:idealSum"
+      ],
+      "order": 61,
+      "status": "blueprint"
+    },
+    "cm:thin": {
+      "kind": "lemma",
+      "title": "Thinning a matrix",
+      "name": "BL.CM.thin",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 741,
+      "end": 754,
+      "statement": [
+        "cm:families"
+      ],
+      "proof": [
+        "cm:finiteSums"
+      ],
+      "order": 62,
+      "status": "blueprint"
+    },
+    "cm:trace": {
+      "kind": "lemma",
+      "title": "Ultrafilter calculus",
+      "name": "BL.CM.trace",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 248,
+      "end": 273,
+      "statement": [
+        "cm:free"
+      ],
+      "proof": [
+        "cm:supNorm"
+      ],
+      "order": 63,
+      "status": "blueprint"
+    },
+    "cm:blocks": {
+      "kind": "definition",
+      "title": "Block data",
+      "name": "BL.CM.blocks",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 275,
+      "end": 288,
+      "statement": [
+        "cm:free"
+      ],
+      "proof": [],
+      "order": 64,
+      "status": "blueprint"
+    },
+    "cm:cube": {
+      "kind": "definition",
+      "title": "Uncollapsed product model",
+      "name": "BL.CM.cube",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 309,
+      "end": 321,
+      "statement": [
+        "cm:free"
+      ],
+      "proof": [],
+      "order": 65,
+      "status": "blueprint"
+    },
+    "cm:restriction": {
+      "kind": "lemma",
+      "title": "Disjoint sums",
+      "name": "BL.CM.restriction",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 417,
+      "end": 434,
+      "statement": [
+        "cm:charge"
+      ],
+      "proof": [
+        "cm:supNorm",
+        "cm:finiteSums"
+      ],
+      "order": 66,
+      "status": "blueprint"
+    },
+    "cm:near": {
+      "kind": "definition",
+      "title": "Tests for a family of charges",
+      "name": "BL.CM.near",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 479,
+      "end": 488,
+      "statement": [
+        "cm:charge"
+      ],
+      "proof": [],
+      "order": 67,
+      "status": "blueprint"
+    },
+    "cm:partitions": {
+      "kind": "definition",
+      "title": "Partition cost",
+      "name": "BL.CM.partitions",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 574,
+      "end": 584,
+      "statement": [
+        "cm:charge"
+      ],
+      "proof": [],
+      "order": 68,
+      "status": "blueprint"
+    },
+    "fx:step": {
+      "kind": "lemma",
+      "title": "Extending a positive partial inverse by one dimension",
+      "name": "BL.FX.step",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 1154,
+      "end": 1176,
+      "statement": [
+        "fx:unit",
+        "fx:framework"
+      ],
+      "proof": [
+        "fx:unit"
+      ],
+      "order": 69,
+      "status": "blueprint"
+    },
+    "fx:extract": {
+      "kind": "lemma",
+      "title": "Countable selection in open sets",
+      "name": "BL.FX.extract",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 148,
+      "end": 167,
+      "statement": [
+        "fx:bits"
+      ],
+      "proof": [
+        "fx:ccc",
+        "fx:cylinders"
+      ],
+      "order": 70,
+      "status": "blueprint"
+    },
+    "fx:norm": {
+      "kind": "lemma",
+      "title": "The order unit norm",
+      "name": "BL.FX.norm",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 181,
+      "end": 213,
+      "statement": [
+        "fx:germs",
+        "fx:framework"
+      ],
+      "proof": [
+        "fx:cylinders"
+      ],
+      "order": 71,
+      "status": "blueprint"
+    },
+    "ab:supFatou": {
+      "kind": "lemma",
+      "title": "The usual norm is Fatou",
+      "name": "BL.AB.supFatou",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 123,
+      "end": 131,
+      "statement": [
+        "ab:weakFatou"
+      ],
+      "proof": [
+        "ab:unit",
+        "ab:ranges"
+      ],
+      "order": 72,
+      "status": "blueprint"
+    },
+    "ab:tailPoint": {
+      "kind": "lemma",
+      "title": "A unique point per tail",
+      "name": "BL.AB.tailPoint",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 204,
+      "end": 228,
+      "statement": [
+        "ab:prefix"
+      ],
+      "proof": [
+        "ab:scales",
+        "ab:prefix"
+      ],
+      "order": 73,
+      "status": "blueprint"
+    },
+    "rk:masks": {
+      "kind": "lemma",
+      "title": "Restriction formulas",
+      "name": "BL.RK.masks",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 173,
+      "end": 194,
+      "statement": [
+        "rk:ambient"
+      ],
+      "proof": [
+        "rk:recursion",
+        "rk:complete"
+      ],
+      "order": 74,
+      "status": "blueprint"
+    },
+    "rk:action": {
+      "kind": "lemma",
+      "title": "Matrix action and coordinate limits",
+      "name": "BL.RK.action",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 349,
+      "end": 368,
+      "statement": [
+        "rk:matrixData"
+      ],
+      "proof": [
+        "rk:series",
+        "rk:complete",
+        "rk:solid"
+      ],
+      "order": 75,
+      "status": "blueprint"
+    },
+    "rk:overlap": {
+      "kind": "lemma",
+      "title": "Sizes, scores and overlap",
+      "name": "BL.RK.overlap",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 466,
+      "end": 488,
+      "statement": [
+        "rk:arrays"
+      ],
+      "proof": [
+        "rk:codes",
+        "rk:lines"
+      ],
+      "order": 76,
+      "status": "blueprint"
+    },
+    "rk:pieces": {
+      "kind": "definition",
+      "title": "Pieces and truncations",
+      "name": "BL.RK.pieces",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 492,
+      "end": 502,
+      "statement": [
+        "rk:arrays",
+        "rk:roots"
+      ],
+      "proof": [],
+      "order": 77,
+      "status": "blueprint"
+    },
+    "cm:rankOne": {
+      "kind": "lemma",
+      "title": "Rank one maps and scaling",
+      "name": "BL.CM.rankOne",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 160,
+      "end": 176,
+      "statement": [
+        "cm:couple",
+        "cm:closure"
+      ],
+      "proof": [
+        "cm:calculus"
+      ],
+      "order": 78,
+      "status": "blueprint"
+    },
+    "cm:orbit": {
+      "kind": "lemma",
+      "title": "Choice of blocks and the orbit",
+      "name": "BL.CM.orbit",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 290,
+      "end": 307,
+      "statement": [
+        "cm:blocks"
+      ],
+      "proof": [
+        "cm:trace"
+      ],
+      "order": 79,
+      "status": "blueprint"
+    },
+    "cm:selectors": {
+      "kind": "definition",
+      "title": "Levels, rows and selectors",
+      "name": "BL.CM.selectors",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1091,
+      "end": 1099,
+      "statement": [
+        "cm:blocks",
+        "cm:families"
+      ],
+      "proof": [],
+      "order": 80,
+      "status": "blueprint"
+    },
+    "cm:extension": {
+      "kind": "lemma",
+      "title": "Extension and finite points",
+      "name": "BL.CM.extension",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 323,
+      "end": 350,
+      "statement": [
+        "cm:cube"
+      ],
+      "proof": [
+        "cm:trace",
+        "cm:supNorm"
+      ],
+      "order": 81,
+      "status": "blueprint"
+    },
+    "cm:rows": {
+      "kind": "definition",
+      "title": "Row spaces",
+      "name": "BL.CM.rows",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 374,
+      "end": 386,
+      "statement": [
+        "cm:blocks",
+        "cm:cube",
+        "cm:families"
+      ],
+      "proof": [],
+      "order": 82,
+      "status": "blueprint"
+    },
+    "cm:nearLimit": {
+      "kind": "lemma",
+      "title": "Ultralimits of charges",
+      "name": "BL.CM.nearLimit",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 490,
+      "end": 511,
+      "statement": [
+        "cm:near"
+      ],
+      "proof": [
+        "cm:restriction",
+        "cm:trace"
+      ],
+      "order": 83,
+      "status": "blueprint"
+    },
+    "cm:pure": {
+      "kind": "lemma",
+      "title": "Partition infimum and uniform error",
+      "name": "BL.CM.pure",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 586,
+      "end": 614,
+      "statement": [
+        "cm:partitions"
+      ],
+      "proof": [
+        "cm:finiteSums",
+        "cm:restriction"
+      ],
+      "order": 84,
+      "status": "blueprint"
+    },
+    "cm:split": {
+      "kind": "lemma",
+      "title": "Splitting the diffuse part",
+      "name": "BL.CM.split",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 616,
+      "end": 643,
+      "statement": [
+        "cm:partitions"
+      ],
+      "proof": [
+        "cm:finiteSums",
+        "cm:restriction"
+      ],
+      "order": 85,
+      "status": "blueprint"
+    },
+    "cm:balanced": {
+      "kind": "lemma",
+      "title": "Balanced colors against any target",
+      "name": "BL.CM.balanced",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 645,
+      "end": 676,
+      "statement": [
+        "cm:partitions"
+      ],
+      "proof": [
+        "cm:finiteSums",
+        "cm:restriction"
+      ],
+      "order": 86,
+      "status": "blueprint"
+    },
+    "fx:extend": {
+      "kind": "lemma",
+      "title": "Positive retraction in the order unit norm",
+      "name": "BL.FX.extend",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 1178,
+      "end": 1197,
+      "statement": [
+        "fx:unit",
+        "fx:framework"
+      ],
+      "proof": [
+        "fx:step",
+        "fx:adjoint",
+        "fx:unit"
+      ],
+      "order": 87,
+      "status": "blueprint"
+    },
+    "fx:sups": {
+      "kind": "lemma",
+      "title": "Countable reduction of an order supremum",
+      "name": "BL.FX.sups",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 215,
+      "end": 245,
+      "statement": [
+        "fx:norm",
+        "fx:framework"
+      ],
+      "proof": [
+        "fx:extract",
+        "fx:cylinders"
+      ],
+      "order": 88,
+      "status": "blueprint"
+    },
+    "ab:prefixOpen": {
+      "kind": "lemma",
+      "title": "Prefixes give open traces",
+      "name": "BL.AB.prefixOpen",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 230,
+      "end": 246,
+      "statement": [
+        "ab:tailPoint"
+      ],
+      "proof": [
+        "ab:prefix",
+        "ab:scales",
+        "ab:tailPoint"
+      ],
+      "order": 89,
+      "status": "blueprint"
+    },
+    "ab:dyadic": {
+      "kind": "lemma",
+      "title": "Exact range of the tail",
+      "name": "BL.AB.dyadic",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 248,
+      "end": 274,
+      "statement": [
+        "ab:tailPoint"
+      ],
+      "proof": [
+        "ab:scales",
+        "ab:prefix",
+        "ab:tailPoint"
+      ],
+      "order": 90,
+      "status": "blueprint"
+    },
+    "ab:points": {
+      "kind": "definition",
+      "title": "The test points",
+      "name": "BL.AB.points",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 276,
+      "end": 288,
+      "statement": [
+        "ab:intervals",
+        "ab:tailPoint"
+      ],
+      "proof": [],
+      "order": 91,
+      "status": "blueprint"
+    },
+    "rk:rootBounds": {
+      "kind": "lemma",
+      "title": "Root and depth bounds",
+      "name": "BL.RK.rootBounds",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 207,
+      "end": 224,
+      "statement": [
+        "rk:roots"
+      ],
+      "proof": [
+        "rk:partition",
+        "rk:masks"
+      ],
+      "order": 92,
+      "status": "blueprint"
+    },
+    "rk:locate": {
+      "kind": "lemma",
+      "title": "Locating rows at bounded depth",
+      "name": "BL.RK.locate",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1068,
+      "end": 1091,
+      "statement": [
+        "rk:ambient"
+      ],
+      "proof": [
+        "rk:recursion",
+        "rk:masks"
+      ],
+      "order": 93,
+      "status": "blueprint"
+    },
+    "rk:blocks": {
+      "kind": "lemma",
+      "title": "Finding finite blocks",
+      "name": "BL.RK.blocks",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1046,
+      "end": 1066,
+      "statement": [
+        "rk:matrixData",
+        "rk:forest"
+      ],
+      "proof": [
+        "rk:action",
+        "rk:recursion"
+      ],
+      "order": 94,
+      "status": "blueprint"
+    },
+    "rk:cutIdeal": {
+      "kind": "lemma",
+      "title": "A closed ideal and a gluing criterion",
+      "name": "BL.RK.cutIdeal",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1462,
+      "end": 1481,
+      "statement": [
+        "rk:finiteCut"
+      ],
+      "proof": [
+        "rk:solid",
+        "rk:action",
+        "rk:masks"
+      ],
+      "order": 95,
+      "status": "blueprint"
+    },
+    "rk:families": {
+      "kind": "definition",
+      "title": "Admissible generator families",
+      "name": "BL.RK.families",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 523,
+      "end": 543,
+      "statement": [
+        "rk:pieces"
+      ],
+      "proof": [],
+      "order": 96,
+      "status": "blueprint"
+    },
+    "cm:phillips": {
+      "kind": "lemma",
+      "title": "Quantitative diagonal estimate",
+      "name": "BL.CM.phillips",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 436,
+      "end": 457,
+      "statement": [
+        "cm:families"
+      ],
+      "proof": [
+        "cm:restriction",
+        "cm:orbit"
+      ],
+      "order": 97,
+      "status": "blueprint"
+    },
+    "cm:weights": {
+      "kind": "lemma",
+      "title": "Selector and weight bounds",
+      "name": "BL.CM.weights",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1101,
+      "end": 1118,
+      "statement": [
+        "cm:selectors"
+      ],
+      "proof": [
+        "cm:orbit"
+      ],
+      "order": 98,
+      "status": "blueprint"
+    },
+    "cm:local": {
+      "kind": "lemma",
+      "title": "Local linear extensions and pullback",
+      "name": "BL.CM.local",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 352,
+      "end": 372,
+      "statement": [
+        "cm:cube",
+        "cm:blocks"
+      ],
+      "proof": [
+        "cm:trace",
+        "cm:extension"
+      ],
+      "order": 99,
+      "status": "blueprint"
+    },
+    "cm:rowBounds": {
+      "kind": "lemma",
+      "title": "Norm and trace interfaces",
+      "name": "BL.CM.rowBounds",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 388,
+      "end": 405,
+      "statement": [
+        "cm:rows"
+      ],
+      "proof": [
+        "cm:orbit",
+        "cm:extension",
+        "cm:trace",
+        "cm:supNorm"
+      ],
+      "order": 100,
+      "status": "blueprint"
+    },
+    "cm:diagonalData": {
+      "kind": "definition",
+      "title": "Diagonal data",
+      "name": "BL.CM.diagonalData",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 707,
+      "end": 719,
+      "statement": [
+        "cm:rows",
+        "cm:charge"
+      ],
+      "proof": [],
+      "order": 101,
+      "status": "blueprint"
+    },
+    "cm:base": {
+      "kind": "definition",
+      "title": "Base endpoints",
+      "name": "BL.CM.base",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1120,
+      "end": 1138,
+      "statement": [
+        "cm:selectors",
+        "cm:rows",
+        "cm:couple"
+      ],
+      "proof": [],
+      "order": 102,
+      "status": "blueprint"
+    },
+    "cm:trim": {
+      "kind": "lemma",
+      "title": "Finite disjointification",
+      "name": "BL.CM.trim",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 513,
+      "end": 545,
+      "statement": [
+        "cm:near"
+      ],
+      "proof": [
+        "cm:nearLimit",
+        "cm:restriction",
+        "cm:trace"
+      ],
+      "order": 103,
+      "status": "blueprint"
+    },
+    "cm:colors": {
+      "kind": "lemma",
+      "title": "Block exclusions",
+      "name": "BL.CM.colors",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 678,
+      "end": 703,
+      "statement": [
+        "cm:blocks",
+        "cm:partitions"
+      ],
+      "proof": [
+        "cm:orbit",
+        "cm:split",
+        "cm:balanced",
+        "cm:trace"
+      ],
+      "order": 104,
+      "status": "blueprint"
+    },
+    "fx:complete": {
+      "kind": "lemma",
+      "title": "Completeness of the quotient",
+      "name": "BL.FX.complete",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 247,
+      "end": 264,
+      "statement": [
+        "fx:norm",
+        "fx:framework"
+      ],
+      "proof": [
+        "fx:sups",
+        "fx:norm"
+      ],
+      "order": 105,
+      "status": "blueprint"
+    },
+    "ab:coordinates": {
+      "kind": "lemma",
+      "title": "Density and control of the coordinates",
+      "name": "BL.AB.coordinates",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 290,
+      "end": 326,
+      "statement": [
+        "ab:points"
+      ],
+      "proof": [
+        "ab:scales",
+        "ab:prefixOpen",
+        "ab:dyadic",
+        "ab:points"
+      ],
+      "order": 106,
+      "status": "blueprint"
+    },
+    "ab:tree": {
+      "kind": "definition",
+      "title": "Vertices and their indicators",
+      "name": "BL.AB.tree",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 330,
+      "end": 346,
+      "statement": [
+        "ab:points"
+      ],
+      "proof": [],
+      "order": 107,
+      "status": "blueprint"
+    },
+    "rk:recognition": {
+      "kind": "lemma",
+      "title": "Recognition of the separable part",
+      "name": "BL.RK.recognition",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 226,
+      "end": 258,
+      "statement": [
+        "rk:roots"
+      ],
+      "proof": [
+        "rk:rootBounds",
+        "rk:masks",
+        "rk:solid"
+      ],
+      "order": 108,
+      "status": "blueprint"
+    },
+    "rk:pieceBounds": {
+      "kind": "lemma",
+      "title": "Piece estimates",
+      "name": "BL.RK.pieceBounds",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 504,
+      "end": 521,
+      "statement": [
+        "rk:pieces"
+      ],
+      "proof": [
+        "rk:overlap",
+        "rk:rootBounds",
+        "rk:masks"
+      ],
+      "order": 109,
+      "status": "blueprint"
+    },
+    "rk:children": {
+      "kind": "lemma",
+      "title": "Recovering a value from children",
+      "name": "BL.RK.children",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1214,
+      "end": 1238,
+      "statement": [
+        "rk:baseline"
+      ],
+      "proof": [
+        "rk:masks",
+        "rk:rootBounds"
+      ],
+      "order": 110,
+      "status": "blueprint"
+    },
+    "rk:requests": {
+      "kind": "definition",
+      "title": "Three types of requests",
+      "name": "BL.RK.requests",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 738,
+      "end": 768,
+      "statement": [
+        "rk:matrixData",
+        "rk:pieces",
+        "rk:families"
+      ],
+      "proof": [],
+      "order": 111,
+      "status": "blueprint"
+    },
+    "rk:columns": {
+      "kind": "definition",
+      "title": "Summable columns",
+      "name": "BL.RK.columns",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1307,
+      "end": 1316,
+      "statement": [
+        "rk:families",
+        "rk:series"
+      ],
+      "proof": [],
+      "order": 112,
+      "status": "blueprint"
+    },
+    "rk:factor": {
+      "kind": "definition",
+      "title": "Operators vanishing on the separable ideal",
+      "name": "BL.RK.factor",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1342,
+      "end": 1349,
+      "statement": [
+        "rk:families",
+        "rk:problem"
+      ],
+      "proof": [],
+      "order": 113,
+      "status": "blueprint"
+    },
+    "cm:exhaust": {
+      "kind": "lemma",
+      "title": "Exhaustion on disjoint coordinate sets",
+      "name": "BL.CM.exhaust",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 459,
+      "end": 477,
+      "statement": [
+        "cm:charge"
+      ],
+      "proof": [
+        "cm:restriction",
+        "cm:phillips",
+        "cm:finiteSums"
+      ],
+      "order": 114,
+      "status": "blueprint"
+    },
+    "cm:matrix": {
+      "kind": "lemma",
+      "title": "Matrix rows on null sequences",
+      "name": "BL.CM.matrix",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 721,
+      "end": 739,
+      "statement": [
+        "cm:diagonalData"
+      ],
+      "proof": [
+        "cm:finiteSums",
+        "cm:rowBounds",
+        "cm:supNorm"
+      ],
+      "order": 115,
+      "status": "blueprint"
+    },
+    "cm:baseGeometry": {
+      "kind": "lemma",
+      "title": "Base geometry",
+      "name": "BL.CM.baseGeometry",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1140,
+      "end": 1167,
+      "statement": [
+        "cm:base"
+      ],
+      "proof": [
+        "cm:weights",
+        "cm:rowBounds",
+        "cm:supNorm",
+        "cm:trace"
+      ],
+      "order": 116,
+      "status": "blueprint"
+    },
+    "cm:forward": {
+      "kind": "lemma",
+      "title": "Forward level maps",
+      "name": "BL.CM.forward",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1231,
+      "end": 1250,
+      "statement": [
+        "cm:base",
+        "cm:blocks"
+      ],
+      "proof": [
+        "cm:extension",
+        "cm:trace",
+        "cm:orbit",
+        "cm:local",
+        "cm:weights"
+      ],
+      "order": 117,
+      "status": "blueprint"
+    },
+    "cm:witness": {
+      "kind": "definition",
+      "title": "Base witnesses",
+      "name": "BL.CM.witness",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1306,
+      "end": 1312,
+      "statement": [
+        "cm:base"
+      ],
+      "proof": [],
+      "order": 118,
+      "status": "blueprint"
+    },
+    "fx:masks": {
+      "kind": "lemma",
+      "title": "Restriction and change of variables",
+      "name": "BL.FX.masks",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 266,
+      "end": 290,
+      "statement": [
+        "fx:complete"
+      ],
+      "proof": [
+        "fx:cylinders",
+        "fx:norm"
+      ],
+      "order": 119,
+      "status": "blueprint"
+    },
+    "fx:regular": {
+      "kind": "lemma",
+      "title": "Positive decomposition of a bounded map",
+      "name": "BL.FX.regular",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 814,
+      "end": 841,
+      "statement": [
+        "fx:complete",
+        "fx:framework"
+      ],
+      "proof": [
+        "fx:norm",
+        "fx:sups"
+      ],
+      "order": 120,
+      "status": "blueprint"
+    },
+    "fx:control": {
+      "kind": "definition",
+      "title": "Order limits with a decreasing bound",
+      "name": "BL.FX.control",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 843,
+      "end": 850,
+      "statement": [
+        "fx:complete"
+      ],
+      "proof": [],
+      "order": 121,
+      "status": "blueprint"
+    },
+    "ab:indicators": {
+      "kind": "lemma",
+      "title": "Finite dependence and monotonicity",
+      "name": "BL.AB.indicators",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 348,
+      "end": 367,
+      "statement": [
+        "ab:tree"
+      ],
+      "proof": [
+        "ab:tree",
+        "ab:coordinates"
+      ],
+      "order": 122,
+      "status": "blueprint"
+    },
+    "ab:weight": {
+      "kind": "definition",
+      "title": "Costs at a stage",
+      "name": "BL.AB.weight",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 369,
+      "end": 378,
+      "statement": [
+        "ab:tree"
+      ],
+      "proof": [],
+      "order": 123,
+      "status": "blueprint"
+    },
+    "ab:openSet": {
+      "kind": "definition",
+      "title": "Open sets with prescribed traces",
+      "name": "BL.AB.openSet",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 750,
+      "end": 758,
+      "statement": [
+        "ab:tree",
+        "ab:points"
+      ],
+      "proof": [],
+      "order": 124,
+      "status": "blueprint"
+    },
+    "rk:interpolate": {
+      "kind": "lemma",
+      "title": "Positive interpolation",
+      "name": "BL.RK.interpolate",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 260,
+      "end": 280,
+      "statement": [
+        "rk:roots"
+      ],
+      "proof": [
+        "rk:rootBounds",
+        "rk:recognition",
+        "rk:masks"
+      ],
+      "order": 125,
+      "status": "blueprint"
+    },
+    "rk:weight": {
+      "kind": "lemma",
+      "title": "Reading a coordinate weight",
+      "name": "BL.RK.weight",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 282,
+      "end": 302,
+      "statement": [
+        "rk:roots"
+      ],
+      "proof": [
+        "rk:solid",
+        "rk:series",
+        "rk:recognition",
+        "rk:rootBounds",
+        "rk:masks"
+      ],
+      "order": 126,
+      "status": "blueprint"
+    },
+    "rk:ideal": {
+      "kind": "lemma",
+      "title": "A common sublattice and an ideal",
+      "name": "BL.RK.ideal",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 555,
+      "end": 586,
+      "statement": [
+        "rk:baseline",
+        "rk:pieces"
+      ],
+      "proof": [
+        "rk:solid",
+        "rk:recognition",
+        "rk:pieceBounds",
+        "rk:overlap"
+      ],
+      "order": 127,
+      "status": "blueprint"
+    },
+    "rk:schedule": {
+      "kind": "lemma",
+      "title": "A well order and a schedule",
+      "name": "BL.RK.schedule",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 935,
+      "end": 955,
+      "statement": [
+        "rk:requests",
+        "rk:codes"
+      ],
+      "proof": [
+        "rk:partition"
+      ],
+      "order": 128,
+      "status": "blueprint"
+    },
+    "rk:cluster": {
+      "kind": "lemma",
+      "title": "A common diagonal value",
+      "name": "BL.RK.cluster",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1174,
+      "end": 1212,
+      "statement": [
+        "rk:requests"
+      ],
+      "proof": [
+        "rk:pieceBounds",
+        "rk:rootBounds"
+      ],
+      "order": 129,
+      "status": "blueprint"
+    },
+    "cm:control": {
+      "kind": "lemma",
+      "title": "Control near the zero fibre",
+      "name": "BL.CM.control",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 547,
+      "end": 570,
+      "statement": [
+        "cm:charge",
+        "cm:cube"
+      ],
+      "proof": [
+        "cm:restriction",
+        "cm:extension",
+        "cm:exhaust",
+        "cm:near",
+        "cm:nearLimit",
+        "cm:trim"
+      ],
+      "order": 130,
+      "status": "blueprint"
+    },
+    "cm:exactK": {
+      "kind": "lemma",
+      "title": "Clipping formula",
+      "name": "BL.CM.exactK",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1169,
+      "end": 1188,
+      "statement": [
+        "cm:base"
+      ],
+      "proof": [
+        "cm:calculus",
+        "cm:baseGeometry"
+      ],
+      "order": 131,
+      "status": "blueprint"
+    },
+    "cm:insert": {
+      "kind": "lemma",
+      "title": "Contractive insertion of a row",
+      "name": "BL.CM.insert",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1287,
+      "end": 1304,
+      "statement": [
+        "cm:base"
+      ],
+      "proof": [
+        "cm:extension",
+        "cm:trace",
+        "cm:local",
+        "cm:weights",
+        "cm:baseGeometry"
+      ],
+      "order": 132,
+      "status": "blueprint"
+    },
+    "cm:enlargement": {
+      "kind": "definition",
+      "title": "Adjoining convergent sequences",
+      "name": "BL.CM.enlargement",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1372,
+      "end": 1387,
+      "statement": [
+        "cm:base",
+        "cm:baseGeometry"
+      ],
+      "proof": [],
+      "order": 133,
+      "status": "blueprint"
+    },
+    "fx:borel": {
+      "kind": "lemma",
+      "title": "Small values on a dense family of cylinders",
+      "name": "BL.FX.borel",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 292,
+      "end": 306,
+      "statement": [
+        "fx:masks",
+        "fx:bits"
+      ],
+      "proof": [
+        "fx:cylinders",
+        "fx:extract"
+      ],
+      "order": 134,
+      "status": "blueprint"
+    },
+    "fx:actions": {
+      "kind": "definition",
+      "title": "Tail actions and indicators",
+      "name": "BL.FX.actions",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 308,
+      "end": 315,
+      "statement": [
+        "fx:bits",
+        "fx:masks"
+      ],
+      "proof": [],
+      "order": 135,
+      "status": "blueprint"
+    },
+    "fx:rows": {
+      "kind": "definition",
+      "title": "Rows of comparisons",
+      "name": "BL.FX.rows",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 458,
+      "end": 473,
+      "statement": [
+        "fx:bounded",
+        "fx:masks"
+      ],
+      "proof": [],
+      "order": 136,
+      "status": "blueprint"
+    },
+    "fx:partitions": {
+      "kind": "definition",
+      "title": "Finite clopen partitions",
+      "name": "BL.FX.partitions",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 878,
+      "end": 891,
+      "statement": [
+        "fx:masks",
+        "fx:adjoint"
+      ],
+      "proof": [],
+      "order": 137,
+      "status": "blueprint"
+    },
+    "fx:calculus": {
+      "kind": "lemma",
+      "title": "Calculus of order limits",
+      "name": "BL.FX.calculus",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 852,
+      "end": 876,
+      "statement": [
+        "fx:control",
+        "fx:masks"
+      ],
+      "proof": [
+        "fx:complete",
+        "fx:masks"
+      ],
+      "order": 138,
+      "status": "blueprint"
+    },
+    "ab:costs": {
+      "kind": "lemma",
+      "title": "Comparison and transfer of costs",
+      "name": "BL.AB.costs",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 380,
+      "end": 400,
+      "statement": [
+        "ab:weight"
+      ],
+      "proof": [
+        "ab:tree",
+        "ab:weight"
+      ],
+      "order": 139,
+      "status": "blueprint"
+    },
+    "ab:cover": {
+      "kind": "definition",
+      "title": "Nonnegative lists and local infima",
+      "name": "BL.AB.cover",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 402,
+      "end": 418,
+      "statement": [
+        "ab:weight",
+        "ab:points"
+      ],
+      "proof": [],
+      "order": 140,
+      "status": "blueprint"
+    },
+    "ab:trace": {
+      "kind": "lemma",
+      "title": "Increasing open sets",
+      "name": "BL.AB.trace",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 760,
+      "end": 774,
+      "statement": [
+        "ab:openSet"
+      ],
+      "proof": [
+        "ab:scales",
+        "ab:coordinates",
+        "ab:indicators"
+      ],
+      "order": 141,
+      "status": "blueprint"
+    },
+    "ab:cutoff": {
+      "kind": "definition",
+      "title": "Continuous cutoffs",
+      "name": "BL.AB.cutoff",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 776,
+      "end": 784,
+      "statement": [
+        "ab:openSet"
+      ],
+      "proof": [],
+      "order": 142,
+      "status": "blueprint"
+    },
+    "rk:blue": {
+      "kind": "lemma",
+      "title": "Preparing off-diagonal cuts",
+      "name": "BL.RK.blue",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 784,
+      "end": 811,
+      "statement": [
+        "rk:requests"
+      ],
+      "proof": [
+        "rk:action",
+        "rk:interpolate",
+        "rk:color",
+        "rk:masks"
+      ],
+      "order": 143,
+      "status": "blueprint"
+    },
+    "rk:functional": {
+      "kind": "proposition",
+      "title": "The scalar matrix lemma",
+      "name": "BL.RK.functional",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 304,
+      "end": 334,
+      "statement": [
+        "rk:weight"
+      ],
+      "proof": [
+        "rk:series",
+        "rk:weight",
+        "rk:rootBounds",
+        "rk:recognition",
+        "rk:solid"
+      ],
+      "order": 144,
+      "status": "blueprint"
+    },
+    "rk:meets": {
+      "kind": "lemma",
+      "title": "Disjointness modulo the ideal",
+      "name": "BL.RK.meets",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 588,
+      "end": 606,
+      "statement": [
+        "rk:families",
+        "rk:baseline"
+      ],
+      "proof": [
+        "rk:ideal",
+        "rk:overlap",
+        "rk:pieceBounds",
+        "rk:recognition"
+      ],
+      "order": 145,
+      "status": "blueprint"
+    },
+    "cm:controlData": {
+      "kind": "definition",
+      "title": "Control data",
+      "name": "BL.CM.controlData",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 756,
+      "end": 765,
+      "statement": [
+        "cm:diagonalData",
+        "cm:colors",
+        "cm:control",
+        "cm:pure"
+      ],
+      "proof": [],
+      "order": 146,
+      "status": "blueprint"
+    },
+    "cm:envelope": {
+      "kind": "lemma",
+      "title": "Selection and the scalar envelope",
+      "name": "BL.CM.envelope",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1190,
+      "end": 1212,
+      "statement": [
+        "cm:base"
+      ],
+      "proof": [
+        "cm:baseGeometry",
+        "cm:closure",
+        "cm:rowBounds",
+        "cm:exactK",
+        "cm:weights",
+        "cm:calculus"
+      ],
+      "order": 147,
+      "status": "blueprint"
+    },
+    "cm:equalK": {
+      "kind": "lemma",
+      "title": "Equality for every parameter",
+      "name": "BL.CM.equalK",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1314,
+      "end": 1326,
+      "statement": [
+        "cm:witness",
+        "cm:insert"
+      ],
+      "proof": [
+        "cm:weights",
+        "cm:insert",
+        "cm:baseGeometry",
+        "cm:exactK"
+      ],
+      "order": 148,
+      "status": "blueprint"
+    },
+    "cm:enlargedGeometry": {
+      "kind": "lemma",
+      "title": "Geometry of the enlarged couple",
+      "name": "BL.CM.enlargedGeometry",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1389,
+      "end": 1418,
+      "statement": [
+        "cm:enlargement"
+      ],
+      "proof": [
+        "cm:baseGeometry",
+        "cm:supNorm"
+      ],
+      "order": 149,
+      "status": "blueprint"
+    },
+    "cm:complexModel": {
+      "kind": "definition",
+      "title": "Complex coordinate models",
+      "name": "BL.CM.complexModel",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1513,
+      "end": 1522,
+      "statement": [
+        "cm:rows",
+        "cm:base",
+        "cm:enlargement",
+        "cm:couple"
+      ],
+      "proof": [],
+      "order": 150,
+      "status": "blueprint"
+    },
+    "fx:invariance": {
+      "kind": "lemma",
+      "title": "Invariance of finite prescriptions",
+      "name": "BL.FX.invariance",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 317,
+      "end": 331,
+      "statement": [
+        "fx:actions"
+      ],
+      "proof": [
+        "fx:bits",
+        "fx:masks"
+      ],
+      "order": 151,
+      "status": "blueprint"
+    },
+    "fx:charge": {
+      "kind": "lemma",
+      "title": "Charges from moving coordinates",
+      "name": "BL.FX.charge",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 407,
+      "end": 421,
+      "statement": [
+        "fx:actions",
+        "fx:ultra"
+      ],
+      "proof": [
+        "fx:norm",
+        "fx:ultra"
+      ],
+      "order": 152,
+      "status": "blueprint"
+    },
+    "fx:rownorm": {
+      "kind": "lemma",
+      "title": "Norm and finite coordinates",
+      "name": "BL.FX.rownorm",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 475,
+      "end": 504,
+      "statement": [
+        "fx:rows"
+      ],
+      "proof": [
+        "fx:product",
+        "fx:complete",
+        "fx:masks",
+        "fx:norm"
+      ],
+      "order": 153,
+      "status": "blueprint"
+    },
+    "fx:refine": {
+      "kind": "lemma",
+      "title": "Refinement and commutation",
+      "name": "BL.FX.refine",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 893,
+      "end": 920,
+      "statement": [
+        "fx:partitions"
+      ],
+      "proof": [
+        "fx:masks",
+        "fx:adjoint"
+      ],
+      "order": 154,
+      "status": "blueprint"
+    },
+    "ab:truncate": {
+      "kind": "lemma",
+      "title": "Uniform truncation of finite sums",
+      "name": "BL.AB.truncate",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 681,
+      "end": 700,
+      "statement": [
+        "ab:weight"
+      ],
+      "proof": [
+        "ab:costs",
+        "ab:indicators"
+      ],
+      "order": 155,
+      "status": "blueprint"
+    },
+    "ab:localSup": {
+      "kind": "lemma",
+      "title": "A local supremum",
+      "name": "BL.AB.localSup",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 420,
+      "end": 436,
+      "statement": [
+        "ab:cover"
+      ],
+      "proof": [
+        "ab:unit",
+        "ab:scales",
+        "ab:coordinates"
+      ],
+      "order": 156,
+      "status": "blueprint"
+    },
+    "ab:globalNorm": {
+      "kind": "definition",
+      "title": "The global norms",
+      "name": "BL.AB.globalNorm",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 481,
+      "end": 488,
+      "statement": [
+        "ab:cover"
+      ],
+      "proof": [],
+      "order": 157,
+      "status": "blueprint"
+    },
+    "ab:parent": {
+      "kind": "definition",
+      "title": "Parent coefficients",
+      "name": "BL.AB.parent",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 564,
+      "end": 572,
+      "statement": [
+        "ab:tree",
+        "ab:cover"
+      ],
+      "proof": [],
+      "order": 158,
+      "status": "blueprint"
+    },
+    "ab:finiteCover": {
+      "kind": "lemma",
+      "title": "Covering the least continuous upper bound",
+      "name": "BL.AB.finiteCover",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 702,
+      "end": 722,
+      "statement": [
+        "ab:weakFatou",
+        "ab:cover"
+      ],
+      "proof": [
+        "ab:coordinates",
+        "ab:indicators",
+        "ab:localBound",
+        "ab:ranges"
+      ],
+      "order": 159,
+      "status": "blueprint"
+    },
+    "ab:cutoffValues": {
+      "kind": "lemma",
+      "title": "Cutoffs attain each prescribed value eventually",
+      "name": "BL.AB.cutoffValues",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 786,
+      "end": 809,
+      "statement": [
+        "ab:cutoff"
+      ],
+      "proof": [
+        "ab:trace",
+        "ab:indicators"
+      ],
+      "order": 160,
+      "status": "blueprint"
+    },
+    "rk:candidate": {
+      "kind": "definition",
+      "title": "Candidates indexed by a binary string",
+      "name": "BL.RK.candidate",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 813,
+      "end": 831,
+      "statement": [
+        "rk:requests",
+        "rk:blue",
+        "rk:arrays",
+        "rk:codes"
+      ],
+      "proof": [],
+      "order": 161,
+      "status": "blueprint"
+    },
+    "rk:matrix": {
+      "kind": "proposition",
+      "title": "The matrix of a positive operator",
+      "name": "BL.RK.matrix",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 370,
+      "end": 391,
+      "statement": [
+        "rk:matrixData",
+        "rk:roots"
+      ],
+      "proof": [
+        "rk:functional",
+        "rk:weight",
+        "rk:interpolate",
+        "rk:solid",
+        "rk:action"
+      ],
+      "order": 162,
+      "status": "blueprint"
+    },
+    "rk:coeff": {
+      "kind": "lemma",
+      "title": "Coefficients fixed by a single piece",
+      "name": "BL.RK.coeff",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 608,
+      "end": 642,
+      "statement": [
+        "rk:families"
+      ],
+      "proof": [
+        "rk:meets",
+        "rk:ideal",
+        "rk:solid",
+        "rk:recognition"
+      ],
+      "order": 163,
+      "status": "blueprint"
+    },
+    "cm:controlExists": {
+      "kind": "lemma",
+      "title": "Existence and convergence",
+      "name": "BL.CM.controlExists",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 767,
+      "end": 781,
+      "statement": [
+        "cm:controlData"
+      ],
+      "proof": [
+        "cm:rowBounds",
+        "cm:control",
+        "cm:pure",
+        "cm:colors",
+        "cm:extension"
+      ],
+      "order": 164,
+      "status": "blueprint"
+    },
+    "cm:test": {
+      "kind": "definition",
+      "title": "Test vectors and legal choices",
+      "name": "BL.CM.test",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 783,
+      "end": 802,
+      "statement": [
+        "cm:controlData"
+      ],
+      "proof": [],
+      "order": 165,
+      "status": "blueprint"
+    },
+    "cm:coefficients": {
+      "kind": "lemma",
+      "title": "Coefficients of a realizing map",
+      "name": "BL.CM.coefficients",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1214,
+      "end": 1229,
+      "statement": [
+        "cm:envelope"
+      ],
+      "proof": [
+        "cm:weights",
+        "cm:envelope"
+      ],
+      "order": 166,
+      "status": "blueprint"
+    },
+    "cm:recover": {
+      "kind": "lemma",
+      "title": "Recovering a diagonal",
+      "name": "BL.CM.recover",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1328,
+      "end": 1356,
+      "statement": [
+        "cm:witness",
+        "cm:insert",
+        "cm:diagonalData"
+      ],
+      "proof": [
+        "cm:closure",
+        "cm:baseGeometry",
+        "cm:rowBounds",
+        "cm:matrix",
+        "cm:weights",
+        "cm:equalK",
+        "cm:envelope"
+      ],
+      "order": 167,
+      "status": "blueprint"
+    },
+    "cm:weakUnit": {
+      "kind": "lemma",
+      "title": "A common positive vector",
+      "name": "BL.CM.weakUnit",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1420,
+      "end": 1438,
+      "statement": [
+        "cm:enlargement"
+      ],
+      "proof": [
+        "cm:weights",
+        "cm:enlargedGeometry"
+      ],
+      "order": 168,
+      "status": "blueprint"
+    },
+    "cm:retract": {
+      "kind": "lemma",
+      "title": "Comparison by retraction",
+      "name": "BL.CM.retract",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1440,
+      "end": 1457,
+      "statement": [
+        "cm:enlargement"
+      ],
+      "proof": [
+        "cm:calculus",
+        "cm:enlargedGeometry"
+      ],
+      "order": 169,
+      "status": "blueprint"
+    },
+    "cm:complexExtension": {
+      "kind": "lemma",
+      "title": "Complex extension and geometry",
+      "name": "BL.CM.complexExtension",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1524,
+      "end": 1554,
+      "statement": [
+        "cm:complexModel"
+      ],
+      "proof": [
+        "cm:trace",
+        "cm:extension",
+        "cm:baseGeometry",
+        "cm:enlargedGeometry"
+      ],
+      "order": 170,
+      "status": "blueprint"
+    },
+    "fx:tail": {
+      "kind": "lemma",
+      "title": "Removing a tail action",
+      "name": "BL.FX.tail",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 333,
+      "end": 350,
+      "statement": [
+        "fx:actions"
+      ],
+      "proof": [
+        "fx:invariance",
+        "fx:norm",
+        "fx:cylinders"
+      ],
+      "order": 171,
+      "status": "blueprint"
+    },
+    "fx:triangle": {
+      "kind": "definition",
+      "title": "Two changes of variables on triangles",
+      "name": "BL.FX.triangle",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 527,
+      "end": 542,
+      "statement": [
+        "fx:clopens",
+        "fx:actions",
+        "fx:rows",
+        "fx:invariance"
+      ],
+      "proof": [],
+      "order": 172,
+      "status": "blueprint"
+    },
+    "fx:knorm": {
+      "kind": "definition",
+      "title": "Labels and the space of width k",
+      "name": "BL.FX.knorm",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 771,
+      "end": 795,
+      "statement": [
+        "fx:faces",
+        "fx:incidence",
+        "fx:clopens",
+        "fx:actions",
+        "fx:rows",
+        "fx:invariance"
+      ],
+      "proof": [],
+      "order": 173,
+      "status": "blueprint"
+    },
+    "fx:rowlevi": {
+      "kind": "lemma",
+      "title": "Passing directed suprema through rows",
+      "name": "BL.FX.rowlevi",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 506,
+      "end": 523,
+      "statement": [
+        "fx:rownorm",
+        "fx:framework"
+      ],
+      "proof": [
+        "fx:product",
+        "fx:complete",
+        "fx:masks",
+        "fx:rownorm"
+      ],
+      "order": 174,
+      "status": "blueprint"
+    },
+    "fx:upper": {
+      "kind": "lemma",
+      "title": "Changing back to the row norm",
+      "name": "BL.FX.upper",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 1199,
+      "end": 1212,
+      "statement": [
+        "fx:rownorm",
+        "fx:framework"
+      ],
+      "proof": [
+        "fx:complete",
+        "fx:product",
+        "fx:norm",
+        "fx:extend",
+        "fx:adjoint"
+      ],
+      "order": 175,
+      "status": "blueprint"
+    },
+    "fx:localize": {
+      "kind": "lemma",
+      "title": "Limit of the compressions",
+      "name": "BL.FX.localize",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 922,
+      "end": 938,
+      "statement": [
+        "fx:partitions",
+        "fx:control"
+      ],
+      "proof": [
+        "fx:regular",
+        "fx:refine",
+        "fx:calculus"
+      ],
+      "order": 176,
+      "status": "blueprint"
+    },
+    "fx:average": {
+      "kind": "lemma",
+      "title": "Finite sign averaging",
+      "name": "BL.FX.average",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 940,
+      "end": 983,
+      "statement": [
+        "fx:rownorm",
+        "fx:partitions"
+      ],
+      "proof": [
+        "fx:refine",
+        "fx:adjoint",
+        "fx:masks",
+        "fx:rownorm"
+      ],
+      "order": 177,
+      "status": "blueprint"
+    },
+    "ab:bounds": {
+      "kind": "lemma",
+      "title": "Local estimates and near minimizers",
+      "name": "BL.AB.bounds",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 438,
+      "end": 456,
+      "statement": [
+        "ab:cover"
+      ],
+      "proof": [
+        "ab:localSup",
+        "ab:indicators",
+        "ab:costs"
+      ],
+      "order": 178,
+      "status": "blueprint"
+    },
+    "ab:localFatou": {
+      "kind": "lemma",
+      "title": "Fatou property of the local suprema",
+      "name": "BL.AB.localFatou",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 931,
+      "end": 940,
+      "statement": [
+        "ab:weakFatou",
+        "ab:cover"
+      ],
+      "proof": [
+        "ab:scales",
+        "ab:localSup",
+        "ab:localBound",
+        "ab:ranges"
+      ],
+      "order": 179,
+      "status": "blueprint"
+    },
+    "ab:transfer": {
+      "kind": "lemma",
+      "title": "Finite sums after transfer",
+      "name": "BL.AB.transfer",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 574,
+      "end": 595,
+      "statement": [
+        "ab:parent",
+        "ab:weight"
+      ],
+      "proof": [
+        "ab:tree",
+        "ab:costs",
+        "ab:parent"
+      ],
+      "order": 180,
+      "status": "blueprint"
+    },
+    "ab:approximants": {
+      "kind": "definition",
+      "title": "Local sums and the diagonal sequence",
+      "name": "BL.AB.approximants",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 811,
+      "end": 820,
+      "statement": [
+        "ab:cover",
+        "ab:cutoffValues"
+      ],
+      "proof": [],
+      "order": 181,
+      "status": "blueprint"
+    },
+    "rk:ad": {
+      "kind": "lemma",
+      "title": "Almost disjoint families and a functional",
+      "name": "BL.RK.ad",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 867,
+      "end": 898,
+      "statement": [
+        "rk:candidate"
+      ],
+      "proof": [
+        "rk:pieceBounds",
+        "rk:codes",
+        "rk:series",
+        "rk:masks"
+      ],
+      "order": 182,
+      "status": "blueprint"
+    },
+    "rk:arithmetic": {
+      "kind": "lemma",
+      "title": "Arithmetic of the dense span",
+      "name": "BL.RK.arithmetic",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 644,
+      "end": 667,
+      "statement": [
+        "rk:families",
+        "rk:coeff"
+      ],
+      "proof": [
+        "rk:ideal",
+        "rk:meets",
+        "rk:solid",
+        "rk:complete"
+      ],
+      "order": 183,
+      "status": "blueprint"
+    },
+    "rk:twoPieces": {
+      "kind": "lemma",
+      "title": "One coefficient cannot fit two intervals",
+      "name": "BL.RK.twoPieces",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1123,
+      "end": 1147,
+      "statement": [
+        "rk:coeff"
+      ],
+      "proof": [
+        "rk:masks",
+        "rk:solid"
+      ],
+      "order": 184,
+      "status": "blueprint"
+    },
+    "cm:cutoff": {
+      "kind": "lemma",
+      "title": "Fixing a partition cutoff",
+      "name": "BL.CM.cutoff",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 870,
+      "end": 897,
+      "statement": [
+        "cm:controlData"
+      ],
+      "proof": [
+        "cm:exhaust",
+        "cm:controlExists",
+        "cm:pure",
+        "cm:restriction",
+        "cm:finiteSums"
+      ],
+      "order": 185,
+      "status": "blueprint"
+    },
+    "cm:testNorm": {
+      "kind": "lemma",
+      "title": "Signed sums of tests",
+      "name": "BL.CM.testNorm",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 804,
+      "end": 822,
+      "statement": [
+        "cm:test"
+      ],
+      "proof": [
+        "cm:trace",
+        "cm:extension",
+        "cm:rowBounds"
+      ],
+      "order": 186,
+      "status": "blueprint"
+    },
+    "cm:selected": {
+      "kind": "definition",
+      "title": "A selected sequence",
+      "name": "BL.CM.selected",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 916,
+      "end": 928,
+      "statement": [
+        "cm:test"
+      ],
+      "proof": [],
+      "order": 187,
+      "status": "blueprint"
+    },
+    "cm:inside": {
+      "kind": "lemma",
+      "title": "Realization inside the closure",
+      "name": "BL.CM.inside",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1252,
+      "end": 1274,
+      "statement": [
+        "cm:base",
+        "cm:envelope"
+      ],
+      "proof": [
+        "cm:coefficients",
+        "cm:forward",
+        "cm:baseGeometry",
+        "cm:weights"
+      ],
+      "order": 188,
+      "status": "blueprint"
+    },
+    "fx:nocube": {
+      "kind": "lemma",
+      "title": "Vanishing on the countable cube",
+      "name": "BL.FX.nocube",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 657,
+      "end": 689,
+      "statement": [
+        "fx:oc",
+        "fx:triangle"
+      ],
+      "proof": [
+        "fx:cylinders",
+        "fx:masks",
+        "fx:norm",
+        "fx:bits"
+      ],
+      "order": 189,
+      "status": "blueprint"
+    },
+    "fx:covers": {
+      "kind": "lemma",
+      "title": "Large values on dense open unions",
+      "name": "BL.FX.covers",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 1023,
+      "end": 1041,
+      "statement": [
+        "fx:knorm",
+        "fx:charge"
+      ],
+      "proof": [
+        "fx:clopens",
+        "fx:borel",
+        "fx:charge",
+        "fx:masks"
+      ],
+      "order": 190,
+      "status": "blueprint"
+    },
+    "fx:pairs": {
+      "kind": "lemma",
+      "title": "Pair norm and incidence",
+      "name": "BL.FX.pairs",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 544,
+      "end": 558,
+      "statement": [
+        "fx:triangle"
+      ],
+      "proof": [
+        "fx:invariance",
+        "fx:rownorm",
+        "fx:rowlevi"
+      ],
+      "order": 191,
+      "status": "blueprint"
+    },
+    "fx:geometry": {
+      "kind": "lemma",
+      "title": "Label masks and structure",
+      "name": "BL.FX.geometry",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 797,
+      "end": 810,
+      "statement": [
+        "fx:knorm",
+        "fx:framework"
+      ],
+      "proof": [
+        "fx:invariance",
+        "fx:incidence",
+        "fx:rownorm",
+        "fx:rowlevi"
+      ],
+      "order": 192,
+      "status": "blueprint"
+    },
+    "fx:diagonal": {
+      "kind": "lemma",
+      "title": "Simultaneous diagonal maps",
+      "name": "BL.FX.diagonal",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 985,
+      "end": 1019,
+      "statement": [
+        "fx:rownorm",
+        "fx:framework",
+        "fx:masks"
+      ],
+      "proof": [
+        "fx:adjoint",
+        "fx:localize",
+        "fx:calculus",
+        "fx:average",
+        "fx:rownorm"
+      ],
+      "order": 193,
+      "status": "blueprint"
+    },
+    "ab:localNorm": {
+      "kind": "lemma",
+      "title": "Arithmetic of covers",
+      "name": "BL.AB.localNorm",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 458,
+      "end": 479,
+      "statement": [
+        "ab:cover"
+      ],
+      "proof": [
+        "ab:bounds",
+        "ab:costs"
+      ],
+      "order": 194,
+      "status": "blueprint"
+    },
+    "ab:bumpValues": {
+      "kind": "lemma",
+      "title": "Exact values at the plateaux",
+      "name": "BL.AB.bumpValues",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 530,
+      "end": 555,
+      "statement": [
+        "ab:bump",
+        "ab:globalNorm"
+      ],
+      "proof": [
+        "ab:scales",
+        "ab:points",
+        "ab:tree",
+        "ab:bounds",
+        "ab:costs"
+      ],
+      "order": 195,
+      "status": "blueprint"
+    },
+    "ab:test": {
+      "kind": "lemma",
+      "title": "A finite test independent of the covering list",
+      "name": "BL.AB.test",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 597,
+      "end": 629,
+      "statement": [
+        "ab:parent",
+        "ab:points"
+      ],
+      "proof": [
+        "ab:coordinates",
+        "ab:scales",
+        "ab:transfer",
+        "ab:indicators"
+      ],
+      "order": 196,
+      "status": "blueprint"
+    },
+    "ab:approxLUB": {
+      "kind": "lemma",
+      "title": "The order supremum of the approximants",
+      "name": "BL.AB.approxLUB",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 822,
+      "end": 839,
+      "statement": [
+        "ab:weakFatou",
+        "ab:approximants"
+      ],
+      "proof": [
+        "ab:cutoffValues",
+        "ab:coordinates",
+        "ab:cover"
+      ],
+      "order": 197,
+      "status": "blueprint"
+    },
+    "rk:finiteInterval": {
+      "kind": "lemma",
+      "title": "Finite truncation of intervals",
+      "name": "BL.RK.finiteInterval",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 669,
+      "end": 695,
+      "statement": [
+        "rk:arithmetic"
+      ],
+      "proof": [
+        "rk:solid",
+        "rk:rootBounds"
+      ],
+      "order": 198,
+      "status": "blueprint"
+    },
+    "rk:copies": {
+      "kind": "lemma",
+      "title": "The two coordinate homomorphisms",
+      "name": "BL.RK.copies",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 716,
+      "end": 734,
+      "statement": [
+        "rk:families",
+        "rk:arithmetic"
+      ],
+      "proof": [
+        "rk:masks",
+        "rk:rootBounds"
+      ],
+      "order": 199,
+      "status": "blueprint"
+    },
+    "rk:columnMap": {
+      "kind": "lemma",
+      "title": "The column lattice",
+      "name": "BL.RK.columnMap",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1318,
+      "end": 1340,
+      "statement": [
+        "rk:columns"
+      ],
+      "proof": [
+        "rk:series",
+        "rk:arithmetic",
+        "rk:solid",
+        "rk:rootBounds"
+      ],
+      "order": 200,
+      "status": "blueprint"
+    },
+    "rk:quot": {
+      "kind": "lemma",
+      "title": "Quotient interpretation",
+      "name": "BL.RK.quot",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1351,
+      "end": 1380,
+      "statement": [
+        "rk:factor",
+        "rk:arithmetic"
+      ],
+      "proof": [
+        "rk:meets",
+        "rk:ideal",
+        "rk:solid"
+      ],
+      "order": 201,
+      "status": "blueprint"
+    },
+    "rk:atomless": {
+      "kind": "lemma",
+      "title": "Atomlessness",
+      "name": "BL.RK.atomless",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1600,
+      "end": 1613,
+      "statement": [
+        "rk:properties",
+        "rk:families"
+      ],
+      "proof": [
+        "rk:children",
+        "rk:arithmetic",
+        "rk:ideal",
+        "rk:rootBounds"
+      ],
+      "order": 202,
+      "status": "blueprint"
+    },
+    "rk:notSigma": {
+      "kind": "lemma",
+      "title": "An increasing sequence without a supremum",
+      "name": "BL.RK.notSigma",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1615,
+      "end": 1628,
+      "statement": [
+        "rk:properties",
+        "rk:families"
+      ],
+      "proof": [
+        "rk:children",
+        "rk:ideal",
+        "rk:arithmetic",
+        "rk:rootBounds"
+      ],
+      "order": 203,
+      "status": "blueprint"
+    },
+    "rk:deep": {
+      "kind": "lemma",
+      "title": "Finite sums on a deep level",
+      "name": "BL.RK.deep",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1630,
+      "end": 1651,
+      "statement": [
+        "rk:families",
+        "rk:roots"
+      ],
+      "proof": [
+        "rk:partition",
+        "rk:rootBounds",
+        "rk:children",
+        "rk:ideal",
+        "rk:arithmetic"
+      ],
+      "order": 204,
+      "status": "blueprint"
+    },
+    "cm:avoid": {
+      "kind": "lemma",
+      "title": "Avoiding countably many functionals",
+      "name": "BL.CM.avoid",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 824,
+      "end": 842,
+      "statement": [
+        "cm:test"
+      ],
+      "proof": [
+        "cm:testNorm",
+        "cm:finiteSums"
+      ],
+      "order": 205,
+      "status": "blueprint"
+    },
+    "cm:baseCalderon": {
+      "kind": "proposition",
+      "title": "Realization in the base couple",
+      "name": "BL.CM.baseCalderon",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1276,
+      "end": 1283,
+      "statement": [
+        "cm:base"
+      ],
+      "proof": [
+        "cm:inside",
+        "cm:rankOne",
+        "cm:baseGeometry"
+      ],
+      "order": 206,
+      "status": "blueprint"
+    },
+    "fx:nodual": {
+      "kind": "corollary",
+      "title": "The order continuous dual is zero",
+      "name": "BL.FX.nodual",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 691,
+      "end": 708,
+      "statement": [
+        "fx:oc",
+        "fx:triangle"
+      ],
+      "proof": [
+        "fx:nocube",
+        "fx:rownorm",
+        "fx:ocbound"
+      ],
+      "order": 207,
+      "status": "blueprint"
+    },
+    "fx:edge": {
+      "kind": "lemma",
+      "title": "The two sign estimate",
+      "name": "BL.FX.edge",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 560,
+      "end": 593,
+      "statement": [
+        "fx:pairs",
+        "fx:charge"
+      ],
+      "proof": [
+        "fx:adjoint",
+        "fx:charge",
+        "fx:ultra",
+        "fx:rownorm",
+        "fx:norm",
+        "fx:masks"
+      ],
+      "order": 208,
+      "status": "blueprint"
+    },
+    "fx:choose": {
+      "kind": "lemma",
+      "title": "Choosing an unused coordinate",
+      "name": "BL.FX.choose",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 1043,
+      "end": 1072,
+      "statement": [
+        "fx:knorm",
+        "fx:covers"
+      ],
+      "proof": [
+        "fx:covers",
+        "fx:free",
+        "fx:cylinders",
+        "fx:invariance",
+        "fx:geometry",
+        "fx:masks"
+      ],
+      "order": 209,
+      "status": "blueprint"
+    },
+    "fx:input": {
+      "kind": "lemma",
+      "title": "A bidual input in the unit ball",
+      "name": "BL.FX.input",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 1074,
+      "end": 1098,
+      "statement": [
+        "fx:knorm",
+        "fx:charge"
+      ],
+      "proof": [
+        "fx:geometry",
+        "fx:incidence",
+        "fx:invariance",
+        "fx:rownorm",
+        "fx:masks",
+        "fx:ultra"
+      ],
+      "order": 210,
+      "status": "blueprint"
+    },
+    "fx:total": {
+      "kind": "definition",
+      "title": "One product over the integers",
+      "name": "BL.FX.total",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 1228,
+      "end": 1235,
+      "statement": [
+        "fx:bounded",
+        "fx:knorm",
+        "fx:geometry"
+      ],
+      "proof": [],
+      "order": 211,
+      "status": "blueprint"
+    },
+    "ab:norms": {
+      "kind": "proposition",
+      "title": "Separation and stage comparison",
+      "name": "BL.AB.norms",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 504,
+      "end": 520,
+      "statement": [
+        "ab:globalNorm"
+      ],
+      "proof": [
+        "ab:localSup",
+        "ab:costs",
+        "ab:bounds",
+        "ab:localNorm",
+        "ab:supNorm",
+        "ab:scales"
+      ],
+      "order": 212,
+      "status": "blueprint"
+    },
+    "ab:simultaneous": {
+      "kind": "lemma",
+      "title": "Simultaneous finite inequalities",
+      "name": "BL.AB.simultaneous",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 650,
+      "end": 679,
+      "statement": [
+        "ab:parent",
+        "ab:weight",
+        "ab:weakFatou"
+      ],
+      "proof": [
+        "ab:transfer",
+        "ab:test",
+        "ab:cluster",
+        "ab:costs"
+      ],
+      "order": 213,
+      "status": "blueprint"
+    },
+    "rk:dominatedTest": {
+      "kind": "lemma",
+      "title": "A functional on dominated vectors",
+      "name": "BL.RK.dominatedTest",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 697,
+      "end": 714,
+      "statement": [
+        "rk:arithmetic"
+      ],
+      "proof": [
+        "rk:finiteInterval",
+        "rk:solid"
+      ],
+      "order": 214,
+      "status": "blueprint"
+    },
+    "rk:candidateBounds": {
+      "kind": "lemma",
+      "title": "Candidate estimates",
+      "name": "BL.RK.candidateBounds",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 833,
+      "end": 865,
+      "statement": [
+        "rk:candidate"
+      ],
+      "proof": [
+        "rk:pieceBounds",
+        "rk:overlap",
+        "rk:blue",
+        "rk:copies"
+      ],
+      "order": 215,
+      "status": "blueprint"
+    },
+    "rk:injective": {
+      "kind": "lemma",
+      "title": "Uniqueness for signed tuples",
+      "name": "BL.RK.injective",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1536,
+      "end": 1557,
+      "statement": [
+        "rk:copies",
+        "rk:columnMap",
+        "rk:factor"
+      ],
+      "proof": [
+        "rk:rootBounds",
+        "rk:series",
+        "rk:masks"
+      ],
+      "order": 216,
+      "status": "blueprint"
+    },
+    "rk:factorLattice": {
+      "kind": "lemma",
+      "title": "The lattice of maps through the quotient",
+      "name": "BL.RK.factorLattice",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1382,
+      "end": 1412,
+      "statement": [
+        "rk:factor",
+        "rk:arithmetic"
+      ],
+      "proof": [
+        "rk:solid",
+        "rk:quot"
+      ],
+      "order": 217,
+      "status": "blueprint"
+    },
+    "rk:fatou": {
+      "kind": "proposition",
+      "title": "Vanishing of continuous Fatou seminorms",
+      "name": "BL.RK.fatou",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1653,
+      "end": 1669,
+      "statement": [
+        "rk:properties",
+        "rk:families"
+      ],
+      "proof": [
+        "rk:deep",
+        "rk:pieceBounds",
+        "rk:arithmetic"
+      ],
+      "order": 218,
+      "status": "blueprint"
+    },
+    "cm:legal": {
+      "kind": "lemma",
+      "title": "Legal choices after finite exclusions",
+      "name": "BL.CM.legal",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 844,
+      "end": 866,
+      "statement": [
+        "cm:test"
+      ],
+      "proof": [
+        "cm:orbit",
+        "cm:colors",
+        "cm:thin",
+        "cm:matrix",
+        "cm:avoid",
+        "cm:trace",
+        "cm:extension",
+        "cm:testNorm"
+      ],
+      "order": 219,
+      "status": "blueprint"
+    },
+    "cm:enlargedCalderon": {
+      "kind": "proposition",
+      "title": "Realization after enlargement",
+      "name": "BL.CM.enlargedCalderon",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1459,
+      "end": 1482,
+      "statement": [
+        "cm:enlargement"
+      ],
+      "proof": [
+        "cm:enlargedGeometry",
+        "cm:calculus",
+        "cm:closure",
+        "cm:rankOne",
+        "cm:retract",
+        "cm:baseCalderon",
+        "cm:exactK"
+      ],
+      "order": 220,
+      "status": "blueprint"
+    },
+    "fx:short": {
+      "kind": "proposition",
+      "title": "The lower bound of seven sixths",
+      "name": "BL.FX.short",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 595,
+      "end": 616,
+      "statement": [
+        "fx:triangle",
+        "fx:framework"
+      ],
+      "proof": [
+        "fx:pairs",
+        "fx:levi",
+        "fx:edge",
+        "fx:tail",
+        "fx:invariance",
+        "fx:norm"
+      ],
+      "order": 221,
+      "status": "blueprint"
+    },
+    "fx:output": {
+      "kind": "lemma",
+      "title": "The output comparison",
+      "name": "BL.FX.output",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 1100,
+      "end": 1123,
+      "statement": [
+        "fx:choose",
+        "fx:diagonal"
+      ],
+      "proof": [
+        "fx:input",
+        "fx:diagonal",
+        "fx:incidence",
+        "fx:masks",
+        "fx:norm",
+        "fx:rownorm"
+      ],
+      "order": 222,
+      "status": "blueprint"
+    },
+    "fx:weakunit": {
+      "kind": "lemma",
+      "title": "The product has a weak unit",
+      "name": "BL.FX.weakunit",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 1237,
+      "end": 1252,
+      "statement": [
+        "fx:total"
+      ],
+      "proof": [
+        "fx:product",
+        "fx:geometry",
+        "fx:norm"
+      ],
+      "order": 223,
+      "status": "blueprint"
+    },
+    "ab:approxCost": {
+      "kind": "lemma",
+      "title": "The cost of each approximant",
+      "name": "BL.AB.approxCost",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 841,
+      "end": 859,
+      "statement": [
+        "ab:approximants",
+        "ab:globalNorm"
+      ],
+      "proof": [
+        "ab:scales",
+        "ab:cutoffValues",
+        "ab:costs",
+        "ab:bounds",
+        "ab:norms"
+      ],
+      "order": 224,
+      "status": "blueprint"
+    },
+    "ab:limit": {
+      "kind": "lemma",
+      "title": "The limiting norm",
+      "name": "BL.AB.limit",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 942,
+      "end": 960,
+      "statement": [
+        "ab:weakFatou",
+        "ab:globalNorm"
+      ],
+      "proof": [
+        "ab:localFatou",
+        "ab:norms",
+        "ab:bounds",
+        "ab:costs",
+        "ab:localSup"
+      ],
+      "order": 225,
+      "status": "blueprint"
+    },
+    "ab:lower": {
+      "kind": "proposition",
+      "title": "One step for a directed family",
+      "name": "BL.AB.lower",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 724,
+      "end": 746,
+      "statement": [
+        "ab:weakFatou",
+        "ab:globalNorm"
+      ],
+      "proof": [
+        "ab:norms",
+        "ab:bounds",
+        "ab:simultaneous",
+        "ab:truncate",
+        "ab:finiteCover",
+        "ab:costs"
+      ],
+      "order": 226,
+      "status": "blueprint"
+    },
+    "rk:rowTest": {
+      "kind": "lemma",
+      "title": "One ambient row functional",
+      "name": "BL.RK.rowTest",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 902,
+      "end": 933,
+      "statement": [
+        "rk:candidate"
+      ],
+      "proof": [
+        "rk:candidateBounds",
+        "rk:recognition",
+        "rk:masks",
+        "rk:pieceBounds"
+      ],
+      "order": 227,
+      "status": "blueprint"
+    },
+    "cm:good": {
+      "kind": "lemma",
+      "title": "Fixing the number of colors",
+      "name": "BL.CM.good",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 899,
+      "end": 914,
+      "statement": [
+        "cm:test"
+      ],
+      "proof": [
+        "cm:legal",
+        "cm:cutoff"
+      ],
+      "order": 228,
+      "status": "blueprint"
+    },
+    "cm:complexRealize": {
+      "kind": "lemma",
+      "title": "Complex realization",
+      "name": "BL.CM.complexRealize",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1556,
+      "end": 1580,
+      "statement": [
+        "cm:complexModel"
+      ],
+      "proof": [
+        "cm:complexExtension",
+        "cm:calculus",
+        "cm:closure",
+        "cm:rankOne",
+        "cm:envelope",
+        "cm:coefficients",
+        "cm:forward",
+        "cm:inside",
+        "cm:retract",
+        "cm:enlargedCalderon"
+      ],
+      "order": 229,
+      "status": "blueprint"
+    },
+    "fx:lower": {
+      "kind": "lemma",
+      "title": "Sharp lower estimate",
+      "name": "BL.FX.lower",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 1125,
+      "end": 1135,
+      "statement": [
+        "fx:knorm",
+        "fx:framework"
+      ],
+      "proof": [
+        "fx:geometry",
+        "fx:diagonal",
+        "fx:choose",
+        "fx:output"
+      ],
+      "order": 230,
+      "status": "blueprint"
+    },
+    "ab:upper": {
+      "kind": "proposition",
+      "title": "One step by a sequence",
+      "name": "BL.AB.upper",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 861,
+      "end": 871,
+      "statement": [
+        "ab:weakFatou",
+        "ab:globalNorm"
+      ],
+      "proof": [
+        "ab:bounds",
+        "ab:norms",
+        "ab:approxLUB",
+        "ab:approxCost"
+      ],
+      "order": 231,
+      "status": "blueprint"
+    },
+    "rk:success": {
+      "kind": "definition",
+      "title": "A successful schedule",
+      "name": "BL.RK.success",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 957,
+      "end": 972,
+      "statement": [
+        "rk:schedule",
+        "rk:rowTest",
+        "rk:coeff"
+      ],
+      "proof": [],
+      "order": 232,
+      "status": "blueprint"
+    },
+    "cm:smallBand": {
+      "kind": "lemma",
+      "title": "Removing a small band",
+      "name": "BL.CM.smallBand",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 930,
+      "end": 947,
+      "statement": [
+        "cm:selected"
+      ],
+      "proof": [
+        "cm:good",
+        "cm:controlExists",
+        "cm:exhaust",
+        "cm:orbit"
+      ],
+      "order": 233,
+      "status": "blueprint"
+    },
+    "fx:constants": {
+      "kind": "theorem",
+      "title": "Attained integer projection constants",
+      "name": "BL.FX.constants",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 1214,
+      "end": 1226,
+      "statement": [
+        "fx:knorm",
+        "fx:framework"
+      ],
+      "proof": [
+        "fx:geometry",
+        "fx:levi",
+        "fx:lower",
+        "fx:upper",
+        "fx:adjoint"
+      ],
+      "order": 234,
+      "status": "blueprint"
+    },
+    "ab:step": {
+      "kind": "theorem",
+      "title": "Exact one-step formula",
+      "name": "BL.AB.step",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 873,
+      "end": 894,
+      "statement": [
+        "ab:ranges",
+        "ab:globalNorm"
+      ],
+      "proof": [
+        "ab:unit",
+        "ab:ranges",
+        "ab:norms",
+        "ab:lower",
+        "ab:upper"
+      ],
+      "order": 235,
+      "status": "blueprint"
+    },
+    "rk:construct": {
+      "kind": "proposition",
+      "title": "Existence of a successful schedule",
+      "name": "BL.RK.construct",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 974,
+      "end": 998,
+      "statement": [
+        "rk:success"
+      ],
+      "proof": [
+        "rk:ad",
+        "rk:action",
+        "rk:candidateBounds",
+        "rk:copies",
+        "rk:arithmetic"
+      ],
+      "order": 236,
+      "status": "blueprint"
+    },
+    "cm:relaxed": {
+      "kind": "definition",
+      "title": "Relaxed trace equations",
+      "name": "BL.CM.relaxed",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 949,
+      "end": 957,
+      "statement": [
+        "cm:selected",
+        "cm:smallBand"
+      ],
+      "proof": [],
+      "order": 237,
+      "status": "blueprint"
+    },
+    "fx:unbounded": {
+      "kind": "lemma",
+      "title": "No bounded retraction on the product",
+      "name": "BL.FX.unbounded",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 1254,
+      "end": 1267,
+      "statement": [
+        "fx:total",
+        "fx:framework"
+      ],
+      "proof": [
+        "fx:product",
+        "fx:constants",
+        "fx:adjoint"
+      ],
+      "order": 238,
+      "status": "blueprint"
+    },
+    "ab:domination": {
+      "kind": "lemma",
+      "title": "Transferring domination through one step",
+      "name": "BL.AB.domination",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 898,
+      "end": 913,
+      "statement": [
+        "ab:weakFatou",
+        "ab:globalNorm"
+      ],
+      "proof": [
+        "ab:unit",
+        "ab:step",
+        "ab:ranges"
+      ],
+      "order": 239,
+      "status": "blueprint"
+    },
+    "rk:exactOccurrence": {
+      "kind": "lemma",
+      "title": "An exact occurrence",
+      "name": "BL.RK.exactOccurrence",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1000,
+      "end": 1019,
+      "statement": [
+        "rk:success",
+        "rk:matrix"
+      ],
+      "proof": [
+        "rk:construct",
+        "rk:ad",
+        "rk:partition",
+        "rk:pieceBounds"
+      ],
+      "order": 240,
+      "status": "blueprint"
+    },
+    "cm:extendV": {
+      "kind": "lemma",
+      "title": "Extending the output coordinates",
+      "name": "BL.CM.extendV",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 959,
+      "end": 984,
+      "statement": [
+        "cm:relaxed"
+      ],
+      "proof": [
+        "cm:rowBounds",
+        "cm:smallBand",
+        "cm:extension",
+        "cm:supNorm"
+      ],
+      "order": 241,
+      "status": "blueprint"
+    },
+    "cm:groups": {
+      "kind": "lemma",
+      "title": "Grouping bounded inputs",
+      "name": "BL.CM.groups",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 986,
+      "end": 1011,
+      "statement": [
+        "cm:relaxed"
+      ],
+      "proof": [
+        "cm:smallBand",
+        "cm:pure",
+        "cm:trace"
+      ],
+      "order": 242,
+      "status": "blueprint"
+    },
+    "fx:main": {
+      "kind": "theorem",
+      "title": "Fremlin X",
+      "name": "BL.FX.main",
+      "file": "blueprint/src/four/fx.tex",
+      "start": 1283,
+      "end": 1299,
+      "statement": [
+        "fx:framework",
+        "fx:total"
+      ],
+      "proof": [
+        "fx:weakunit",
+        "fx:levi",
+        "fx:unbounded",
+        "fx:adjoint",
+        "fx:factor"
+      ],
+      "order": 243,
+      "status": "verified"
+    },
+    "ab:optimal": {
+      "kind": "proposition",
+      "title": "Optimal constant at every finite stage",
+      "name": "BL.AB.optimal",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 915,
+      "end": 929,
+      "statement": [
+        "ab:weakFatou",
+        "ab:globalNorm"
+      ],
+      "proof": [
+        "ab:norms",
+        "ab:lower",
+        "ab:signed",
+        "ab:ranges",
+        "ab:domination",
+        "ab:bumpValues"
+      ],
+      "order": 244,
+      "status": "blueprint"
+    },
+    "ab:greatest": {
+      "kind": "proposition",
+      "title": "Greatest minorant, including the sequential case",
+      "name": "BL.AB.greatest",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 962,
+      "end": 977,
+      "statement": [
+        "ab:weakFatou",
+        "ab:globalNorm"
+      ],
+      "proof": [
+        "ab:domination",
+        "ab:limit",
+        "ab:norms",
+        "ab:ranges"
+      ],
+      "order": 245,
+      "status": "blueprint"
+    },
+    "rk:noOff": {
+      "kind": "lemma",
+      "title": "Exclusion of a positive off-diagonal test",
+      "name": "BL.RK.noOff",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1023,
+      "end": 1044,
+      "statement": [
+        "rk:exactOccurrence",
+        "rk:requests"
+      ],
+      "proof": [
+        "rk:candidateBounds",
+        "rk:rowTest",
+        "rk:dominatedTest",
+        "rk:action"
+      ],
+      "order": 246,
+      "status": "blueprint"
+    },
+    "cm:lift": {
+      "kind": "lemma",
+      "title": "Linear lift of bounded inputs",
+      "name": "BL.CM.lift",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1013,
+      "end": 1041,
+      "statement": [
+        "cm:relaxed",
+        "cm:groups"
+      ],
+      "proof": [
+        "cm:testNorm",
+        "cm:trace",
+        "cm:local",
+        "cm:extension"
+      ],
+      "order": 247,
+      "status": "blueprint"
+    },
+    "ab:noEquivalent": {
+      "kind": "corollary",
+      "title": "Inequivalence and incompleteness",
+      "name": "BL.AB.noEquivalent",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 979,
+      "end": 991,
+      "statement": [
+        "ab:weakFatou",
+        "ab:globalNorm"
+      ],
+      "proof": [
+        "ab:greatest",
+        "ab:bumpValues",
+        "ab:costs",
+        "ab:complete",
+        "ab:supFatou",
+        "ab:unit",
+        "ab:ranges",
+        "ab:norms"
+      ],
+      "order": 248,
+      "status": "blueprint"
+    },
+    "rk:off": {
+      "kind": "proposition",
+      "title": "Off-diagonal tails",
+      "name": "BL.RK.off",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1093,
+      "end": 1119,
+      "statement": [
+        "rk:exactOccurrence",
+        "rk:pieces"
+      ],
+      "proof": [
+        "rk:blocks",
+        "rk:locate",
+        "rk:noOff",
+        "rk:matrix",
+        "rk:ideal",
+        "rk:arithmetic",
+        "rk:pieceBounds",
+        "rk:masks"
+      ],
+      "order": 249,
+      "status": "blueprint"
+    },
+    "cm:liftCost": {
+      "kind": "lemma",
+      "title": "The three costs on a basis vector",
+      "name": "BL.CM.liftCost",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1043,
+      "end": 1067,
+      "statement": [
+        "cm:extendV",
+        "cm:lift"
+      ],
+      "proof": [
+        "cm:colors",
+        "cm:groups",
+        "cm:testNorm",
+        "cm:controlExists",
+        "cm:selected"
+      ],
+      "order": 250,
+      "status": "blueprint"
+    },
+    "ab:main": {
+      "kind": "theorem",
+      "title": "Fremlin AB with a prescribed optimal constant",
+      "name": "BL.AB.main",
+      "file": "blueprint/src/four/ab.tex",
+      "start": 993,
+      "end": 1017,
+      "statement": [
+        "ab:weakFatou",
+        "ab:globalNorm",
+        "ab:bump"
+      ],
+      "proof": [
+        "ab:norms",
+        "ab:optimal",
+        "ab:ranges",
+        "ab:noEquivalent",
+        "ab:greatest",
+        "ab:bumpValues"
+      ],
+      "order": 251,
+      "status": "verified"
+    },
+    "rk:noSep": {
+      "kind": "lemma",
+      "title": "Exclusion of a separated request",
+      "name": "BL.RK.noSep",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1149,
+      "end": 1172,
+      "statement": [
+        "rk:exactOccurrence",
+        "rk:requests"
+      ],
+      "proof": [
+        "rk:off",
+        "rk:candidateBounds",
+        "rk:twoPieces",
+        "rk:action"
+      ],
+      "order": 252,
+      "status": "blueprint"
+    },
+    "cm:obstruction": {
+      "kind": "proposition",
+      "title": "Diagonal obstruction",
+      "name": "BL.CM.obstruction",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1069,
+      "end": 1087,
+      "statement": [
+        "cm:diagonalData"
+      ],
+      "proof": [
+        "cm:controlExists",
+        "cm:smallBand",
+        "cm:extendV",
+        "cm:lift",
+        "cm:liftCost",
+        "cm:phillips"
+      ],
+      "order": 253,
+      "status": "blueprint"
+    },
+    "rk:diagLower": {
+      "kind": "lemma",
+      "title": "The diagonal dominates its common value",
+      "name": "BL.RK.diagLower",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1240,
+      "end": 1261,
+      "statement": [
+        "rk:exactOccurrence",
+        "rk:cluster"
+      ],
+      "proof": [
+        "rk:noSep",
+        "rk:action",
+        "rk:children",
+        "rk:ideal",
+        "rk:matrix",
+        "rk:pieceBounds"
+      ],
+      "order": 254,
+      "status": "blueprint"
+    },
+    "cm:baseCost": {
+      "kind": "proposition",
+      "title": "Base lower bound",
+      "name": "BL.CM.baseCost",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1358,
+      "end": 1368,
+      "statement": [
+        "cm:witness"
+      ],
+      "proof": [
+        "cm:insert",
+        "cm:recover",
+        "cm:obstruction",
+        "cm:equalK"
+      ],
+      "order": 255,
+      "status": "blueprint"
+    },
+    "rk:treeError": {
+      "kind": "lemma",
+      "title": "Tail error on one source tree",
+      "name": "BL.RK.treeError",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1263,
+      "end": 1282,
+      "statement": [
+        "rk:diagLower"
+      ],
+      "proof": [
+        "rk:off",
+        "rk:cluster",
+        "rk:masks",
+        "rk:pieceBounds"
+      ],
+      "order": 256,
+      "status": "blueprint"
+    },
+    "cm:main": {
+      "kind": "theorem",
+      "title": "Nonuniformity in order dense AM-spaces",
+      "name": "BL.CM.main",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1485,
+      "end": 1509,
+      "statement": [
+        "cm:spaces",
+        "cm:couple"
+      ],
+      "proof": [
+        "cm:orbit",
+        "cm:enlargedGeometry",
+        "cm:weakUnit",
+        "cm:enlargedCalderon",
+        "cm:retract",
+        "cm:equalK",
+        "cm:baseCost"
+      ],
+      "order": 257,
+      "status": "verified"
+    },
+    "cm:complex": {
+      "kind": "corollary",
+      "title": "Complex lower bound",
+      "name": "BL.CM.complex",
+      "file": "blueprint/src/four/cm.tex",
+      "start": 1582,
+      "end": 1599,
+      "statement": [
+        "cm:complexModel",
+        "cm:witness"
+      ],
+      "proof": [
+        "cm:complexExtension",
+        "cm:complexRealize",
+        "cm:weakUnit",
+        "cm:equalK",
+        "cm:retract",
+        "cm:baseCost"
+      ],
+      "order": 258,
+      "status": "blueprint"
+    },
+    "rk:diag": {
+      "kind": "proposition",
+      "title": "The relation between the trees",
+      "name": "BL.RK.diag",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1284,
+      "end": 1303,
+      "statement": [
+        "rk:diagLower"
+      ],
+      "proof": [
+        "rk:exactOccurrence",
+        "rk:treeError",
+        "rk:candidateBounds",
+        "rk:twoPieces"
+      ],
+      "order": 259,
+      "status": "blueprint"
+    },
+    "rk:remainder": {
+      "kind": "lemma",
+      "title": "Subtracting the tree constants",
+      "name": "BL.RK.remainder",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1416,
+      "end": 1436,
+      "statement": [
+        "rk:diag",
+        "rk:copies"
+      ],
+      "proof": [
+        "rk:matrix",
+        "rk:action",
+        "rk:diagLower",
+        "rk:treeError",
+        "rk:ideal"
+      ],
+      "order": 260,
+      "status": "blueprint"
+    },
+    "rk:columnClosed": {
+      "kind": "lemma",
+      "title": "The columns land in the target",
+      "name": "BL.RK.columnClosed",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1438,
+      "end": 1451,
+      "statement": [
+        "rk:remainder"
+      ],
+      "proof": [
+        "rk:rootBounds",
+        "rk:arithmetic"
+      ],
+      "order": 261,
+      "status": "blueprint"
+    },
+    "rk:cutAll": {
+      "kind": "lemma",
+      "title": "Finite approximation on the whole domain",
+      "name": "BL.RK.cutAll",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1483,
+      "end": 1498,
+      "statement": [
+        "rk:remainder",
+        "rk:finiteCut"
+      ],
+      "proof": [
+        "rk:cutIdeal",
+        "rk:rootBounds",
+        "rk:pieceBounds"
+      ],
+      "order": 262,
+      "status": "blueprint"
+    },
+    "rk:sumK": {
+      "kind": "lemma",
+      "title": "Norm summation of the remainder",
+      "name": "BL.RK.sumK",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1500,
+      "end": 1517,
+      "statement": [
+        "rk:columnClosed",
+        "rk:columns"
+      ],
+      "proof": [
+        "rk:cutAll",
+        "rk:columnMap",
+        "rk:arithmetic"
+      ],
+      "order": 263,
+      "status": "blueprint"
+    },
+    "rk:dec": {
+      "kind": "proposition",
+      "title": "The positive cone",
+      "name": "BL.RK.dec",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1519,
+      "end": 1534,
+      "statement": [
+        "rk:success",
+        "rk:copies",
+        "rk:columns",
+        "rk:factor"
+      ],
+      "proof": [
+        "rk:remainder",
+        "rk:sumK",
+        "rk:columnMap"
+      ],
+      "order": 264,
+      "status": "blueprint"
+    },
+    "rk:operatorOrder": {
+      "kind": "theorem",
+      "title": "The regular operator lattice",
+      "name": "BL.RK.operatorOrder",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1559,
+      "end": 1581,
+      "statement": [
+        "rk:success",
+        "rk:copies",
+        "rk:columns",
+        "rk:factor"
+      ],
+      "proof": [
+        "rk:columnMap",
+        "rk:factorLattice",
+        "rk:dec",
+        "rk:injective"
+      ],
+      "order": 265,
+      "status": "blueprint"
+    },
+    "rk:main": {
+      "kind": "theorem",
+      "title": "A counterexample to the Riesz--Kantorovich formula",
+      "name": "BL.RK.main",
+      "file": "blueprint/src/four/rk.tex",
+      "start": 1672,
+      "end": 1700,
+      "statement": [
+        "rk:problem",
+        "rk:properties"
+      ],
+      "proof": [
+        "rk:construct",
+        "rk:arithmetic",
+        "rk:finiteInterval",
+        "rk:atomless",
+        "rk:notSigma",
+        "rk:fatou",
+        "rk:operatorOrder",
+        "rk:copies",
+        "rk:rootBounds"
+      ],
+      "order": 266,
+      "status": "verified"
+    }
+  },
+  "manuscript": "four-solutions.tex",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "statement_checks": "blueprint/four/Statements.md",
+  "library_declarations": "blueprint/four/interfaces.json",
+  "routes": {
+    "RK": [
+      "rk:problem",
+      "rk:forest",
+      "rk:solid",
+      "rk:properties",
+      "rk:partition",
+      "rk:ambient",
+      "rk:letters",
+      "rk:series",
+      "rk:color",
+      "rk:recursion",
+      "rk:roots",
+      "rk:matrixData",
+      "rk:codes",
+      "rk:lines",
+      "rk:complete",
+      "rk:baseline",
+      "rk:finiteCut",
+      "rk:arrays",
+      "rk:masks",
+      "rk:action",
+      "rk:overlap",
+      "rk:pieces",
+      "rk:rootBounds",
+      "rk:locate",
+      "rk:blocks",
+      "rk:cutIdeal",
+      "rk:families",
+      "rk:recognition",
+      "rk:pieceBounds",
+      "rk:children",
+      "rk:requests",
+      "rk:columns",
+      "rk:factor",
+      "rk:interpolate",
+      "rk:weight",
+      "rk:ideal",
+      "rk:schedule",
+      "rk:cluster",
+      "rk:blue",
+      "rk:functional",
+      "rk:meets",
+      "rk:candidate",
+      "rk:matrix",
+      "rk:coeff",
+      "rk:ad",
+      "rk:arithmetic",
+      "rk:twoPieces",
+      "rk:finiteInterval",
+      "rk:copies",
+      "rk:columnMap",
+      "rk:quot",
+      "rk:atomless",
+      "rk:notSigma",
+      "rk:deep",
+      "rk:dominatedTest",
+      "rk:candidateBounds",
+      "rk:injective",
+      "rk:factorLattice",
+      "rk:fatou",
+      "rk:rowTest",
+      "rk:success",
+      "rk:construct",
+      "rk:exactOccurrence",
+      "rk:noOff",
+      "rk:off",
+      "rk:noSep",
+      "rk:diagLower",
+      "rk:treeError",
+      "rk:diag",
+      "rk:remainder",
+      "rk:columnClosed",
+      "rk:cutAll",
+      "rk:sumK",
+      "rk:dec",
+      "rk:operatorOrder",
+      "rk:main"
+    ],
+    "CM": [
+      "cm:spaces",
+      "cm:couple",
+      "cm:families",
+      "cm:calculus",
+      "cm:supNorm",
+      "cm:finiteSums",
+      "cm:free",
+      "cm:charge",
+      "cm:closure",
+      "cm:thin",
+      "cm:trace",
+      "cm:blocks",
+      "cm:cube",
+      "cm:restriction",
+      "cm:near",
+      "cm:partitions",
+      "cm:rankOne",
+      "cm:orbit",
+      "cm:selectors",
+      "cm:extension",
+      "cm:rows",
+      "cm:nearLimit",
+      "cm:pure",
+      "cm:split",
+      "cm:balanced",
+      "cm:phillips",
+      "cm:weights",
+      "cm:local",
+      "cm:rowBounds",
+      "cm:diagonalData",
+      "cm:base",
+      "cm:trim",
+      "cm:colors",
+      "cm:exhaust",
+      "cm:matrix",
+      "cm:baseGeometry",
+      "cm:forward",
+      "cm:witness",
+      "cm:control",
+      "cm:exactK",
+      "cm:insert",
+      "cm:enlargement",
+      "cm:controlData",
+      "cm:envelope",
+      "cm:equalK",
+      "cm:enlargedGeometry",
+      "cm:controlExists",
+      "cm:test",
+      "cm:coefficients",
+      "cm:recover",
+      "cm:weakUnit",
+      "cm:retract",
+      "cm:cutoff",
+      "cm:testNorm",
+      "cm:selected",
+      "cm:inside",
+      "cm:avoid",
+      "cm:baseCalderon",
+      "cm:legal",
+      "cm:enlargedCalderon",
+      "cm:good",
+      "cm:smallBand",
+      "cm:relaxed",
+      "cm:extendV",
+      "cm:groups",
+      "cm:lift",
+      "cm:liftCost",
+      "cm:obstruction",
+      "cm:baseCost",
+      "cm:main"
+    ],
+    "FX": [
+      "fx:framework",
+      "fx:bits",
+      "fx:subsets",
+      "fx:levi",
+      "fx:adjoint",
+      "fx:bounded",
+      "fx:cylinders",
+      "fx:clopens",
+      "fx:free",
+      "fx:faces",
+      "fx:ultra",
+      "fx:unit",
+      "fx:factor",
+      "fx:product",
+      "fx:ccc",
+      "fx:germs",
+      "fx:incidence",
+      "fx:step",
+      "fx:extract",
+      "fx:norm",
+      "fx:extend",
+      "fx:sups",
+      "fx:complete",
+      "fx:masks",
+      "fx:regular",
+      "fx:control",
+      "fx:borel",
+      "fx:actions",
+      "fx:rows",
+      "fx:partitions",
+      "fx:calculus",
+      "fx:invariance",
+      "fx:charge",
+      "fx:rownorm",
+      "fx:refine",
+      "fx:knorm",
+      "fx:rowlevi",
+      "fx:upper",
+      "fx:localize",
+      "fx:average",
+      "fx:covers",
+      "fx:geometry",
+      "fx:diagonal",
+      "fx:choose",
+      "fx:input",
+      "fx:total",
+      "fx:output",
+      "fx:weakunit",
+      "fx:lower",
+      "fx:constants",
+      "fx:unbounded",
+      "fx:main"
+    ],
+    "AB": [
+      "ab:latticeNorm",
+      "ab:unit",
+      "ab:weakFatou",
+      "ab:intervals",
+      "ab:supNorm",
+      "ab:complete",
+      "ab:ranges",
+      "ab:signed",
+      "ab:localBound",
+      "ab:cluster",
+      "ab:scales",
+      "ab:prefix",
+      "ab:bump",
+      "ab:supFatou",
+      "ab:tailPoint",
+      "ab:prefixOpen",
+      "ab:dyadic",
+      "ab:points",
+      "ab:coordinates",
+      "ab:tree",
+      "ab:indicators",
+      "ab:weight",
+      "ab:openSet",
+      "ab:costs",
+      "ab:cover",
+      "ab:trace",
+      "ab:cutoff",
+      "ab:truncate",
+      "ab:localSup",
+      "ab:globalNorm",
+      "ab:parent",
+      "ab:finiteCover",
+      "ab:cutoffValues",
+      "ab:bounds",
+      "ab:localFatou",
+      "ab:transfer",
+      "ab:approximants",
+      "ab:localNorm",
+      "ab:bumpValues",
+      "ab:test",
+      "ab:approxLUB",
+      "ab:norms",
+      "ab:simultaneous",
+      "ab:approxCost",
+      "ab:limit",
+      "ab:lower",
+      "ab:upper",
+      "ab:step",
+      "ab:domination",
+      "ab:optimal",
+      "ab:greatest",
+      "ab:noEquivalent",
+      "ab:main"
+    ]
+  },
+  "supplementary": [
+    "fx:oc",
+    "cm:idealSum",
+    "fx:ocbound",
+    "cm:fixedInput",
+    "cm:complexModel",
+    "cm:complexExtension",
+    "fx:tail",
+    "fx:triangle",
+    "fx:nocube",
+    "fx:pairs",
+    "fx:nodual",
+    "fx:edge",
+    "fx:short",
+    "cm:complexRealize",
+    "cm:complex"
+  ]
+}

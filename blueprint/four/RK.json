@@ -1,0 +1,168 @@
+{
+  "Lean_Code/Core/Order.lean": [
+    "def IsDedekindSigmaComplete",
+    "theorem abs_sum_le"
+  ],
+  "Lean_Code/Core/Band/Defs.lean": [
+    "def IsLatticeAtom",
+    "def IsLatticeIdeal",
+    "def DisjointVec"
+  ],
+  "Lean_Code/AM/Selection/Defs.lean": [
+    "abbrev Branch := ℕ → Bool"
+  ],
+  "Lean_Code/AM/Selection/Tree.lean": [
+    "def stem (ξ : Branch)",
+    "def path (ξ : Branch)",
+    "theorem path_infinite",
+    "theorem path_inter",
+    "theorem path_sequence"
+  ],
+  "Lean_Code/AM/Selection/Order.lean": [
+    "abbrev Rank := (#Branch).ord.ToType",
+    "theorem branch_card",
+    "theorem fresh (i : Rank)"
+  ],
+  "Lean_Code/AM/Selection/Construction.lean": [
+    "theorem construction (t : Rank → Test)"
+  ],
+  "Lean_Code/AM/Space/Defs.lean": [
+    "def carrier : Submodule ℝ Ambient",
+    "instance spaceComplete",
+    "theorem generator_dense",
+    "theorem X_induction"
+  ],
+  "Lean_Code/AM/Space/Lattice.lean": [
+    "theorem raw_abs",
+    "theorem carrier_abs",
+    "instance spaceLattice",
+    "instance spaceSolid"
+  ],
+  "Lean_Code/Dyadic/Space/Norm.lean": [
+    "def spaceNorm : AddGroupNorm P.Space",
+    "instance : NormedAddCommGroup P.Space",
+    "instance : HasSolidNorm P.Space"
+  ],
+  ".lake/packages/mathlib/Mathlib/Analysis/LocallyConvex/Separation.lean": [
+    "theorem geometric_hahn_banach_closed_point"
+  ],
+  ".lake/packages/mathlib/Mathlib/Analysis/Normed/Group/InfiniteSum.lean": [
+    "theorem cauchySeq_finset_iff_vanishing_norm",
+    "theorem summable_iff_vanishing_norm",
+    "theorem Summable.of_norm_bounded"
+  ],
+  ".lake/packages/mathlib/Mathlib/Analysis/Normed/Group/Quotient.lean": [
+    "instance Submodule.Quotient.normedAddCommGroup",
+    "instance Submodule.Quotient.completeSpace",
+    "theorem Submodule.Quotient.norm_mk_lt",
+    "theorem Submodule.Quotient.norm_mk_le"
+  ],
+  ".lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/ContinuousLinearMap.lean": [
+    "def LinearMap.mkContinuous (",
+    "def LinearMap.mkContinuousOfExistsBound"
+  ],
+  ".lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/Extend.lean": [
+    "def extendOfNorm :",
+    "theorem extendOfNorm_eq",
+    "theorem norm_extendOfNorm_apply_le"
+  ],
+  ".lake/packages/mathlib/Mathlib/Analysis/Normed/Order/Lattice.lean": [
+    "class HasSolidNorm",
+    "theorem norm_le_norm_of_abs_le_abs",
+    "theorem norm_abs_eq_norm",
+    "theorem norm_abs_sub_abs",
+    "theorem norm_inf_sub_inf_le_norm",
+    "lemma lipschitzWith_posPart",
+    "lemma isClosed_nonneg"
+  ],
+  ".lake/packages/mathlib/Mathlib/Analysis/Real/Cardinality.lean": [
+    "theorem mk_real : #ℝ = 𝔠"
+  ],
+  ".lake/packages/mathlib/Mathlib/Analysis/Seminorm.lean": [
+    "structure Seminorm (𝕜 : Type*)"
+  ],
+  ".lake/packages/mathlib/Mathlib/Analysis/SpecificLimits/Basic.lean": [
+    "theorem summable_geometric_of_lt_one"
+  ],
+  ".lake/packages/mathlib/Mathlib/Data/Finset/Max.lean": [
+    "theorem exists_max_image (s : Finset β)"
+  ],
+  ".lake/packages/mathlib/Mathlib/Data/Fintype/BigOperators.lean": [
+    "theorem Fintype.card_fun",
+    "lemma card_pi_const"
+  ],
+  ".lake/packages/mathlib/Mathlib/Data/Fintype/Card.lean": [
+    "theorem Fintype.card_bool"
+  ],
+  ".lake/packages/mathlib/Mathlib/Data/Fintype/EquivFin.lean": [
+    "noncomputable def equivOfCardEq (h : card α = card β)"
+  ],
+  ".lake/packages/mathlib/Mathlib/Data/List/Infix.lean": [
+    "theorem prefix_append_drop"
+  ],
+  ".lake/packages/mathlib/Mathlib/Data/Set/Countable.lean": [
+    "theorem countable_iUnion "
+  ],
+  ".lake/packages/mathlib/Mathlib/FieldTheory/Finite/GaloisField.lean": [
+    "def GaloisField :=",
+    "theorem card (h : n ≠ 0) : Nat.card (GaloisField p n) = p ^ n"
+  ],
+  ".lake/packages/mathlib/Mathlib/Order/Bounds/Basic.lean": [
+    "theorem isLUB_singleton",
+    "theorem isLUB_pair"
+  ],
+  ".lake/packages/mathlib/Mathlib/Order/Filter/Ultrafilter/Defs.lean": [
+    "noncomputable def of (f : Filter α)",
+    "theorem of_le (f : Filter α)"
+  ],
+  ".lake/packages/mathlib/Mathlib/Order/Monotone/Basic.lean": [
+    "theorem exists_strictMono_subsequence"
+  ],
+  ".lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Arithmetic.lean": [
+    "theorem mul_eq_self ",
+    "theorem mk_list_le_max",
+    "theorem mk_finset_of_infinite"
+  ],
+  ".lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Basic.lean": [
+    "theorem mk_iUnion_le "
+  ],
+  ".lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Continuum.lean": [
+    "theorem aleph0_lt_continuum",
+    "theorem continuum_add_self",
+    "theorem continuum_mul_self",
+    "theorem continuum_mul_aleph0",
+    "theorem continuum_power_aleph0"
+  ],
+  ".lake/packages/mathlib/Mathlib/SetTheory/Ordinal/Basic.lean": [
+    "theorem mk_ord_toType",
+    "theorem mk_Iio_lt"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/Algebra/InfiniteSum/Real.lean": [
+    "theorem summable_of_sum_le",
+    "theorem Real.tsum_le_of_sum_le"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/Algebra/Module/Basic.lean": [
+    "lemma TopologicalSpace.IsSeparable.span",
+    "theorem Submodule.isClosed_topologicalClosure",
+    "theorem Submodule.topologicalClosure_minimal"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/Bases.lean": [
+    "theorem IsSeparable.mono",
+    "theorem IsSeparable.iUnion",
+    "theorem isSeparable_closure"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean": [
+    "theorem isCompact_iff_ultrafilter_le_nhds",
+    "theorem IsCompact.elim_finite_subcover "
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/MetricSpace/Cauchy.lean": [
+    "theorem Metric.complete_of_cauchySeq_tendsto"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/Order/MonotoneConvergence.lean": [
+    "theorem tendsto_atTop_ciInf",
+    "theorem isLUB_of_tendsto_atTop"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/UniformSpace/UniformEmbedding.lean": [
+    "instance IsClosed.completeSpace_coe"
+  ]
+}

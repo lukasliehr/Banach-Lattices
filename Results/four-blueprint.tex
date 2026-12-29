@@ -1,0 +1,47 @@
+% Compile from the repository root with make four-pdf.
+\documentclass[11pt]{article}
+\makeatletter
+\def\input@path{{blueprint/src/}}
+\makeatother
+\newcommand{\edition}{Four problems}
+\input{macros/print}
+\input{macros/common}
+\input{macros/four}
+\hypersetup{pdftitle={Four problems in Banach lattice theory -- Mathematical blueprint}}
+\let\printlean\lean
+\renewcommand{\lean}[1]{\hypertarget{#1}{}\printlean{#1}}
+\begin{document}
+\heading{FOUR PROBLEMS \quad / \quad MATHEMATICAL BLUEPRINT}{Regular operators, interpolation, biduals and Fatou norms}
+\noindent This companion develops the four constructions in the December
+2026 manuscript. Each chapter can be read independently. Lean verifies
+the four main statements in \texttt{Showcase.lean}. Green names identify
+steps in the mathematical arguments. The Lean proofs sometimes use
+different constructions or combine several steps.
+
+\tableofcontents
+\medskip
+\noindent\textbf{Main conclusions.}\par\smallskip
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\hyperref[rk:main]{\textsf{\textbf{RK}}} & The Riesz--Kantorovich formula for regular operators & \hyperref[rk:main]{p.~\pageref*{rk:main}}\\[4pt]
+\hyperref[cm:main]{\textsf{\textbf{CM}}} & Uniformity for Calder\'on couples of AM-spaces & \hyperref[cm:main]{p.~\pageref*{cm:main}}\\[4pt]
+\hyperref[fx:main]{\textsf{\textbf{FX}}} & Fremlin X. Complementation in the bidual & \hyperref[fx:main]{p.~\pageref*{fx:main}}\\[4pt]
+\hyperref[ab:main]{\textsf{\textbf{AB}}} & Fremlin AB. The greatest Fatou minorant on $C[0,1]$ & \hyperref[ab:main]{p.~\pageref*{ab:main}}\\
+\end{tabular*}
+
+\medskip
+\noindent\textbf{Conventions.} Spaces are real unless stated otherwise.
+Operators are bounded and linear. In a partially ordered space a supremum
+means a least upper bound in that space. A directed family is nonempty
+unless explicitly allowed to be empty. A positive vector satisfies
+$x\ge0$, and $x>0$ means $x\ge0$ and $x\ne0$. All choices use classical
+mathematics. No regularity assumption on the continuum is made.
+
+\medskip
+\noindent\textbf{Reading the proof plan.} The accompanying index separates
+prerequisites of a statement from prerequisites used in its proof.
+The verification report links the statements to their proofs.
+The implementation notes record the original design of each chapter.
+
+\clearpage
+\input{four-content}
+\end{document}

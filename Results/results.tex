@@ -17,6 +17,8 @@
 \newcommand{\FBL}{\mathrm{FBL}}
 \newcommand{\clspan}{\overline{\operatorname{span}}\,}
 \newcommand{\eps}{\varepsilon}
+\newcommand{\lr}{\mathcal L^r}
+\newcommand{\one}{\mathbf 1}
 
 % The blue names link to the public Lean declarations.
 \newcommand{\lean}[2]{%
@@ -34,10 +36,10 @@
   {Problems in Banach lattice theory\\ Formalized results}
 
 \begin{abstract}
-We state the twelve main results of \emph{Problems in Banach lattice theory}
-formalized in Lean. The name in blue after each statement number links to
-the corresponding declaration in \texttt{Showcase.lean}. The proofs are in
-\texttt{Showcase\_WithProofs.lean}.
+We collect sixteen results from \emph{Problems in Banach lattice theory}
+and \emph{Four problems in Banach lattice theory}. Each blue name links
+to the corresponding formal statement in \texttt{Showcase.lean}.
+The proof file is \texttt{Showcase\_WithProofs.lean}.
 \end{abstract}
 
 \maketitle
@@ -64,7 +66,7 @@ subspace $F$ whose Banach--Mazur distance to $\ell_\infty^{\dim F}$ is at
 most $\lambda$. An $\mathcal L_\infty$-space is an
 $\mathcal L_{\infty,\lambda}$-space for some finite $\lambda$.
 
-\begin{theorem}[\lean{32}{q1}]\label{thm:q1}
+\begin{theorem}[\lean{33}{q1}]\label{thm:q1}
 There is a sequence $(E_N)_{N=1}^\infty$ of
 $\mathcal L_{\infty,2}$-spaces such that $\id_{E_N}$ factors through a
 Banach lattice with norm product at most $\sqrt2$, whereas every
@@ -81,7 +83,7 @@ For a compact Hausdorff space $K$, let $C(K)$ denote the Banach lattice
 of continuous real-valued functions on $K$ with the supremum norm and
 the pointwise order.
 
-\begin{theorem}[\lean{40}{q5}]\label{thm:q5}
+\begin{theorem}[\lean{41}{q5}]\label{thm:q5}
 There are an AM-space $X$ and a compact Hausdorff space $K$ such that
 $X$ is complemented in $C(K)$ and $X$ is not isomorphic to $C(L)$ for
 any compact Hausdorff space $L$.
@@ -93,7 +95,7 @@ sequence bounded above has a supremum. A Banach space has the \emph{metric
 approximation property} if its identity can be approximated uniformly on
 compact sets by finite-rank contractions.
 
-\begin{theorem}[\lean{51}{q7}]\label{thm:q7}
+\begin{theorem}[\lean{52}{q7}]\label{thm:q7}
 No Dedekind $\sigma$-complete Banach lattice contains a complemented copy
 of $C[0,1]$. In particular, the separable Banach lattice $C[0,1]$ has the
 metric approximation property and admits no complemented embedding into
@@ -112,14 +114,14 @@ $|x|\wedge|y|=0$. An \emph{atom} is a vector $a>0$ such that every
 $0\le x\le a$ is a scalar multiple of $a$. A lattice without atoms is
 called \emph{atomless}. We use Lebesgue measure on $[0,1]$.
 
-\begin{theorem}[\lean{60}{q8}]\label{thm:q8}
+\begin{theorem}[\lean{61}{q8}]\label{thm:q8}
 There exists a separable infinite-dimensional reflexive Banach function
 lattice $X$ on $[0,1]$ such that for every sequence $(x_j)_{j=1}^\infty$
 of pairwise disjoint nonzero vectors in $X$, the closed subspace
 $\clspan\{x_j:j\in\N\}$ is not complemented in $X$.
 \end{theorem}
 
-\begin{theorem}[\lean{68}{q3}]\label{thm:q3}
+\begin{theorem}[\lean{69}{q3}]\label{thm:q3}
 The space $X$ in Theorem~\ref{thm:q8} can be chosen so that every Banach
 lattice isomorphic to $X$ is atomless. For every closed subspace $Y$ of
 $X$ with $0<\dim(X/Y)<\infty$, the space $Y$ is not isomorphic to any
@@ -142,7 +144,7 @@ $F\subset I$ and all scalars $a_i,s_i$ with $|s_i|\le1$,
   \le \left\|\sum_{i\in F}a_i u_i\right\|.
 \]
 
-\begin{theorem}[\lean{77}{q6}]\label{thm:q6}
+\begin{theorem}[\lean{78}{q6}]\label{thm:q6}
 There is a separable reflexive Banach function lattice $Z$ on $[0,1]$
 isomorphic to a complemented subspace of a Banach space with a
 $1$-unconditional basis, while $Z$ has no unconditional basis.
@@ -171,7 +173,7 @@ lattice and the free AM-space, respectively.
 \subsection*{An unattained infimum}
 The distortion of an isomorphism $T$ is $\|T\|\|T^{-1}\|$.
 
-\begin{theorem}[\lean{89}{r7}]\label{thm:r7}
+\begin{theorem}[\lean{90}{r7}]\label{thm:r7}
 There exists a separable Banach space $E$ such that for every $\eps>0$
 there is an isomorphism of $E$ onto a Banach lattice with distortion at
 most $1+\eps$. No linear isometry identifies $E$ with the range of a
@@ -197,7 +199,7 @@ uniquely as an unconditionally convergent sum
 The blocks are \emph{uniformly Hilbertian} if they are isomorphic to
 Hilbert spaces by isomorphisms of uniformly bounded distortion.
 
-\begin{theorem}[\lean{101}{f1}]\label{thm:f1}
+\begin{theorem}[\lean{102}{f1}]\label{thm:f1}
 There is a Banach space $E$ which is not WCG but for which $\FBL[E]$
 is WCG. The space $E$ has an unconditional decomposition into uniformly
 Hilbertian separable blocks. For the same $E$ and every $1\le p\le\infty$,
@@ -209,7 +211,7 @@ A Banach space $E$ is \emph{weakly Lindel\"of determined} (WLD) if
 there is a bounded set $D\subset E$ with $\clspan D=E$ such that
 $\{x\in D:f(x)\ne0\}$ is countable for every $f\in E^*$.
 
-\begin{theorem}[\lean{110}{f8}]\label{thm:f8}
+\begin{theorem}[\lean{111}{f8}]\label{thm:f8}
 For a Banach space $E$ the following conditions are equivalent.
 \begin{enumerate}
 \item $\FBL[E]$ is WLD.
@@ -240,7 +242,7 @@ positive cone into the positive cone. A Banach lattice has the
 \emph{positive approximation property} if its identity can be approximated
 uniformly on compact sets by positive finite-rank operators.
 
-\begin{theorem}[\lean{119}{a1}]\label{thm:a1}
+\begin{theorem}[\lean{120}{a1}]\label{thm:a1}
 Let $2<p<\infty$. There are a probability space $(\Omega,\mu)$ and a
 separable closed sublattice $X$ of $\ell^p(L^2(\mu))$ with the following
 properties.
@@ -268,7 +270,7 @@ The finite-rank contractions in Theorem~\ref{thm:a1} ensure that on this
 space the trace of $U$ is independent of the nuclear representation.
 Positivity refers to the action of $U$ on the lattice.
 
-\begin{corollary}[\lean{129}{a2}]\label{cor:a2}
+\begin{corollary}[\lean{130}{a2}]\label{cor:a2}
 For every $2<p<\infty$, the same lattice $X$ in Theorem~\ref{thm:a1}
 admits a positive nuclear operator $U$ with
 \[
@@ -278,14 +280,146 @@ for every nuclear representation of $U$.
 \end{corollary}
 
 \subsection*{Dual spaces and lattice preduals}
-The final result allows an arbitrary isomorphism of the underlying
+The next result allows an arbitrary isomorphism of the underlying
 Banach spaces, with no assumption that the isomorphism preserves the order
 or is weak-star continuous.
 
-\begin{theorem}[\lean{140}{a3}]\label{thm:a3}
+\begin{theorem}[\lean{141}{a3}]\label{thm:a3}
 There exist a nonseparable Banach lattice $X$ and a Banach space $G$
 such that $X$ is linearly isometric to $G^*$, but $X$ is not isomorphic
 to $Y^*$ for any Banach lattice $Y$.
+\end{theorem}
+
+\newpage
+\subsection*{Regular operators and the Riesz--Kantorovich formula}
+For Banach lattices $E,F$, let $\lr(E,F)$ be the space of differences
+of positive operators $E\to F$, ordered by $S\le T$ if $Sx\le Tx$ for
+all $x\ge0$. If this space is a vector lattice, write
+$|B|=B\vee(-B)$ and $B^+=B\vee0$ for joins in the operator order.
+A lattice homomorphism $P$ satisfies $P|y|=|Py|$ for every $y$.
+
+A seminorm $p$ is a \emph{lattice seminorm} if $p(x)\le p(y)$ whenever
+$|x|\le|y|$. It is \emph{Fatou} if $p(x)=\sup_\alpha p(x_\alpha)$
+whenever $0\le x_\alpha\uparrow x$. Here and below the arrow denotes
+an increasing net with least upper bound $x$ in the given lattice.
+
+\begin{theorem}[\lean{155}{rk}]\label{thm:rk}
+There exist atomless Banach lattices $E,F$ with separable order intervals
+such that $\lr(E,F)$ is a vector lattice. Neither space is Dedekind
+$\sigma$-complete. On both spaces every continuous Fatou lattice
+seminorm vanishes.
+
+There are positive contractive lattice homomorphisms $P_0,P_1:E\to F$
+and $x>0$ with
+\[
+ P_0\wedge P_1=0,\qquad P_0x=P_1x>0,\qquad P_0y=P_1y\quad(|y|\le x).
+\]
+For $B=P_0-P_1$ one has $B^+=P_0$, $|B|=P_0+P_1$ and
+\[
+  \sup\{By:|y|\le x\}=0<|B|x .
+\]
+\end{theorem}
+
+\subsection*{Calder\'on--Mityagin uniformity}
+For a pair $\mathbf X=(X_0,X_1)$ of Banach lattices with $X_0$ an
+ideal of $X_1$, retain the norm of each space and put
+\[
+ K(t,x)=\inf_{u\in X_0}(\|u\|_{X_0}+t\|x-u\|_{X_1})
+       \qquad(x\in X_1,\ t>0).
+\]
+A couple operator $T$ on $X_1$ restricts to an operator on $X_0$,
+with no positivity requirement. Its norm is
+\[
+ \|T\|_{\mathbf X}=\max_{j=0,1}\|T:X_j\to X_j\|.
+\]
+The couple is \emph{Calder\'on} if $K(t,y)\le K(t,x)$ for every
+$t>0$ implies $Tx=y$ for some couple operator. It is \emph{uniform}
+if one bound on $\|T\|_{\mathbf X}$ works for all such pairs.
+
+An ideal is \emph{order dense} if it contains some $0<x\le y$ for
+each $y>0$ in the ambient lattice. A \emph{weak unit} is an $e\ge0$
+such that $|x|\wedge e=0$ implies $x=0$.
+
+\begin{theorem}[\lean{188}{cm}]\label{thm:cm}
+There is a nonuniform Calder\'on couple $\mathbf X=(X_0,X_1)$ of
+AM-spaces. The contractive lattice inclusion identifies $X_0$ with
+an order dense ideal of $X_1$ containing a weak unit of $X_1$.
+The closure of $X_0$ in the norm of $X_1$ is a proper subspace of $X_1$.
+
+For every integer $m\ge1$ there are $x_m,y_m\in X_1$ with
+$K(t,x_m)=K(t,y_m)$ for all $t>0$ such that every couple operator
+$T$ with $Tx_m=y_m$ satisfies $\|T\|_{\mathbf X}\ge m/100$.
+\end{theorem}
+
+The input must vary to force the cost to infinity. In every
+Calder\'on couple, for a fixed $x$ one bound $C_x$ suffices for
+all $y$ with $K(t,y)\le K(t,x)$ for every $t>0$. The construction
+in Theorem~\ref{thm:cm} also gives a complex Calder\'on couple.
+The real test pairs have the same $K$-functionals after complexification,
+and the lower bound holds for complex-linear realizing operators.
+
+\newpage
+\subsection*{Projections from the bidual (Fremlin X)}
+A Banach lattice is \emph{Dedekind complete} if every nonempty set
+bounded above in order has a supremum. The \emph{Levi property}
+requires a supremum for every nonempty norm-bounded upward directed
+subset of the positive cone. Write $J_E:E\to E^{**}$ for the canonical
+embedding.
+
+\begin{theorem}[\lean{209}{fx}]\label{thm:fx}
+There exists a Dedekind complete Banach lattice $E$ with a weak unit,
+the Levi property and a Fatou norm. Every nonempty upward directed
+subset of the positive unit ball has a supremum in $E$ belonging
+to that ball.
+
+There is no operator $P:E^{**}\to E$ with $PJ_E=\id_E$. Thus the
+canonical copy of $E$ is uncomplemented in its bidual. In fact, for
+every normed space $Z$, the space $E$ is not isomorphic to any
+complemented subspace of $Z^*$.
+\end{theorem}
+
+For every integer $k\ge2$ the construction gives a Dedekind complete
+Banach lattice $E_k$ with the Levi property and a Fatou norm such that
+\[
+  \min\{\|P\|:P:E_k^{**}\to E_k,\ PJ_{E_k}=\id_{E_k}\}=k .
+\]
+A positive retraction attains the minimum. The corresponding projection
+$J_{E_k}P$ has the same norm. The bounded product of the $E_k$ gives
+Theorem~\ref{thm:fx}. A separate example with trivial order continuous
+dual gives the lower bound $7/6$ using only pairs of coordinates.
+
+\subsection*{Weakly Fatou norms on the unit interval (Fremlin AB)}
+Equip $C[0,1]$ with its pointwise order. A lattice norm $p$ is
+\emph{weakly Fatou} with constant $K\ge1$ if
+\[
+  p(f)\le K\sup_\alpha p(f_\alpha)\qquad(0\le f_\alpha\uparrow f).
+\]
+The function $f$ is the least continuous upper bound and may differ
+from the pointwise supremum. For a nonempty upward directed family
+$A$ of arbitrary continuous functions with supremum $f$, the estimate
+means $p(f)\le KM$ for every real upper bound $M$ of $p(A)$.
+A lattice norm is \emph{sequentially
+Fatou} if the estimate with $K=1$ holds for positive increasing
+sequences. Two norms $p,r$ are equivalent if $ap\le r\le bp$ for
+some $a,b>0$.
+
+\begin{theorem}[\lean{226}{ab}]\label{thm:ab}
+For each $\lambda>1$ there exists an incomplete lattice norm $p$ on
+$C[0,1]$ whose least weak Fatou constant is $\lambda$. The least
+constant remains $\lambda$ when testing only positive increasing
+sequences or when testing arbitrary nonempty upward directed families
+with a supremum.
+
+No sequentially Fatou lattice norm is equivalent to $p$. In particular,
+$p$ is inequivalent to every Fatou lattice norm. For
+$I_n=(2^{-n},2^{1-n})$, $n\ge1$, the greatest Fatou lattice norm
+dominated by $p$ is
+\[
+  q(f)=\sup_{n\ge1}\lambda^{-n}\sup_{x\in I_n}|f(x)|.
+\]
+It is also the greatest sequentially Fatou lattice norm dominated by
+$p$. For every $n\ge1$ there is $0\le b_n\le\one$ in $C[0,1]$ vanishing
+off $I_n$ with $p(b_n)=1$ and $q(b_n)=\lambda^{-n}$.
 \end{theorem}
 
 \end{document}

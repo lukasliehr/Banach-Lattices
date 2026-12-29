@@ -1,6 +1,6 @@
 # Mathematical review
 
-The benchmark for the statements is [the supplied manuscript](../paper.tex). The proof companion is an independent mathematical draft. It changes some witnesses and auxiliary arguments while retaining the twelve main conclusions. Each family received a second reading by a different AI agent. The review identified no remaining specific gap in these routes. The checks below can still miss a mathematical error. The [Lean showcase](../Showcase_WithProofs.lean) and [build instructions](../README.md) track kernel verification separately.
+This review covers [the first manuscript](../paper.tex). The [second guide](four/README.md#lean-constructions) describes the four additional constructions. The proof companion is an independent mathematical draft. It changes some witnesses and auxiliary arguments while retaining the twelve main conclusions. Each family received a second reading by a different AI agent. The review identified no remaining specific gap in these routes. The checks below can still miss a mathematical error. The [Lean showcase](../Showcase_WithProofs.lean) and [build instructions](../README.md) track kernel verification separately.
 
 ## From the blueprint to the formal proofs
 

@@ -1,0 +1,125 @@
+{
+  ".lake/packages/mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean": [
+    "theorem prod_union [DecidableEq",
+    "theorem prod_sdiff [DecidableEq"
+  ],
+  ".lake/packages/mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean": [
+    "theorem prod_map_toList"
+  ],
+  ".lake/packages/mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Piecewise.lean": [
+    "theorem prod_ite_eq [DecidableEq"
+  ],
+  ".lake/packages/mathlib/Mathlib/Algebra/Order/Archimedean/Defs.lean": [
+    "theorem exists_nat_gt"
+  ],
+  ".lake/packages/mathlib/Mathlib/Algebra/Order/Floor/Semiring.lean": [
+    "theorem floor_le (ha",
+    "theorem lt_floor_add_one"
+  ],
+  ".lake/packages/mathlib/Mathlib/Algebra/Order/GroupWithZero/Basic.lean": [
+    "lemma pow_le_pow_of_le_one"
+  ],
+  ".lake/packages/mathlib/Mathlib/Algebra/Order/Interval/Set/Instances.lean": [
+    "instance instZero : Zero (Icc (0 : R) 1)"
+  ],
+  ".lake/packages/mathlib/Mathlib/Analysis/Normed/Order/Lattice.lean": [
+    "class HasSolidNorm"
+  ],
+  ".lake/packages/mathlib/Mathlib/Analysis/SpecificLimits/Basic.lean": [
+    "theorem tendsto_pow_atTop_nhds_zero_of_lt_one"
+  ],
+  ".lake/packages/mathlib/Mathlib/Data/Nat/Find.lean": [
+    "protected theorem find_min :"
+  ],
+  ".lake/packages/mathlib/Mathlib/Data/Set/Finite/Basic.lean": [
+    "theorem Finite.preimage (I"
+  ],
+  ".lake/packages/mathlib/Mathlib/Logic/Encodable/Basic.lean": [
+    "theorem encode_injective"
+  ],
+  ".lake/packages/mathlib/Mathlib/Logic/Equiv/List.lean": [
+    "def encodeList",
+    "instance _root_.List.encodable"
+  ],
+  ".lake/packages/mathlib/Mathlib/Order/Bounds/Defs.lean": [
+    "def upperBounds",
+    "def BddAbove",
+    "def IsLeast",
+    "def IsLUB"
+  ],
+  ".lake/packages/mathlib/Mathlib/Order/ConditionallyCompleteLattice/Basic.lean": [
+    "theorem isLUB_csSup",
+    "theorem le_csSup",
+    "theorem csSup_le",
+    "theorem exists_lt_of_lt_csSup",
+    "theorem IsLUB.csSup_eq"
+  ],
+  ".lake/packages/mathlib/Mathlib/Order/Directed.lean": [
+    "def DirectedOn",
+    "theorem directedOn_range"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/Algebra/Monoid.lean": [
+    "theorem continuous_finsetProd"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/Closure.lean": [
+    "theorem isClosed_closure",
+    "theorem subset_closure",
+    "theorem closure_minimal",
+    "theorem closure_mono"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean": [
+    "theorem IsCompact.image",
+    "theorem IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed",
+    "theorem IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed",
+    "theorem IsClosed.isCompact",
+    "instance Pi.compactSpace"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/Constructions.lean": [
+    "theorem continuous_apply (i"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/ContinuousMap/Compact.lean": [
+    "theorem norm_coe_le_norm",
+    "theorem norm_le {C"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/ContinuousMap/Lattice.lean": [
+    "lemma mabs_apply"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/ContinuousMap/Ordered.lean": [
+    "theorem le_def",
+    "lemma sup_apply",
+    "lemma inf_apply"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/MetricSpace/HausdorffDistance.lean": [
+    "theorem infDist_nonneg",
+    "theorem infDist_zero_of_mem",
+    "theorem infDist_le_infDist_of_subset",
+    "theorem continuous_infDist_pt",
+    "theorem _root_.IsClosed.notMem_iff_infDist_pos"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/MetricSpace/Pseudo/Constructions.lean": [
+    "protected lemma Continuous.dist"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/MetricSpace/Pseudo/Defs.lean": [
+    "theorem isOpen_iff",
+    "theorem continuousAt_iff",
+    "theorem mem_closure_iff"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/Neighborhoods.lean": [
+    "theorem IsOpen.inter_closure"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/Order/Compact.lean": [
+    "class CompactIccSpace",
+    "instance compactSpace_Icc"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/Order/OrderClosed.lean": [
+    "theorem isClosed_le",
+    "theorem isOpen_Ioo",
+    "protected theorem Continuous.max"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/Separation/Hausdorff.lean": [
+    "theorem IsCompact.isClosed"
+  ],
+  "Lean_Code/Core/Order.lean": [
+    "instance continuousMapSolid"
+  ]
+}

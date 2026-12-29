@@ -1,0 +1,123 @@
+{
+  "Lean_Code/Core/Order.lean": [
+    "def IsAMSpace",
+    "instance continuousMapSolid"
+  ],
+  "Lean_Code/Core/Band/Defs.lean": [
+    "def DisjointVec",
+    "def IsLatticeIdeal"
+  ],
+  "Lean_Code/Dyadic/Bands/Defs.lean": [
+    "def WeakUnit"
+  ],
+  "Lean_Code/AM/Sum/Defs.lean": [
+    "def c0Submodule",
+    "abbrev C0 :=",
+    "theorem closed",
+    "instance complete",
+    "def proj",
+    "theorem dense_finite"
+  ],
+  "Lean_Code/AM/Sum/Lattice.lean": [
+    "instance lattice",
+    "instance positive",
+    "instance solid",
+    "theorem proj_abs"
+  ],
+  "Lean_Code/AM/Selection/Tree.lean": [
+    "def path (",
+    "theorem path_infinite",
+    "theorem path_inter"
+  ],
+  "Lean_Code/AM/Selection/Order.lean": [
+    "theorem branch_card"
+  ],
+  ".lake/packages/mathlib/Mathlib/Analysis/Normed/Lp/lpSpace.lean": [
+    "theorem norm_apply_le_norm",
+    "theorem norm_le_of_forall_le {",
+    "def evalCLM",
+    "instance completeSpace : CompleteSpace (lp E p)"
+  ],
+  ".lake/packages/mathlib/Mathlib/Analysis/Normed/Group/InfiniteSum.lean": [
+    "theorem summable_iff_vanishing_norm",
+    "theorem Summable.of_norm_bounded"
+  ],
+  ".lake/packages/mathlib/Mathlib/Analysis/Normed/Module/HahnBanach.lean": [
+    "theorem exists_extension_norm_eq",
+    "theorem exists_dual_vector ("
+  ],
+  ".lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/Banach.lean": [
+    "theorem exists_preimage_norm_le",
+    "protected theorem isOpenMap"
+  ],
+  ".lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/Basic.lean": [
+    "theorem opNorm_le_bound ("
+  ],
+  ".lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/ContinuousLinearMap.lean": [
+    "def LinearMap.mkContinuous ("
+  ],
+  ".lake/packages/mathlib/Mathlib/Analysis/SpecificLimits/Basic.lean": [
+    "theorem tendsto_pow_atTop_atTop_of_one_lt",
+    "theorem tendsto_pow_atTop_nhds_zero_of_lt_one"
+  ],
+  ".lake/packages/mathlib/Mathlib/Data/Nat/Nth.lean": [
+    "theorem nth_strictMono (",
+    "theorem range_nth_of_infinite",
+    "theorem nth_mem_of_infinite"
+  ],
+  ".lake/packages/mathlib/Mathlib/Order/ConditionallyCompleteLattice/Basic.lean": [
+    "theorem isLUB_csSup",
+    "theorem le_csSup (",
+    "theorem csSup_le (",
+    "theorem IsLUB.csSup_eq",
+    "theorem exists_lt_of_lt_csSup"
+  ],
+  ".lake/packages/mathlib/Mathlib/Order/Filter/Ultrafilter/Basic.lean": [
+    "theorem finite_biUnion_mem_iff",
+    "theorem le_cofinite_or_eq_pure",
+    "theorem exists_ultrafilter_of_finite_inter_nonempty",
+    "def hyperfilter",
+    "theorem hyperfilter_le_cofinite"
+  ],
+  ".lake/packages/mathlib/Mathlib/Order/Filter/Ultrafilter/Defs.lean": [
+    "theorem compl_mem_iff_notMem",
+    "theorem mem_map",
+    "theorem map_map",
+    "def bind (",
+    "theorem exists_le (f : Filter",
+    "theorem of_le (f : Filter"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/Algebra/InfiniteSum/Real.lean": [
+    "theorem summable_of_sum_le"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/Compactification/StoneCech.lean": [
+    "theorem ultrafilterBasis_is_basis",
+    "theorem ultrafilter_isOpen_basic",
+    "theorem ultrafilter_isClosed_basic",
+    "instance ultrafilter_compact",
+    "instance Ultrafilter.t2Space",
+    "def Ultrafilter.extend",
+    "theorem continuous_ultrafilter_extend",
+    "theorem ultrafilter_extend_eq_iff"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean": [
+    "theorem isCompact_iff_ultrafilter_le_nhds :"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/ContinuousMap/Compact.lean": [
+    "theorem norm_coe_le_norm",
+    "theorem norm_le {"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/MetricSpace/HausdorffDistance.lean": [
+    "def infDist (",
+    "theorem infDist_closure",
+    "theorem _root_.IsClosed.notMem_iff_infDist_pos"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/Separation/Hausdorff.lean": [
+    "theorem Continuous.isClosedEmbedding ["
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/TietzeExtension.lean": [
+    "theorem ContinuousMap.exists_extension (",
+    "theorem exists_extension_norm_eq_of_isClosedEmbedding (",
+    "theorem exists_extension_forall_mem_of_isClosedEmbedding (f : C(X, ℝ))"
+  ]
+}

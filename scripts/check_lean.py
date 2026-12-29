@@ -7,19 +7,36 @@ import re
 import subprocess
 import sys
 
+from four_interfaces import comparisons
+
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {"propext", "Quot.sound", "Classical.choice"}
+FOUR_SUPPLEMENTS = {
+    "BL.CM.nonuniform": "CM/Uniformity",
+    "BL.CM.complex": "CM/Complex",
+    "BL.CM.idealSum": "CM/General",
+    "BL.CM.fixedInput": "CM/Fixed",
+    "BL.CM.fixedInputGeneral": "CM/General/Fixed",
+    "BL.CM.fixedInputIdeals": "CM/General",
+    "BL.FX.constants": "FX/Constants",
+    "BL.FX.projectionConstants": "FX/Projection",
+    "BL.FX.short": "FX/Short",
+    "BL.FX.order_continuous_dual_zero": "FX/Short",
+    "BL.AB.step": "AB/Step",
+}
 SUPPORTING = [
     "BL.Q7.functionIdeal", "BL.Q7.sequenceIdeal", "BL.Q6.basis_iff",
     "BL.F1.free", "BL.F1.freeP", "BL.F1.pConvex_iff", "BL.F1.all_targets",
     "BL.F8.represent", "BL.A1.joint", "BL.A3.coloring", "BL.F1.wcg_of_complemented",
     "BL.F1.noCanonicalGenerators", "BL.F1.noCanonicalGeneratorsP",
+    "BL.RK.operators", "BL.RK.System.decompose", "BL.CM.obstruction",
+    "BL.FX.exists_projection_iff", *FOUR_SUPPLEMENTS,
 ]
 
 
 def entries(file, kind):
     result = {}
-    pattern = re.compile(r"^" + kind + r" ([qraf]\d+)\b(\.\{[a-z,]+\})?")
+    pattern = re.compile(r"^" + kind + r" ([qraf]\d+|rk|cm|fx|ab)\b(\.\{[a-z,]+\})?")
     for line, text in enumerate((ROOT / file).read_text().splitlines(), 1):
         m = pattern.match(text)
         if m:
@@ -49,7 +66,8 @@ def report(plan, names, stmts, proofs, counts, axioms):
     for code in names:
         goal = plan["targets"][code]
         base = plan["nodes"][goal["target"]]["name"]
-        result.append(f"| [{code}](../paper.tex#L{goal['paper_start']}) "
+        source = "four-solutions.tex" if code in plan["four"] else "paper.tex"
+        result.append(f"| [{code}](../{source}#L{goal['paper_start']}) "
                       f"| [{goal['statement']}](../Showcase.lean#L{stmts[code][1]}) "
                       f"| [{goal['theorem']}](../Showcase_WithProofs.lean#L{proofs[code][1]}) "
                       f"| {base} |")
@@ -57,6 +75,13 @@ def report(plan, names, stmts, proofs, counts, axioms):
     for node in plan["nodes"].values():
         if "lean_file" in node:
             result.append(f"- [{node['name']}](../{node['lean_file']}#L{node['lean_line']})")
+    for name, module in FOUR_SUPPLEMENTS.items():
+        path = f"Lean_Code/{module}.lean"
+        source = (ROOT / path).read_text().splitlines()
+        decl = name.split(".")[-1]
+        line, = [i for i, t in enumerate(source, 1)
+                 if re.match(r"^theorem " + re.escape(decl) + r"\b", t)]
+        result.append(f"- [{name}](../{path}#L{line})")
     result += [
         "",
         "## Axioms",
@@ -69,9 +94,12 @@ def report(plan, names, stmts, proofs, counts, axioms):
         "Run **make report** to refresh this file. For a separate replay of compiled "
         "proofs by the Lean kernel, run **make replay**.",
         "",
-        "The theorem inventory refers to the twelve main conclusions. "
-        "[The review](../blueprint/Review.md) records alternate constructions and "
-        "proofs. The mathematical dependency graph has its own granularity.",
+        "The theorem inventory covers both manuscripts. Lean checks the four "
+        "[expanded propositions](../blueprint/four/Statements.md) against the public "
+        "statements and the internal construction targets by definitional equality. "
+        "[The second guide](../blueprint/four/README.md) and "
+        "[the review](../blueprint/Review.md) record alternate constructions and "
+        "proofs. The graphs track dependencies between mathematical arguments.",
     ]
     (ROOT / "Results/verification.md").write_text("\n".join(result) + "\n")
 
@@ -82,9 +110,13 @@ def check():
     parser.add_argument("--report", action="store_true", help="regenerate Results/verification.md")
     args = parser.parse_args()
     plan = json.loads((ROOT / "blueprint/plan.json").read_text())
+    four = json.loads((ROOT / "blueprint/four/plan.json").read_text())
+    plan["four"] = set(four["targets"])
+    plan["targets"].update(four["targets"])
+    plan["nodes"].update(four["nodes"])
     manifest = json.loads((ROOT / "lake-manifest.json").read_text())
     rev = next(p["rev"] for p in manifest["packages"] if p["name"] == "mathlib")
-    if plan["mathlib"] != rev:
+    if plan["mathlib"] != rev or four["mathlib"] != rev:
         sys.exit("Blueprint and Lake use different mathlib revisions.")
     goals = plan["targets"]
     stmts = entries("Showcase.lean", "def")
@@ -107,6 +139,7 @@ def check():
                                                       "BL.Showcase." + n.lower()):
             sys.exit(f"Mismatched blueprint declaration for {n}.")
         commands += f"example : {goal['statement']}{levels} := {goal['theorem']}{levels}\n"
+    commands += "open Filter Topology Set\nopen scoped BL\n" + comparisons(four)
     commands += "".join("#print axioms " + n + "\n" for n in public + primary + SUPPORTING)
     audit = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=ROOT, input=commands,
                            capture_output=True, text=True)

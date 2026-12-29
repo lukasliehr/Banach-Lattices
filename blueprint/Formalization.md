@@ -1,6 +1,6 @@
 # Lean formalization
 
-The [statement showcase](../Showcase.lean) defines the twelve propositions in manuscript order. The [proof showcase](../Showcase_WithProofs.lean) proves each proposition under the matching name in `BL.Showcase`. The library root [Lean_Code.lean](../Lean_Code.lean) imports the construction modules. The [verification report](../Results/verification.md) links to the statements, proofs and manuscript sections.
+The [statement showcase](../Showcase.lean) defines all sixteen propositions, with the [first manuscript](../paper.tex) followed by [the second](../four-solutions.tex). The [proof showcase](../Showcase_WithProofs.lean) proves each proposition under the matching name in `BL.Showcase`. The library root [Lean_Code.lean](../Lean_Code.lean) imports the construction modules. The [verification report](../Results/verification.md) links to the statements, proofs and manuscript sections.
 
 ## Checking a theorem
 
@@ -17,13 +17,13 @@ example : BL.Statements.q3.{v} := BL.Showcase.q3.{v}
 LEAN
 ```
 
-At the repository root, `make verify-complete` checks the inventory and the entire build. The Lean audit inspects the transitive axiom dependencies of each declaration in the project modules. The Python check matches each public statement to its theorem with all universe parameters present. It also checks the primary names from the blueprint. `make replay` runs the kernel again on compiled project declarations in each module's import environment.
+At the repository root, `make verify-complete` checks the inventory and the entire build. The Lean audit inspects the transitive axiom dependencies of each declaration in the project modules. The Python check matches each public statement to its theorem with all universe parameters present. For the four additional results it uses `rfl` to compare each expanded [blueprint proposition](four/Statements.md) with both the public type and the internal target. It then checks the corresponding proofs against both types. `make replay` runs the kernel again on compiled project declarations in each module's import environment.
 
 ## Reading the blueprint
 
 [The annotated source](src/content.tex) and [the mathematical plan](plan.json) describe a proof route. Each node has a label, name, environment, title, source file, inclusive line range and dependencies. The `statement` list belongs to the statement or definition. The `proof` list records additional inputs to the proof. A prerequisite can occur in both. The labels are stable across renumbering. Run `python3 scripts/blueprint.py --target Q7` for one complete route. An individual label such as `r7:mass` also works.
 
-The twelve main targets and the six [supplementary results](../Lean_Code/Supplements.lean) carry Lean verification markers. Each main target has links by name to its public Lean proposition and proof. Supporting labels are mathematical units of work. One may correspond to several Lean lemmas, and the formal proof can use different auxiliary results. See the [review](Review.md) for the changes to the constructions.
+The sixteen main targets in the [first](plan.json) and [second](four/plan.json) plans and the six [supplementary results](../Lean_Code/Supplements.lean) carry Lean verification markers. Each main target has links by name to its public Lean proposition and proof. Supporting labels are mathematical units of work. One may correspond to several Lean lemmas, and the formal proof can use different auxiliary results. See the [first review](Review.md) and [the second guide](four/README.md) for the changes to the constructions.
 
 ## Mathematical interface
 
@@ -51,6 +51,10 @@ The project uses mathlib revision [db584cd6d4](https://github.com/leanprover-com
 - In F1 the space precedes the exponent. Infinity is the top element of the extended nonnegative reals. In F8 the generating set in condition (3) precedes the choice of the operator. Its countable exceptional subset can depend on that operator.
 - A1 chooses a probability space, lattice, compact test set and positive gap before quantifying over positive compact operators. A2 uses the same $X$ and approximation maps at the chosen exponent. The trace assertion includes existence of a nuclear expansion and equality to $-1$ for every such expansion.
 - In A3 the isometry is onto a dual of a Banach **space**. The excluded equivalence to a lattice dual can be any continuous linear equivalence.
+- RK quantifies over differences of positive continuous linear maps. The least and greatest bound tests range over **all** such differences. The interval supremum is taken in the target lattice itself.
+- CM embeds the smaller endpoint as an ideal in the larger one. A pair of endpoint operators must agree on that image. One couple works for every integer $m$ and the obstruction applies to every realizing pair, with arbitrary signs.
+- FX uses the canonical inclusion in the double dual. [Projection correspondence](../Lean_Code/FX/Projection.lean) translates retractions to idempotents with the same norm and range equal to the canonical copy. The possible predual has its own universe.
+- AB uses the pointwise order on real continuous functions. `IsLUB` gives the supremum in this lattice. The statement includes the optimal constants for positive directed families, arbitrary directed families with a supremum and positive increasing sequences. A single norm realizes the constants and the formula for the greatest minorant.
 
 ## Library map
 
@@ -67,9 +71,13 @@ For a short proof route start with [Q7](../Lean_Code/Continuous/Main.lean). The 
 | `Approximation/` | Binary groups, labels, cylinders, operator bounds, diagonals and trace |
 | `Preduals/` | Finite grids, coloring, coordinate selection, dual atoms and compact hulls |
 | `Supplements/` | Additional AM-space factorizations, bounds on projection norms and consequences for free lattices |
+| `RK/` | Row norms, matrix tests, signed operator coordinates and the interval counterexample |
+| `CM/` | Restriction estimates, row exchanges, fixed inputs, order dense enlargement and the complex couple |
+| `FX/` | Borel lattice, finite comparisons, sharp projection constants, triangle and bounded product |
+| `AB/` | Tree coverings, increasing approximation, optimality and the Fatou minorant |
 
-## Regenerating the plan
+## Regenerating the plans
 
-Each theorem-style environment has one label and one blueprint declaration name. Place the dependency list for the statement inside that environment and the proof list inside the immediately following proof. The checker rejects missing proofs, duplicate labels or names, unknown dependencies, unresolved references, referenced nodes outside the declared dependency closure, cycles and unproved obligations. It checks both markers for each of the eighteen mapped results. It also compares the problem codes in the manuscript and statement guide and verifies the line references in [the results article](../Results/results.tex). It does not infer unnamed mathematical dependencies or validate implications.
+Each theorem-style environment has one label and one blueprint declaration name. Place the dependency list for the statement inside that environment and the proof list inside the immediately following proof. The checker rejects missing proofs, duplicate labels or names, unknown dependencies, unresolved references, referenced nodes outside the declared dependency closure, cycles and unproved obligations. It checks both markers for each of the twenty-two mapped results. It also compares the problem codes in the manuscript and statement guide and verifies the line references in [the results article](../Results/results.tex). It does not infer unnamed mathematical dependencies or validate implications.
 
-After edits run `make plan`, then `make`. The latter runs the checks and rebuilds the two PDFs and the searchable index. The optional web build compares the reduced graph with the entire prerequisite closure of every node.
+After edits run `make plan`, then `make`. The latter runs the checks and rebuilds the four PDFs and the two searchable indices. The optional web build compares the reduced graph with the entire prerequisite closure of every node.

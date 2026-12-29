@@ -4,18 +4,32 @@ import json
 from html import escape
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 
-from blueprint import ROOT, SRC, require, scan, showcase
+from blueprint import ROOT, SRC, four_targets, require, scan, showcase
 
+four = "--four" in sys.argv
+source = SRC
 WEB = ROOT / "blueprint/web"
-nodes, edges, closure, missing = scan()
-targets = showcase(nodes, False)
+if four:
+    # The plugin writes lean_decls in the parent of its working directory.
+    # Isolate that generated inventory from the first collection.
+    source = ROOT / ".build/four/src"
+    WEB = source.parent / "web"
+    source.mkdir(parents=True, exist_ok=True)
+    for folder in ("four", "macros"):
+        shutil.copytree(SRC / folder, source / folder, dirs_exist_ok=True)
+    for file in ("four-content.tex", "plastex.cfg"):
+        shutil.copyfile(SRC / file, source / file)
+    shutil.copyfile(SRC / "four-web.tex", source / "web.tex")
+nodes, edges, closure, missing = scan(four)
+targets = four_targets(nodes) if four else showcase(nodes, False)
 require(not missing, "Fix the reference graph first")
 WEB.mkdir(exist_ok=True)
 plastex = Path(sys.executable).with_name("plastex")
-subprocess.run([str(plastex) if plastex.exists() else "plastex", "-c", "plastex.cfg", "web.tex"], cwd=SRC, check=True)
+subprocess.run([str(plastex) if plastex.exists() else "plastex", "-c", "plastex.cfg", "web.tex"], cwd=source, check=True)
 pages = {path.name: path.read_text() for path in WEB.glob("*.html")}
 graph_page = "dep_graph_document.html"
 locations = {k: file + "#" + k for file, text in pages.items() if file != graph_page

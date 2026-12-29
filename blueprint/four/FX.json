@@ -1,0 +1,203 @@
+{
+  "Lean_Code/Core/Order.lean": [
+    "def IsComplementedIn",
+    "theorem interval_sum_pos",
+    "theorem abs_sum_le"
+  ],
+  "Lean_Code/Core/Band/Defs.lean": [
+    "def IsDedekindComplete"
+  ],
+  "Lean_Code/Core/Dual/Defs.lean": [
+    "scoped instance dualOrder",
+    "theorem dual_le_iff",
+    "theorem dual_nonneg_iff",
+    "theorem dual_mono_iff",
+    "scoped instance dualOrdered",
+    "scoped instance dualPositive"
+  ],
+  "Lean_Code/Core/Dual/Lattice.lean": [
+    "scoped instance dualLattice",
+    "theorem abs_eval_le",
+    "scoped instance dualSolid"
+  ],
+  "Lean_Code/Core/Dual/Bidual.lean": [
+    "theorem bidual_abs",
+    "theorem bidual_abs_isometry"
+  ],
+  "Lean_Code/Dyadic/Space/Norm.lean": [
+    "def spaceNorm : AddGroupNorm P.Space",
+    "instance : NormedAddCommGroup P.Space := spaceNorm.toNormedAddCommGroup"
+  ],
+  ".lake/packages/mathlib/Mathlib/Algebra/Order/Archimedean/Basic.lean": [
+    "theorem exists_rat_btwn"
+  ],
+  ".lake/packages/mathlib/Mathlib/Algebra/Order/Archimedean/Defs.lean": [
+    "theorem exists_nat_gt"
+  ],
+  ".lake/packages/mathlib/Mathlib/Analysis/Normed/Group/InfiniteSum.lean": [
+    "theorem Summable.of_norm_bounded"
+  ],
+  ".lake/packages/mathlib/Mathlib/Analysis/Normed/Lp/lpSpace.lean": [
+    "def Memℓp",
+    "theorem memℓp_infty_iff",
+    "theorem norm_eq_ciSup",
+    "theorem norm_apply_le_norm",
+    "protected theorem single_apply_self",
+    "protected theorem single_apply_ne",
+    "protected theorem norm_single",
+    "def singleContinuousLinearMap",
+    "def evalCLM",
+    "instance completeSpace : CompleteSpace (lp E p)",
+    "def PreLp (E",
+    "def lp (E"
+  ],
+  ".lake/packages/mathlib/Mathlib/Analysis/Normed/Module/DoubleDual.lean": [
+    "def inclusionInDoubleDual",
+    "theorem dual_def",
+    "def inclusionInDoubleDualLi"
+  ],
+  ".lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/ContinuousLinearMap.lean": [
+    "def LinearMap.mkContinuous"
+  ],
+  ".lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/Basic.lean": [
+    "theorem opNorm_le_bound",
+    "theorem opNorm_comp_le"
+  ],
+  ".lake/packages/mathlib/Mathlib/Analysis/Normed/Order/Lattice.lean": [
+    "class HasSolidNorm",
+    "theorem norm_le_norm_of_abs_le_abs",
+    "theorem norm_inf_le_add",
+    "theorem norm_sup_le_add",
+    "theorem norm_abs_sub_abs"
+  ],
+  ".lake/packages/mathlib/Mathlib/Analysis/SpecificLimits/Basic.lean": [
+    "theorem summable_geometric_of_lt_one"
+  ],
+  ".lake/packages/mathlib/Mathlib/Data/Fintype/BigOperators.lean": [
+    "theorem Fintype.card_fun"
+  ],
+  ".lake/packages/mathlib/Mathlib/Data/Fintype/EquivFin.lean": [
+    "def Finset.equivFinOfCardEq"
+  ],
+  ".lake/packages/mathlib/Mathlib/Data/Set/Countable.lean": [
+    "theorem countable_iUnion",
+    "theorem Countable.image",
+    "theorem Countable.preimage",
+    "theorem Countable.exists_eq_range"
+  ],
+  ".lake/packages/mathlib/Mathlib/Data/Set/Finite/Basic.lean": [
+    "theorem Infinite.exists_subset_card_eq"
+  ],
+  ".lake/packages/mathlib/Mathlib/MeasureTheory/Constructions/BorelSpace/Order.lean": [
+    "protected theorem Measurable.iSup"
+  ],
+  ".lake/packages/mathlib/Mathlib/Order/Bounds/Defs.lean": [
+    "def IsLUB",
+    "def BddAbove"
+  ],
+  ".lake/packages/mathlib/Mathlib/Order/ConditionallyCompleteLattice/Basic.lean": [
+    "theorem isLUB_csSup"
+  ],
+  ".lake/packages/mathlib/Mathlib/Order/Directed.lean": [
+    "def DirectedOn",
+    "theorem directedOn_range"
+  ],
+  ".lake/packages/mathlib/Mathlib/Order/Filter/Germ/Basic.lean": [
+    "theorem coe_eq",
+    "theorem coe_le",
+    "theorem coe_nonneg",
+    "theorem const_le_iff",
+    "theorem coe_smul",
+    "def compTendsto",
+    "theorem coe_compTendsto",
+    "instance instModule",
+    "instance instLattice",
+    "def ofFun "
+  ],
+  ".lake/packages/mathlib/Mathlib/Order/Filter/Ultrafilter/Basic.lean": [
+    "def hyperfilter",
+    "theorem _root_.Nat.hyperfilter_le_atTop"
+  ],
+  ".lake/packages/mathlib/Mathlib/Order/Zorn.lean": [
+    "theorem zorn_subset"
+  ],
+  ".lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Aleph.lean": [
+    "theorem aleph_lt_aleph",
+    "theorem aleph0_le_aleph",
+    "theorem aleph_succ"
+  ],
+  ".lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Arithmetic.lean": [
+    "theorem mk_finset_of_infinite",
+    "theorem mul_aleph0_eq",
+    "theorem add_eq_self"
+  ],
+  ".lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Basic.lean": [
+    "theorem mk_union_le",
+    "theorem mk_iUnion_le",
+    "theorem mk_le_aleph0_iff"
+  ],
+  ".lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Defs.lean": [
+    "theorem mk_out"
+  ],
+  ".lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Order.lean": [
+    "theorem le_def (α β",
+    "theorem mk_subtype_le"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/Baire/BaireMeasurable.lean": [
+    "theorem MeasurableSet.residualEq_isOpen",
+    "theorem Homeomorph.residual_map_eq"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/Baire/Lemmas.lean": [
+    "theorem dense_of_mem_residual",
+    "theorem not_isMeagre_of_isOpen",
+    "theorem dense_iInter_of_isOpen"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/Baire/LocallyCompactRegular.lean": [
+    "instance (priority := 100) BaireSpace.of_t2Space_locallyCompactSpace"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/ClopenBox.lean": [
+    "lemma countable_iff_secondCountable"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean": [
+    "instance Pi.compactSpace",
+    "theorem IsCompact.elim_finite_subcover",
+    "theorem isCompact_iff_ultrafilter_le_nhds",
+    "alias ⟨IsCompact.ultrafilter_le_nhds', _⟩"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/Constructions.lean": [
+    "theorem continuous_apply (i",
+    "theorem continuous_pi",
+    "theorem isOpen_pi_iff"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/GDelta/Basic.lean": [
+    "def residual",
+    "instance countableInterFilter_residual",
+    "theorem residual_of_dense_open",
+    "def IsMeagre"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/MetricSpace/Cauchy.lean": [
+    "theorem Metric.complete_of_cauchySeq_tendsto",
+    "theorem Metric.cauchySeq_iff"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/MetricSpace/PiNat.lean": [
+    "def cylinder",
+    "theorem mem_cylinder_iff",
+    "theorem isTopologicalBasis_cylinders"
+  ],
+  ".lake/packages/mathlib/Mathlib/Topology/Order/Compact.lean": [
+    "instance compactSpace_Icc"
+  ],
+  "Lean_Code/Core/Band/Projection.lean": [
+    "theorem map_abs (h : IsBandProjection P)"
+  ],
+  "Lean_Code/Dyadic/Reflexive/Defs.lean": [
+    "abbrev Dual (X",
+    "abbrev Bidual (X",
+    "abbrev incl (X",
+    "theorem incl_norm (x",
+    "theorem incl_le_iff"
+  ],
+  "Lean_Code/Core/Dual/Complete.lean": [
+    "theorem dual_complete"
+  ]
+}

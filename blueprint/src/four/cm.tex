@@ -1,0 +1,1599 @@
+\section{CM. Calder\'on--Mityagin uniformity}
+
+The scalar entries of a test vector can be moved between two rows without
+changing its $K$-functional. To prove that every operator making that move
+has large norm, we first construct an obstruction to preserving a diagonal.
+The construction uses free ultrafilters and choice. All measures appearing
+in it are defined on full power sets.
+
+\subsection{Couples and the exact functional}
+
+\begin{definition}[Scalar and order conventions]\label{cm:spaces}\lean{BL.CM.spaces}
+Write $\N=\{1,2,\ldots\}$ and $\N_0=\{0,1,\ldots\}$. Sequences indexed by
+$\N$ can be stored with entry $n$ at natural index $n-1$. An operator is a
+bounded linear map. All spaces are real until the complex variant. A
+Banach lattice is a real Banach space with a lattice order preserved by
+translations and by multiplication by nonnegative scalars, satisfying
+$|x|\le |y|\Rightarrow\|x\|\le\|y\|$, where $|x|=x\vee(-x)$.
+An AM-space satisfies $\|x\vee y\|=\max(\|x\|,\|y\|)$ for $x,y\ge0$.
+A lattice homomorphism is linear and preserves modulus.
+An ideal is a linear subspace containing every $z$ with $|z|\le |x|$
+for one of its members $x$. It is order dense if every $y>0$ dominates
+a member $0<z\le y$. A weak unit $e\ge0$ satisfies
+$|x|\wedge e=0\Rightarrow x=0$.
+\end{definition}
+
+\begin{definition}[Banach presentations and operators]\label{cm:couple}\lean{BL.CM.couple}
+\uses{cm:spaces}
+A presentation $\mathbf A$ consists of Banach spaces $A_0,A_1,E$ and
+injective operators $i_j:A_j\to E$ with $\sum_j i_j A_j=E$. For $t>0$
+and $x\in E$ put
+\[
+ K_{\mathbf A}(t,x)=
+ \inf_{i_0u+i_1v=x}\big(\|u\|_{A_0}+t\|v\|_{A_1}\big).
+\]
+Write $y\preceq_{\mathbf A}x$ if $K_{\mathbf A}(t,y)\le K_{\mathbf A}(t,x)$
+for every $t>0$. A couple map $\mathbf A\to\mathbf B$ consists of operators
+$T:E\to E_{\mathbf B}$ and $T_j:A_j\to B_j$ with $Ti_j=i_j^{\mathbf B}T_j$.
+Its cost is $\|T\|_{\mathbf A\to\mathbf B}=\max_j\|T_j\|$.
+The endpoint maps are unique. A couple is Calder\'on if for every
+$y\preceq x$ some couple endomorphism satisfies $Tx=y$. It is uniform
+if some $C\ge0$ works as an upper bound on the cost for every such pair.
+No positivity is imposed.
+
+In a nested couple $E=A_1$, $i_1=\id$ and $i_0$ is an injective contraction.
+We then identify $A_0$ with its image when specifying elements, retaining
+its own norm. For lattice conclusions we require $i_0$ to preserve modulus
+and have ideal range. The common vector lattice is $A_1$.
+\end{definition}
+
+\begin{lemma}[Calculus of the functional]\label{cm:calculus}\lean{BL.CM.calculus}
+\uses{cm:couple}
+For every presentation and every $t>0$, $K(t,\cdot)$ is a norm equivalent
+to the given norm on $E$. In particular,
+\[
+ \min(1,t)K(1,z)\le K(t,z)\le\max(1,t)K(1,z).
+\]
+A couple map of cost at most $C\ge0$ satisfies
+$K_{\mathbf B}(t,Tz)\le C K_{\mathbf A}(t,z)$.
+In a nested couple
+\[
+ K(t,z)=\inf_{u\in A_0}(\|u\|_0+t\|z-i_0u\|_1),\qquad
+ \min(1,t)\|z\|_1\le K(t,z)\le t\|z\|_1,\qquad K(1,z)=\|z\|_1.
+\]
+\end{lemma}
+\begin{proof}\uses{cm:couple}
+The infimum ranges over a nonempty set bounded below by zero. Every
+decomposition gives the upper estimate by its cost, and costs within
+any positive tolerance of the infimum exist. Apply these two facts to
+addition of decompositions, multiplication by a scalar and its inverse
+(treat zero separately), comparison with $t=1$, and the image decomposition
+$(T_0u,T_1v)$. This proves subadditivity, homogeneity and the stated
+comparisons. With $M=\max(1,\|i_0\|,\|i_1\|)$ the triangle inequality gives
+$\|z\|\le M K(1,z)$. The surjection $(u,v)\mapsto i_0u+i_1v$ from
+$A_0\oplus_\infty A_1$ is bounded, so the Banach open mapping theorem
+gives a decomposition with $\max(\|u\|,\|v\|)\le C'\|z\|$ for one $C'$.
+Thus $K(1,z)\le 2C'\|z\|$. In the nested case $M=1$, $v$ is forced by $u$,
+and $u=0$ gives the last upper bound.
+\end{proof}
+
+\begin{lemma}[The sum of two ideals]\label{cm:idealSum}\lean{BL.CM.idealSum}
+\uses{cm:couple}
+If two Banach lattices $A_0,A_1$ are ideals in a common vector lattice
+with the induced orders, the algebraic sum $E=A_0+A_1$ with norm
+$K(1,z)=\inf_{u+v=z}(\|u\|_0+\|v\|_1)$ is a Banach presentation.
+No topology on the common lattice is needed.
+\end{lemma}
+\begin{proof}\uses{cm:spaces}
+The decomposition formula gives a seminorm by addition and scaling
+of decompositions, and both inclusions are contractive. Suppose
+$K(1,z)=0$ and fix $\eps>0$. Choose decompositions $z=u_n+v_n$
+of cost below $2^{-n}\eps$ for $n\ge1$. In $A_0$ the series
+$c=\sum_n|u_n|$ converges in norm, with $\|c\|_0\le\eps$ and
+$c\ge |u_n|$ for each $n$. The last assertion uses closedness of the
+positive cone, which follows from continuity of modulus by
+$\big||x|-|y|\big|\le|x-y|$ and solidity. In the common vector lattice
+\[
+ 0\le(|z|-c)^+\le|v_n|\qquad(n\ge1),
+ \qquad w^+=w\vee0 .
+\]
+This positive part belongs to $A_1$ by the ideal condition and has
+norm at most $\|v_n\|_1\to0$. Thus $|z|\le c$, so $z\in A_0$ and
+$\|z\|_0\le\eps$. Let $\eps$ decrease to zero.
+
+For a Cauchy sequence in the sum norm take a subsequence $(z_n)$ with
+$K(1,z_{n+1}-z_n)<2^{-n}$. Choose decompositions of these differences
+of cost below $2^{-n}$. The two component series converge in their
+respective endpoints, hence in the sum norm by contractivity of the
+inclusions. Adding their sums to $z_1$ gives the limit of the
+subsequence by telescoping, so the full Cauchy sequence converges.
+\end{proof}
+
+\begin{proposition}[Bound for each fixed input]\label{cm:fixedInput}\lean{BL.CM.fixedInput}
+\uses{cm:couple}
+For a Calder\'on presentation and $x\ne0$ there is $C_x<\infty$
+such that every $y\preceq x$ can be realized from $x$ at cost at most $C_x$.
+This also holds for two ideals in a common vector lattice with the
+Calder\'on property defined using linear maps on their algebraic sum
+bounded on both endpoints.
+\end{proposition}
+\begin{proof}\uses{cm:calculus,cm:idealSum}
+For ideals first apply Lemma~\ref{cm:idealSum}. A linear map bounded
+on both endpoints is bounded for the sum norm by applying the endpoint
+bounds to each decomposition and taking the infimum.
+Use the space $F_x$ of $y\in E$ for which the ratios $K(t,y)/K(t,x)$
+are bounded over $t>0$. Their supremum $p(y)$ is a norm by the preceding
+lemma, and $K(1,y)\le p(y)K(1,x)$. A $p$-Cauchy sequence $y_n$
+therefore converges in $E$ to some $y$. For each $\eps>0$ choose $N$
+with $p(y_n-y_m)\le\eps$ for $n,m\ge N$. For each fixed $t$, continuity
+of $K(t,\cdot)$ gives $K(t,y_n-y)\le\eps K(t,x)$ after $m\to\infty$.
+Consequently $y_n-y\in F_x$, $y\in F_x$ and $p(y_n-y)\le\eps$ for
+$n\ge N$.
+
+The operator triples form a closed linear subspace of the product of
+the three spaces of operators, since the two commutation equations are
+continuous. Give it the product maximum norm, which dominates the cost.
+Evaluation at $x$ is bounded into $F_x$ by the map estimate.
+It is onto, since for $p(y)>0$ we have $y/p(y)\preceq x$ and can multiply
+a realizing operator by $p(y)$. Use the zero triple for $y=0$. Apply
+the open mapping theorem to evaluation and use $p(y)\le1$.
+\end{proof}
+
+\begin{lemma}[Closure detected at infinity]\label{cm:closure}\lean{BL.CM.closure}
+\uses{cm:couple}
+For a nested couple let $H=\overline{i_0 A_0}$ in $A_1$. Then
+\[
+ \lim_{t\to\infty}K(t,z)/t=\dist(z,H).
+\]
+In particular $x\in H$ and $y\preceq x$ imply $y\in H$.
+Every couple endomorphism preserves $H$.
+\end{lemma}
+\begin{proof}\uses{cm:calculus}
+Distance to the range equals distance to its closure by continuity of
+the norm. It is a lower bound for each divided cost. For $\eps>0$
+choose $u$ with $\|z-i_0u\|_1<\dist(z,H)+\eps/2$, and then
+$t>2\|u\|_0/\eps$. This gives the matching upper bound within $\eps$.
+Use closedness for the implication and continuity of the endomorphism
+for invariance.
+\end{proof}
+
+\begin{lemma}[Rank one maps and scaling]\label{cm:rankOne}\lean{BL.CM.rankOne}
+\uses{cm:couple,cm:closure}
+In a nested couple, $x\notin H$ can be mapped to any $y\in A_1$ by a
+couple endomorphism. Every $x\ne0$ can be mapped to any $y\in i_0 A_0$.
+In a Calder\'on couple $K(t,y)\le D K(t,x)$ for all $t>0$ and some
+finite $D\ge0$ also suffices for realization.
+\end{lemma}
+\begin{proof}\uses{cm:calculus}
+In the first case the functional $h+c x\mapsto c$ on $H+\R x$ is
+well defined and bounded by $1/\dist(x,H)$ in norm, by scaling the
+distance inequality. Extend it to $A_1$ by norm-preserving Hahn--Banach.
+For the second case do the same with $H$ replaced by $\{0\}$.
+The map $z\mapsto\ell(z)y$ has the required value and its restriction
+to $A_0$ is respectively zero or $u\mapsto\ell(i_0u)i_0^{-1}(y)$,
+which is bounded. For the last assertion divide $y$ by $\max(1,D)$,
+realize and scale back.
+\end{proof}
+
+\begin{definition}[Bounded families and null families]\label{cm:families}\lean{BL.CM.families}
+\uses{cm:spaces}
+For a set $S$ and Banach spaces $V_s$ put
+$\ell_\infty(S;V_s)=\{v:\sup_s\|v_s\|<\infty\}$ with the supremum
+norm, taken as zero for the empty family. Use $c_0(S;V_s)$ for the
+subspace with $\{s:\|v_s\|\ge\delta\}$ finite for each $\delta>0$.
+For constant fibres write $V$ once, suppress $\R$ and omit $\N$ for
+ordinary sequences. Write $e_i=\one_{\{i\}}$ and use $\oplus_\infty$
+for the two-factor product with maximum norm. For $B\subseteq S$ a
+subscript $B$ on a product space denotes its subspace supported on $B$.
+\end{definition}
+
+\begin{lemma}[Supremum norms and closed subspaces]\label{cm:supNorm}\lean{BL.CM.supNorm}
+\uses{cm:families}
+The two products above are complete. Coordinate restrictions with zero
+extension are contractions. Finite support families are dense in $c_0$.
+For AM-space fibres these spaces and their closed vector sublattices
+are AM-spaces with coordinate order. The same holds for $C(K,\R)$
+with $K$ compact Hausdorff. For scalar families with positive weights
+$\gamma_s$ the norm $\sup_s\gamma_s|v_s|$ makes the finite-norm domain
+a complete AM-space with contractive coordinate restrictions.
+\end{lemma}
+\begin{proof}\uses{cm:spaces}
+Take limits in each fibre of a Cauchy sequence, and pass the uniform
+Cauchy inequality to the limit in one variable. This gives boundedness
+and uniform convergence. Null families form a closed subspace by using
+an approximation within $\delta/2$, and truncating to their finite
+exceptional sets gives density. Restrictions reduce all coordinate
+norms. Modulus is taken coordinatewise and going to the supremum preserves
+solidity and the positive maximum identity. Closure under modulus gives
+both lattice operations by $x\vee y=(x+y+|x-y|)/2$ and negation.
+Continuous real functions on a compact space are bounded, closed under
+modulus and closed under uniform limits. Positive diagonal multiplication
+by $\gamma_s$ gives a lattice isometry from the weighted space onto the
+ordinary bounded product.
+\end{proof}
+
+\begin{lemma}[Finite sums and small tails]\label{cm:finiteSums}\lean{BL.CM.finiteSums}
+\uses{cm:families}
+For $d_s\ge0$ with all finite sums bounded by $M$, define the sum over
+a set as the supremum of its finite sums. The support is countable and
+the sum off a suitable finite set is less than any given $\delta>0$.
+The sum over a countable disjoint union is the sum of the individual
+sums. If $v_s$ lie in a real normed space with every finite signed sum
+of norm at most $M$, then
+$\sum_s|\phi(v_s)|\le M\|\phi\|$ for each bounded linear functional $\phi$.
+\end{lemma}
+\begin{proof}\uses{cm:spaces}
+There are at most $\lfloor kM\rfloor$ entries at least $1/k$.
+Take a finite sum within $\delta$ of the supremum to bound the omitted
+sum. A finite set meets only finitely many disjoint parts, and finite
+sums approximating the totals on finitely many parts can be combined.
+These give both inequalities for a disjoint union, also justifying
+regrouping nonnegative double sums bounded on finite sets. For the last
+claim take the signs of $\phi(v_s)$ on each finite set and apply $\phi$.
+\end{proof}
+
+\subsection{Free ultrafilters and the auxiliary coordinates}
+
+\begin{definition}[Free points and traces]\label{cm:free}\lean{BL.CM.free}
+\uses{cm:families}
+An ultrafilter $r$ on $S$ is a proper filter deciding each subset,
+so exactly one of $A,A^c$ belongs to $r$. Write $N^*$ for the free
+ultrafilters on $\N$, those containing all cofinite sets. Equip them
+with the topology with basic sets $A^*=\{r:A\in r\}$ for $A\subseteq\N$.
+For $f\in\ell_\infty$ set $f^*(r)=\lim_{n\to r}f_n$.
+For a map $j$ write $j_*r$ for the image ultrafilter,
+$A\in j_*r\Leftrightarrow j^{-1}A\in r$.
+\end{definition}
+
+\begin{lemma}[Ultrafilter calculus]\label{cm:trace}\lean{BL.CM.trace}
+\uses{cm:free}
+$N^*$ is compact Hausdorff, $A^*$ is clopen and is nonempty exactly
+for infinite $A$. The trace is a linear contraction to $C(N^*,\R)$
+preserving products, constants and modulus. It takes $\one_A$ to
+$\one_{A^*}$ and kills $c_0$. For $j(n)\ge n$, the map $j_*$ preserves
+free points, is continuous there and $(f\circ j)^*=f^*\circ j_*$.
+\end{lemma}
+\begin{proof}\uses{cm:supNorm}
+In the compact Hausdorff space of ultrafilters on the discrete set
+$\N$, membership sets are clopen since complements correspond to
+complements. The free points form the intersection of membership sets
+of all cofinite sets. No free point contains a finite set. For infinite
+$A$ the filter generated by $A$ and the cofinite sets is proper and
+extends to an ultrafilter. Each bounded scalar family takes values in
+a compact interval, so its image ultrafilter converges uniquely there.
+For continuity at $r$, the set $A$ where $|f_n-f^*(r)|<\eps/2$ belongs
+to $r$. On $A^*$ the trace differs from $f^*(r)$ by at most $\eps/2$.
+The algebra and norm claims follow from uniqueness, continuity of the
+operations and membership in the interval of radius $\|f\|_\infty$.
+An ultrafilter chooses one cell of any finite partition, giving the
+indicator formula. Ordinary null sequences converge to zero at each
+free point. The preimage of a finite set under $j$ is bounded and
+therefore finite. Preimages of membership sets are membership sets,
+and the definition of image ultrafilter gives the trace identity.
+\end{proof}
+
+\begin{definition}[Block data]\label{cm:blocks}\lean{BL.CM.blocks}
+\uses{cm:free}
+Block data consist of a partition $(D_i)_{i\in\N}$ of $\N$ into
+infinite sets, $p_i\in D_i^*$ and $u\in N^*$. Put
+\[
+ A\in p\ \Longleftrightarrow\ \{i:A\in p_i\}\in u,\qquad
+ \JJ=\{j:\N\to\N:\forall n,\ j(n)\ge n\},
+\]
+\[
+ \Q=\{j_*p:j\in\JJ\},\quad Q=\Q\setminus\{p\}.
+\]
+All constructions using these symbols are parameterized by the same
+block data throughout each assertion.
+\end{definition}
+
+\begin{lemma}[Choice of blocks and the orbit]\label{cm:orbit}\lean{BL.CM.orbit}
+\uses{cm:blocks}
+Block data exist. For any such data, $p\in N^*$, $D_i\notin p$,
+and every $W\in p$ has infinite intersection with arbitrarily late
+$D_i$. The orbit consists of free points, contains $p$, and is closed
+under $j_*$ for $j\in\JJ$. There is an injection $Q\to\N^\N$.
+\end{lemma}
+\begin{proof}\uses{cm:trace}
+Transport the fibres of the first projection on $\N^2$ along a bijection
+with $\N$. Choose free points by the preceding lemma. Taking
+$\{i:A\in p_i\}$ respects finite intersections and complements and
+sends the empty set to the empty set. This proves the ultrafilter
+condition for $p$. Finite sets belong to no $p_i$, and $D_i$ belongs
+only to $p_i$. If $W\in p$, the indices with $W\in p_i$ form an infinite
+set, and $W\cap D_i\in p_i$ there. The image maps compose and $\JJ$
+is a monoid. Choose one representative $j$ for each orbit point,
+which gives the injection.
+\end{proof}
+
+\begin{definition}[Uncollapsed product model]\label{cm:cube}\lean{BL.CM.cube}
+\uses{cm:free}
+For any $q\in N^*$ let $\I_q=\{A\subseteq\N:A\notin q\}$,
+$S_q=\{0,1\}^{\I_q}$ with the product topology of discrete bits and
+$P_q=N^*\times S_q$. Write
+\[
+ \sigma_q(r)_A=\one_{A^*}(r),\qquad d_q(r)=(r,\sigma_q(r)).
+\]
+Let $F_q\subseteq C(P_q,\R)$ consist of functions constant on
+$N^*\times\{0\}$. Denote that value by $z(o_q)$, computed at $(q,0)$.
+Use $\tau_q z=z\circ d_q$ for the trace. A finite point $t=(r,s)$ has
+finite support $\supp t=\{A:s_A=1\}\subseteq\I_q$.
+\end{definition}
+
+\begin{lemma}[Extension and finite points]\label{cm:extension}\lean{BL.CM.extension}
+\uses{cm:cube}
+$P_q$ is compact Hausdorff, $F_q$ is a closed AM-sublattice and
+$\tau_q$ is a contractive lattice homomorphism. Each $g\in C(N^*,\R)$
+admits $z\in F_q$ with $\tau_q z=g$ and $\|z\|\le\|g\|$.
+If $t_n$ are finite points with disjoint supports then
+$z(t_n)\to z(o_q)$ for every $z\in F_q$. At any $(r,s)$ one can
+approximate the value of $z$ arbitrarily closely at a finite point
+$(r,s')$ with $s'\le s$.
+\end{lemma}
+\begin{proof}\uses{cm:trace,cm:supNorm}
+Use product compactness. Constancy on the zero fibre is a closed family
+of evaluation equalities preserved by modulus. Each bit of $\sigma_q$
+is continuous, so $d_q$ is continuous. If $r\ne r'$, choose a set on
+which they disagree. Either that set or its complement lies in $\I_q$
+and distinguishes their bit strings. Thus $\sigma_q$ is a closed embedding
+by compactness and separation. Apply the real Tietze extension theorem
+to it with target $[-\|g\|,\|g\|]$, obtaining a continuous $G$ on $S_q$.
+Use $z(r,s)=G(s)$. This choice need not be linear in $g$.
+
+For $\eps>0$ the open set where $|z-z(o_q)|<\eps$ contains the zero
+fibre. At each $(r,0)$ take a basic product neighborhood in this set.
+A finite collection of their first factors covers $N^*$. Fixing the union
+of the finitely many prescribed bits at zero suffices for every $r$.
+Disjoint supports eventually miss these bits. For the last assertion,
+hold $r$ fixed, retain the bits prescribed by a basic neighborhood
+for the desired tolerance and set all others to zero.
+\end{proof}
+
+\begin{lemma}[Local linear extensions and pullback]\label{cm:local}\lean{BL.CM.local}
+\uses{cm:cube,cm:blocks}
+If $B\notin q$ then
+$L_{q,B}(f)(r,s)=s_B\one_{B^*}(r)f^*(r)$ is a contraction
+$\ell_\infty\to F_q$ with trace $(\one_B f)^*$ and is zero on $c_0$.
+For $j\in\JJ$ the map
+\[
+ \theta_{j,q}(r,s)=
+ \big(j_*r,(s_{j^{-1}A})_{A\in\I_{j_*q}}\big):P_q\longrightarrow P_{j_*q}
+\]
+is continuous. It carries the zero fibre into the zero fibre and
+$\theta_{j,q}d_q=d_{j_*q}j_*$. Precomposition contracts
+$F_{j_*q}$ into $F_q$.
+\end{lemma}
+\begin{proof}\uses{cm:trace,cm:extension}
+The factors in $L$ are continuous and bounded as claimed, and the first
+bit vanishes on the zero fibre. On $d_q$ the two indicator factors
+coincide. A label outside $j_*q$ has preimage outside $q$ by definition.
+Each target bit is therefore an available source projection. The trace
+identity is exactly the image ultrafilter rule on every bit.
+\end{proof}
+
+\begin{definition}[Row spaces]\label{cm:rows}\lean{BL.CM.rows}
+\uses{cm:blocks,cm:cube,cm:families}
+For a positive integer $m$ and block data take pairs $x=(f,(z_q)_{q\in\Q})$,
+where $f\in\ell_\infty$, $z_q\in F_q$, and impose
+\[
+ \tau_q z_q=f^*\quad(q\in\Q),\qquad
+ \|x\|_{E_m}=\max\big(\|f\|_\infty,\sup_{q\in Q}\|z_q\|,
+                          \|z_p\|/m\big)<\infty.
+\]
+Write $Y=E_1$, $Y_p=\{(f,z_p):\tau_pz_p=f^*\}$ with the ordinary
+maximum norm and $Jb=(b,0)$ for $b\in c_0$. Let
+$M_q=\ker\tau_q$ and $M=\ell_\infty(Q;M_q)$.
+\end{definition}
+
+\begin{lemma}[Norm and trace interfaces]\label{cm:rowBounds}\lean{BL.CM.rowBounds}
+\uses{cm:rows}
+These row spaces are AM-spaces. The identity on pairs sends $E_m$ to
+$Y$ with norm at most $m$, and projection $Y\to Y_p$ is contractive.
+$J$ embeds $c_0$ isometrically into every $E_m$. The simultaneous
+kernel $f=0$, $z_p=0$ in $E_m$ identifies isometrically with $M$ by
+zero extension. Every $f$ has a lift to each row space of norm $\|f\|_\infty$.
+\end{lemma}
+\begin{proof}\uses{cm:orbit,cm:extension,cm:trace,cm:supNorm}
+Store $z_p/m$ in the ordinary product and recover $z_p$ by multiplication
+by $m$. The trace equations are closed linear equalities of continuous
+maps preserved by modulus. The inclusions and projections follow by
+comparing the individual bounds, using $b^*=0$ on $c_0$. With $f=z_p=0$
+the remaining equations are exactly the independent kernel conditions.
+For the lift choose extensions of $f^*$ independently by
+Lemma~\ref{cm:extension}. The scalar coordinate gives the reverse norm
+inequality.
+\end{proof}
+
+\subsection{Exhaustion and finite additive control}
+
+\begin{definition}[Charges and restriction norms]\label{cm:charge}\lean{BL.CM.charge}
+\uses{cm:families}
+A charge on $S$ is a real function on all subsets of $S$, nonnegative,
+zero at $\varnothing$, additive on disjoint pairs. Its mass is its value
+at $S$. For $U=\ell_\infty(S;V_s)$ and an operator $T:U\to W$ write
+$r_T(B)=\|T|_{U_B}\|$, including the value zero for a zero subspace.
+\end{definition}
+
+\begin{lemma}[Disjoint sums]\label{cm:restriction}\lean{BL.CM.restriction}
+\uses{cm:charge}
+Charges are monotone and finitely subadditive. If $\phi:U\to\R$ is a
+bounded functional, $r_\phi$ is a charge of mass $\|\phi\|$. In particular
+$r_\phi(B_n)\to0$ for pairwise disjoint $B_n$. For any operator $T$,
+$r_T$ is monotone and $r_T(B)$ bounds $\|Tv\|$ on the unit ball of $U_B$.
+\end{lemma}
+\begin{proof}\uses{cm:supNorm,cm:finiteSums}
+Decompose a set into its intersection with another and its difference.
+This gives the first two order assertions. On disjoint $B,C$ decompose
+a unit ball vector on $B\cup C$ by the two coordinate restrictions.
+This gives $r_\phi(B\cup C)\le r_\phi(B)+r_\phi(C)$. For the reverse
+inequality choose vectors of norm at most one with functional values
+within $\eps$ of the respective norms, changing signs if necessary and
+using zero when the norm is zero. Their sum has norm at most one.
+Let $\eps$ decrease to zero. Disjoint finite sums are bounded by the mass.
+The statements for general $T$ follow by inclusion of unit balls.
+\end{proof}
+
+\begin{lemma}[Quantitative diagonal estimate]\label{cm:phillips}\lean{BL.CM.phillips}
+\uses{cm:families}
+Let $U:\ell_\infty\to\ell_\infty$ be an operator and $a\ge0$. Suppose
+for each $b$ and each $\delta>0$ one has eventually
+$|(Ub)_i|\le a\|b\|_\infty+\delta$. Then for every $\delta>0$
+eventually $|(Ue_i)_i|\le 2a+\delta$.
+\end{lemma}
+\begin{proof}\uses{cm:restriction,cm:orbit}
+If this fails, take $\eps>0$ and an infinite candidate set with diagonal
+moduli $>2a+3\eps$. Given a finite list of earlier choices with set $F$,
+choose the next $i$ from the current infinite candidates above all of
+$F$, so large that $|(U\one_F)_i|\le a+\eps$. Partition the remaining
+candidates above $i$ into infinitely many infinite subsets, using their
+increasing enumeration and an infinite partition of $\N$. On one subset
+the restriction norm of $b\mapsto(Ub)_i$ is at most $\eps$ by the
+preceding lemma. Use that subset for all later choices. Recursion gives
+an infinite set $A$ of selected indices. At each chosen $i$, decompose
+$\one_A$ into $\one_F$, $e_i$ and an indicator supported on the retained
+subset. The reverse triangle inequality gives
+$|(U\one_A)_i|>2a+3\eps-(a+\eps)-\eps=a+\eps$, contradicting the
+hypothesis for the one fixed input $\one_A$.
+\end{proof}
+
+\begin{lemma}[Exhaustion on disjoint coordinate sets]\label{cm:exhaust}\lean{BL.CM.exhaust}
+\uses{cm:charge}
+If $V:U\to c_0$ is an operator and $B_n\subseteq S$ are disjoint, then
+$r_V(B_n)\to0$.
+\end{lemma}
+\begin{proof}\uses{cm:restriction,cm:phillips,cm:finiteSums}
+Otherwise pass to a subsequence and choose $v_n\in U_{B_n}$ of norm
+at most one with $\|Vv_n\|>\delta>0$. For fixed $i$ the numbers
+$(Vv_n)_i$ tend to zero by the finite signed sum bound, since the
+$v_n$ have disjoint coordinate supports. Recursively choose increasing
+$n_k$ so that every coordinate up to the last selected $i_{k-1}$
+has modulus at most $\delta$ on $Vv_{n_k}$, then choose $i_k>i_{k-1}$
+with $|(Vv_{n_k})_{i_k}|>\delta$. Start with no forbidden coordinates.
+The map $D:\ell_\infty\to U$ given at $s\in B_{n_k}$ by
+$(Db)_s=b_k(v_{n_k})_s$ and elsewhere by zero is a contraction.
+The operator $b\mapsto((VDb)_{i_k})_k$ takes values in $c_0$ and has
+diagonal moduli $>\delta$. This contradicts Lemma~\ref{cm:phillips}
+with $a=0$.
+\end{proof}
+
+\begin{definition}[Tests for a family of charges]\label{cm:near}\lean{BL.CM.near}
+\uses{cm:charge}
+Let $T$ be a set, $L$ a label set, $s:T\to\{\text{finite subsets of }L\}$
+and $(\rho_t)_{t\in T}$ charges on $S$ of mass at most $M\ge0$.
+Suppose that whenever $s(t_n)$ are pairwise disjoint and $B_n\subseteq S$
+are pairwise disjoint, $\rho_{t_n}(B_n)\to0$. Call a charge $\rho$
+admissible for this family if its mass is at most $M$ and, for every
+$B\subseteq S$, $c<\rho(B)$ and finite $F\subseteq L$, some $t$ has
+$s(t)\cap F=\varnothing$ and $\rho_t(B)>c$.
+\end{definition}
+
+\begin{lemma}[Ultralimits of charges]\label{cm:nearLimit}\lean{BL.CM.nearLimit}
+\uses{cm:near}
+Pointwise ultralimits of uniformly bounded charges are charges with the
+same mass bound. For the family above, if for each finite $F\subseteq L$
+some $t$ avoiding $F$ satisfies $\rho_t(B)\ge d$, then there is an
+admissible $\rho$ with $\rho(B)\ge d$. For any sequence of admissible
+$\rho_n$ and disjoint $B_n$ one has $\rho_n(B_n)\to0$.
+\end{lemma}
+\begin{proof}\uses{cm:restriction,cm:trace}
+Use compactness of $[0,M]$ for each argument of the charge and pass
+finite addition and closed inequalities to the limit. Choose a witness
+$t_F$ for each $F$ and take an ultrafilter on finite subsets of $L$
+containing all tails $\{F:F\supseteq F_0\}$. It exists since every finite
+collection of tails contains the union of their defining finite sets. For a strict
+inequality at any set $B'$ in the limit, the corresponding strict
+inequality holds on a member of this ultrafilter. Intersect with the
+tail for the prescribed exclusions to obtain admissibility. Finally,
+if $\rho_n(B_n)>\delta>0$ on a subsequence, recursively take witnesses
+there with $\rho_{t_n}(B_n)>\delta$, excluding the finite union of
+earlier supports at each step. This contradicts the hypothesis in
+Definition~\ref{cm:near}.
+\end{proof}
+
+\begin{lemma}[Finite disjointification]\label{cm:trim}\lean{BL.CM.trim}
+\uses{cm:near}
+For every $d>0$ there is a finite sum $\lambda$ of admissible charges
+(possibly zero) and $a>0$ such that $\lambda(B)<a$ implies
+$\rho(B)<d$ for every admissible $\rho$.
+\end{lemma}
+\begin{proof}\uses{cm:nearLimit,cm:restriction,cm:trace}
+If not, starting with the empty sum, choose sets $B_n$ and admissible
+$\rho_n$ for $n\ge1$ with
+\[
+ \rho_n(B_n)\ge d,\qquad \sum_{j<n}\rho_j(B_n)<2^{-n-2}d .
+\]
+Let $\rho$ be their pointwise limit along a fixed free ultrafilter
+on $\N$. For $m\ge n$ set $V_{n,m}=B_n\setminus\bigcup_{n<j\le m}B_j$.
+For every $m\ge n$,
+\[
+ \rho_n(V_{n,m})\ge d-\sum_{j=n+1}^m 2^{-j-2}d>3d/4 .
+\]
+For each $\eps>0$ only finitely many $n$ satisfy
+$\rho(V_{n,m})\ge\eps$ for every $m\ge n$. Otherwise take more than
+$M/\eps$ such indices and the same $m$ above all of them. The resulting
+sets are disjoint since the earlier set excludes the later $B_j$.
+
+Choose strictly increasing $n_k$ and $m_k\ge n_k$ recursively,
+writing $V_k=V_{n_k,m_k}$ and $U_k=\bigcup_{l<k}V_l$. Require
+$\rho(V_k)<2^{-k-4}d$ and $\rho_{n_k}(U_k)<d/4$.
+The earlier choices give $\rho(U_k)\le d/16$, so the second inequality
+holds on an ultrafilter member. Intersect with the cofinite restrictions
+just proved for $\eps=2^{-k-4}d$ and for increasing $n_k$, then choose
+$m_k$. The disjoint sets $V_k\setminus U_k$ have
+$\rho_{n_k}$-mass $>d/2$, contrary to Lemma~\ref{cm:nearLimit}.
+Only finite unions entered the disjointification.
+\end{proof}
+
+\begin{lemma}[Control near the zero fibre]\label{cm:control}\lean{BL.CM.control}
+\uses{cm:charge,cm:cube}
+Given $U=\ell_\infty(S;V_s)$, $p\in N^*$ and an operator $R_0:U\to F_p$,
+define $\nu_t(v)=(R_0v)(t)-(R_0v)(o_p)$ and $\rho_t=r_{\nu_t}$ at
+finite points of $P_p$. For every $b>0$ there are a charge $\lambda$
+on $S$ and $a>0$ such that
+\[
+ \lambda(B)<a\quad\Longrightarrow\quad
+ \exists\,F\subseteq\I_p\text{ finite},\quad
+ \forall\,t\text{ finite avoiding }F,\quad \rho_t(B)<b/2 .
+\]
+In particular the infimum over $F$ of the corresponding suprema is $<b$.
+\end{lemma}
+\begin{proof}\uses{cm:restriction,cm:extension,cm:exhaust,cm:near,cm:nearLimit,cm:trim}
+Each $\rho_t$ is a charge of mass at most $2\|R_0\|$. For disjoint
+supports the operator $v\mapsto(\nu_{t_n}(v))_n$ is bounded into
+$c_0$ by Lemma~\ref{cm:extension}. Its restriction norm on $U_{B_n}$
+dominates $\rho_{t_n}(B_n)$, verifying the joint disjointness hypothesis
+by Lemma~\ref{cm:exhaust}. Use Lemma~\ref{cm:trim} with $d=b/2$.
+Failure of the displayed conclusion for a set of $\lambda$-mass $<a$
+would give an admissible charge of value at least $d$ there by
+Lemma~\ref{cm:nearLimit}. The supremum over finite points avoiding the
+resulting $F$ is at most $b/2$.
+\end{proof}
+
+\subsection{A countably additive part and the block colors}
+
+\begin{definition}[Partition cost]\label{cm:partitions}\lean{BL.CM.partitions}
+\uses{cm:charge}
+For a charge $\lambda$ on $S$ and $B\subseteq S$, a partition of $B$
+is a sequence $(P_l)_{l\ge1}$ of pairwise disjoint subsets with union
+$B$, allowing empty parts. Set
+\[
+ \mu(B)=\inf_{(P_l)\text{ partition of }B}\ \sum_l\lambda(P_l).
+\]
+A finite measure here means a charge taking disjoint countable unions
+to sums. All sums of nonnegative terms can be tested on finite subsets.
+\end{definition}
+
+\begin{lemma}[Partition infimum and uniform error]\label{cm:pure}\lean{BL.CM.pure}
+\uses{cm:partitions}
+$\mu$ is a finite measure with $\mu\le\lambda$. For any $a>0$ there is
+a partition $(P_l)$ of $S$ such that
+$Q_n=S\setminus\bigcup_{l\le n}P_l$ decreases to $\varnothing$ and
+\[
+ \lambda(B\setminus Q_n)\le\mu(B)+a/4\qquad(B\subseteq S,\ n\ge1).
+\]
+\end{lemma}
+\begin{proof}\uses{cm:finiteSums,cm:restriction}
+Finite sums over parts are bounded by $\lambda(B)$, and the single
+nonempty part is allowed, so the infimum is well defined in
+$[0,\lambda(B)]$. If $B=\bigcup_j B_j$ disjointly, intersect any
+partition $(P_l)$ of $B$ with the $B_j$. For finite sets of $j$ the sum
+of their $\mu(B_j)$ is bounded by the sum of $\lambda(P_l)$, since on
+each $P_l$ the intersection costs have this bound. Take the supremum
+in the finite sets and infimum in the partitions. Conversely choose
+partitions of each $B_j$ within $2^{-j}\eps$ of its infimum and combine
+them via a bijection $\N^2\to\N$. Every finite subsum costs at most
+$\sum_j\mu(B_j)+\eps$. Let $\eps\downarrow0$. This gives countable
+additivity, including finite additivity by padding with empty sets.
+
+Choose a partition of $S$ with cost $<\mu(S)+a/4$. The difference
+$\lambda-\mu$ is a charge. Its value on the first $n$ parts together
+is at most $\sum_l(\lambda(P_l)-\mu(P_l))<a/4$, by convergence of
+both series and countable additivity of $\mu$. Use monotonicity on
+$B\setminus Q_n$ and $\mu(B\setminus Q_n)\le\mu(B)$. Each point is in
+some part, proving the decreasing intersection assertion.
+\end{proof}
+
+\begin{lemma}[Splitting the diffuse part]\label{cm:split}\lean{BL.CM.split}
+\uses{cm:partitions}
+Suppose $S$ injects into $\N^\N$ and $\mu$ is a finite measure on
+all its subsets. The set $P$ of points of positive mass is countable,
+and for any $\delta>0$ a finite $P_0\subseteq P$ leaves
+$\mu(P\setminus P_0)<\delta$. Every $E\subseteq S\setminus P$ has a
+subset of any prescribed measure $t\in[0,\mu(E)]$.
+\end{lemma}
+\begin{proof}\uses{cm:finiteSums,cm:restriction}
+Use the finite sum bound on singleton masses and countable additivity
+on the support. A positive set $A\subseteq S\setminus P$ must split
+into two positive parts. Otherwise in each coordinate of the injection
+the countable partition of $A$ by coordinate values has one full-measure
+cell. Their intersection has full measure, since a countable union of
+null sets is null by disjointifying in order. Injectivity gives at most
+one point there, a contradiction. Iterating with the smaller positive
+part produces arbitrarily small positive subsets.
+
+Starting from $\varnothing$, construct increasing $E_n\subseteq E$ with
+$\mu(E_n)\le t$. At a positive deficit $d_n=t-\mu(E_n)$, the supremum
+of masses of subsets of $E\setminus E_n$ of mass at most $d_n$ is
+positive. Adjoin a subset of more than half that supremum. At zero
+deficit keep the set unchanged. The union has mass the limit of the
+masses, by summing the disjoint increments. If a positive deficit
+remained, the final remainder would contain a fixed subset of positive
+mass at most that deficit. Every increment would have at least half
+this mass, impossible for a finite measure.
+\end{proof}
+
+\begin{lemma}[Balanced colors against any target]\label{cm:balanced}\lean{BL.CM.balanced}
+\uses{cm:partitions}
+On a set $E$ with finite measure $\mu$ on its power set, assume every
+subset splits in any prescribed proportion. For $k\ge2$ there are maps
+$c_i:E\to\{1,\ldots,k\}$, $i\in\N$, such that for every map
+$c:E\to\{1,\ldots,k\}$,
+\[
+ \mu\{c_i=c\}\longrightarrow\mu(E)/k .
+\]
+\end{lemma}
+\begin{proof}\uses{cm:finiteSums,cm:restriction}
+At stage $i$, divide each cell determined by the previous colors into
+$k$ equal parts by successively taking its original mass divided by $k$,
+leaving the last remainder. On a zero-mass cell the empty parts and
+the cell itself suffice. Assign the corresponding colors. Every word
+of length $i$ has cell mass $\mu(E)/k^i$ by induction. Thus each one-color
+event has mass $\mu(E)/k$, and specifying two distinct positions gives
+mass $\mu(E)/k^2$ by counting the remaining words.
+
+For a real function $h$ of finite range write $[h]$ for the sum of
+value times mass over its level sets. Refining two partitions proves
+linearity, and $[h^2]\ge0$. Fix a color $l$ and put
+$u_i=\one_{\{c_i=l\}}-1/k$, $v=\one_{\{c=l\}}$. The counts give
+$[u_i u_j]=0$ for $i\ne j$ and
+$[u_i^2]=s=\mu(E)(1/k-1/k^2)$. If $\mu(E)=0$ the conclusion is immediate.
+Otherwise $s>0$. Put $d_i=[v u_i]$ and expand
+$[(v-\sum_{i\in F}(d_i/s)u_i)^2]\ge0$ for every finite $F$.
+It follows that $\sum_{i\in F}d_i^2\le s[v^2]$, so $d_i\to0$.
+Thus $\mu\{c_i=l,\ c=l\}\to\mu\{c=l\}/k$.
+Sum over the finitely many colors. This calculation allows $c$ to
+depend on the whole sequence of maps.
+\end{proof}
+
+\begin{lemma}[Block exclusions]\label{cm:colors}\lean{BL.CM.colors}
+\uses{cm:blocks,cm:partitions}
+Given block data and any finite measure $\mu$ on the power set of $Q$,
+for each $k\ge2$ there exist $B_q^k\notin q$ for $q\in Q$, $W_k\in p$,
+and $G_i^k\subseteq Q$ such that
+\[
+ D_i\cap W_k\subseteq B_q^k\quad(q\in Q\setminus G_i^k),\qquad
+ \mu(G_i^k)\le (2+\mu(Q))/k\quad\text{for all sufficiently large }i.
+\]
+\end{lemma}
+\begin{proof}\uses{cm:orbit,cm:split,cm:balanced,cm:trace}
+Choose $P_0\subseteq P$ as in Lemma~\ref{cm:split} with $\delta=1/k$,
+using the injection of Lemma~\ref{cm:orbit}. For $q\in P_0$ choose
+$B_q^k\in p$ outside $q$ by distinctness, and take $W_k$ to be their
+intersection, interpreted as $\N$ for the empty family. Include none
+of $P_0$ in $G_i^k$. For $q\in P\setminus P_0$ use the empty set as
+$B_q^k$ and include $q$ in every $G_i^k$.
+
+On $E=Q\setminus P$ use the balanced colors above. For each $q\in E$
+the $k$ unions $\bigcup_{i:c_i(q)=l}D_i$ partition $\N$, so exactly
+one belongs to $q$. Write its color as $c(q)$ and take its complement
+for $B_q^k$. Include $q$ in $G_i^k$ just when $c_i(q)=c(q)$. Outside
+this exception the entire block $D_i$ is contained in $B_q^k$.
+The mass on $E$ tends to $\mu(E)/k$ and is eventually at most
+$(\mu(E)+1)/k$. Adding the omitted point masses gives the assertion.
+\end{proof}
+
+\subsection{Forcing a large evaluation}
+
+\begin{definition}[Diagonal data]\label{cm:diagonalData}\lean{BL.CM.diagonalData}
+\uses{cm:rows,cm:charge}
+For fixed block data, a positive integer $m$ and an operator
+$P=(S,R):E_m\to Y_p$, write $C=\|P\|$ and $a_{lj}=(SJe_j)_l$.
+Call the data diagonal if
+\[
+ P(Jc_0)\subseteq c_0\times\{0\},\qquad a_{ll}\longrightarrow1 .
+\]
+For a finite point $t\in P_p$ set
+$\nu_t(x)=(Rx)(t)-(Rx)(o_p)$ on $E_m$,
+$\rho_t(B)=\|\nu_t|_{M_B}\|$ for $B\subseteq Q$.
+Fix $\eta=1/50$.
+\end{definition}
+
+\begin{lemma}[Matrix rows on null sequences]\label{cm:matrix}\lean{BL.CM.matrix}
+\uses{cm:diagonalData}
+For any $P$ as above with $P(Jc_0)\subseteq c_0\times\{0\}$, each
+column tends to zero and $\sum_j|a_{lj}|\le C$. The functionals
+\[
+ \Phi_l(f,z)=(S(f,z))_l-\sum_j a_{lj} f_j,\qquad
+ \Psi(f,z)=(R(f,z))(o_p)
+\]
+are bounded and vanish on $Jc_0$.
+\end{lemma}
+\begin{proof}\uses{cm:finiteSums,cm:rowBounds,cm:supNorm}
+Columns are the scalar sequences in the asserted image. Each signed
+sum of distinct $Je_j$ has norm at most one. Apply the scalar evaluation
+of $S$ and use the finite sum estimate. Absolute convergence and
+$|\sum_j a_{lj} f_j|\le C\|f\|_\infty$ give a bounded linear term.
+$\Phi_l$ vanishes on finite support inputs $Jb$ by expansion and on
+$Jc_0$ by density. The assertion for $\Psi$ follows from the second
+coordinate of the image condition.
+\end{proof}
+
+\begin{lemma}[Thinning a matrix]\label{cm:thin}\lean{BL.CM.thin}
+\uses{cm:families}
+Suppose every real matrix row $(a_{lj})_j$ is absolutely summable
+and $a_{lj}\to0$ as $l\to\infty$ for fixed $j$. For any infinite
+$D_0\subseteq\N$ there exists an infinite $D\subseteq D_0$ with
+$\sum_{j\in D\setminus\{l\}}|a_{lj}|\to0$ as $l\to\infty$ in $D$.
+\end{lemma}
+\begin{proof}\uses{cm:finiteSums}
+Choose increasing $l_n\in D_0$ above the previous cutoff with
+$\sum_{j<n}|a_{l_n l_j}|<2^{-n}$ by the column limits. Take a new
+cutoff at least $l_n$ beyond which the absolute sum of row $l_n$ is
+less than $2^{-n}$. With $D=\{l_n:n\ge1\}$, all later choices are
+above this cutoff and the required sum at $l_n$ is $<2^{1-n}$.
+\end{proof}
+
+\begin{definition}[Control data]\label{cm:controlData}\lean{BL.CM.controlData}
+\uses{cm:diagonalData,cm:colors,cm:control,cm:pure}
+For diagonal data choose a charge $\lambda$ on $Q$ and $a>0$ with
+the conclusion of Lemma~\ref{cm:control} for $R|_M$ and $b=\eta/4$.
+Use its partition infimum $\mu$ and choose $Q_n$ as in
+Lemma~\ref{cm:pure}. For every $k\ge2$ fix $B_q^k,W_k,G_i^k$ as in
+Lemma~\ref{cm:colors}. Together these choices constitute control data.
+Call a block $i$ acceptable for $k$ when
+$\mu(G_i^k)\le (2+\mu(Q))/k$.
+\end{definition}
+
+\begin{lemma}[Existence and convergence]\label{cm:controlExists}\lean{BL.CM.controlExists}
+\uses{cm:controlData}
+Control data exist for every diagonal datum. One has $\|\nu_t\|\le2C$.
+For any sequence of finite $t_n\in P_p$ with disjoint supports the map
+$x\mapsto(\nu_{t_n}(x))_n$ is bounded $E_m\to c_0$.
+If $\lambda(B)<a$ then eventually $\rho_{t_n}(B)<\eta/4$.
+\end{lemma}
+\begin{proof}\uses{cm:rowBounds,cm:control,cm:pure,cm:colors,cm:extension}
+The isometric identification of $M$ makes the control lemma applicable.
+Its charge allows the partition choice and then the independent choices
+of colors. Each of the two evaluations defining $\nu_t$ has norm at
+most $C$. Use convergence at the zero fibre to obtain null sequences.
+The finite exclusion set in Lemma~\ref{cm:control} meets only finitely
+many supports, giving the last conclusion.
+\end{proof}
+
+\begin{definition}[Test vectors and legal choices]\label{cm:test}\lean{BL.CM.test}
+\uses{cm:controlData}
+For control data, $k\ge2$, and an infinite $A\subseteq D_i\cap W_k$,
+write $x_A^k=(\one_A,(z_{q,A}^k)_{q\in\Q})$ with
+\[
+ z_{q,A}^k(r,s)=
+ \begin{cases}
+  1-s_{\N\setminus A} & A\in q,\\
+  s_{B_q^k}\one_{A^*}(r) & q\in Q,\ A\subseteq B_q^k,\\
+  s_A\one_{A^*}(r) & \text{otherwise}.
+ \end{cases}
+\]
+A legal choice for $k$, a finite $F\subseteq\I_p$ and a lower bound
+$h\in\N_0$ consists of an acceptable $i>h$, such an $A$, and a finite
+$t\in P_p$ with
+\[
+ A\cap\bigcup_{B\in F}B=\varnothing,\qquad
+ \supp t\cap F=\varnothing,\qquad |\nu_t(x_A^k)|>3/4 .
+\]
+\end{definition}
+
+\begin{lemma}[Signed sums of tests]\label{cm:testNorm}\lean{BL.CM.testNorm}
+\uses{cm:test}
+Each test belongs to $E_m$ and each auxiliary component has norm at most
+one. Given finitely many distinct tests for a fixed $k$ with their sets
+pairwise meeting in finite sets, every signed sum differs from some
+$Jb$, $b$ finitely supported, by a vector of norm at most two.
+\end{lemma}
+\begin{proof}\uses{cm:trace,cm:extension,cm:rowBounds}
+In the first case $A^c\notin q$, and in the second $B_q^k\notin q$
+forces $A\notin q$. In the third case $A\notin q$. Thus the displayed
+bits are available. Each formula is continuous and constant at the zero
+fibre. At $d_q(r)$ all give $\one_{A^*}(r)$, using $A^*\subseteq(B_q^k)^*$
+in the second case. For the sum subtract its scalar values on the finite
+union of all pairwise intersections, extended by zero elsewhere. The
+remaining scalar values have modulus at most one. For each fixed $q$ at
+most one set belongs to $q$, since $q$ contains no finite set. Every
+other term vanishes unless $A\in r$, also possible for at most one set
+at any fixed $r$. This bounds the auxiliary sum by two before weighting.
+\end{proof}
+
+\begin{lemma}[Avoiding countably many functionals]\label{cm:avoid}\lean{BL.CM.avoid}
+\uses{cm:test}
+For fixed control data and $k$, let $D$ be any infinite subset of
+$D_i\cap W_k$. For every countable family of bounded functionals on
+$E_m$ annihilating $Jc_0$, some infinite $A\subseteq D$ has
+$x_A^k$ annihilated by all of them.
+\end{lemma}
+\begin{proof}\uses{cm:testNorm,cm:finiteSums}
+Inject the countable set of finite binary strings into $D$ and for
+each infinite binary string use the set of images of its finite prefixes.
+Each set is infinite and two distinct strings have only finitely many
+common prefixes. This yields uncountably many sets by the binary diagonal
+argument. For one functional $\phi$, choose signs according to its
+values on any finite subfamily. Subtract the vector supplied by
+Lemma~\ref{cm:testNorm} before applying $\phi$. The finite sum of
+absolute values is bounded by $2\|\phi\|$, so only countably many
+values are nonzero. A countable union of those exceptional families
+cannot exhaust the binary strings.
+\end{proof}
+
+\begin{lemma}[Legal choices after finite exclusions]\label{cm:legal}\lean{BL.CM.legal}
+\uses{cm:test}
+For every control datum, $k\ge2$, finite $F\subseteq\I_p$ and $h\in\N_0$
+there is a legal choice.
+\end{lemma}
+\begin{proof}\uses{cm:orbit,cm:colors,cm:thin,cm:matrix,cm:avoid,cm:trace,cm:extension,cm:testNorm}
+The set $W_k\setminus\bigcup_{B\in F}B$ belongs to $p$, so its
+intersection with some acceptable $D_i$ above $h$ is infinite. Thin
+that intersection using the matrix lemma and Lemma~\ref{cm:thin}.
+Inside the resulting $D$ apply Lemma~\ref{cm:avoid} to all $\Phi_l$
+and $\Psi$. On the chosen $A$,
+\[
+ |(Sx_A^k)_l-1|\le |a_{ll}-1|+
+             \sum_{j\in D\setminus\{l\}}|a_{lj}|\longrightarrow0
+ \qquad(l\in A,\ l\to\infty).
+\]
+Choose $r\in A^*$. Every cofinite restriction of $A$ belongs to $r$,
+so the trace equation for $P x_A^k\in Y_p$ gives
+$(Rx_A^k)(d_p(r))=1$. At $o_p$ its value is $\Psi(x_A^k)=0$.
+All the bits in $F$ are zero at $d_p(r)$, since $A$ avoids their
+sets. Approximate the value there within $1/4$ by retaining finitely
+many bits. The resulting point gives the required strict inequality.
+\end{proof}
+
+\subsection{One sequence and its linear lift}
+
+\begin{lemma}[Fixing a partition cutoff]\label{cm:cutoff}\lean{BL.CM.cutoff}
+\uses{cm:controlData}
+For control data there are no sequences of finite points $v_l$ with
+disjoint supports, sets $G_l\subseteq Q$ and indices $n_l\in\N$ with
+\[
+  \sum_l\mu(G_l)<\infty,\qquad
+  \rho_{v_l}(G_l\setminus Q_{n_l})\ge\eta\quad(l\ge1).
+\]
+\end{lemma}
+\begin{proof}\uses{cm:exhaust,cm:controlExists,cm:pure,cm:restriction,cm:finiteSums}
+Assume such sequences exist. First some fixed $N$ has
+$\rho_{v_l}(G_l\setminus Q_N)\ge\eta/2$ for infinitely many $l$.
+Indeed, otherwise, after any chosen $l'$, take $l>l'$ with
+$\rho_{v_l}(G_l\setminus Q_{n_{l'}})<\eta/2$. By monotonicity we must
+have $n_l>n_{l'}$, and the disjoint decomposition at $Q_{n_{l'}}$
+gives $\rho_{v_l}(Q_{n_{l'}}\setminus Q_{n_l})\ge\eta/2$.
+Starting from $l'=1$ and repeating gives disjoint differences.
+The map $v\mapsto(\nu_{v_l}(v))_l$ on $M$ takes values boundedly in
+$c_0$. Its restriction norms on these differences are at least $\eta/2$
+by the corresponding output coordinates, contradicting exhaustion.
+
+With $N$ fixed, take $L$ so large that $\sum_{l\ge L}\mu(G_l)<a/2$.
+Disjointifying the union in increasing order gives the same upper
+bound for its measure. By Lemma~\ref{cm:pure},
+$B=(\bigcup_{l\ge L}G_l)\setminus Q_N$ has $\lambda(B)<a$.
+Lemma~\ref{cm:controlExists} gives $\rho_{v_l}(B)<\eta/4$ eventually,
+contradicting the infinite set of indices for $N$.
+\end{proof}
+
+\begin{lemma}[Fixing the number of colors]\label{cm:good}\lean{BL.CM.good}
+\uses{cm:test}
+For every control datum there is a $k\ge2$ such that for every $n\ge1$,
+finite $F\subseteq\I_p$ and $h\in\N_0$, some legal $(i,A,t)$ for
+$k,F,h$ satisfies $\rho_t(G_i^k\setminus Q_n)<\eta$.
+\end{lemma}
+\begin{proof}\uses{cm:legal,cm:cutoff}
+Otherwise for each $l\ge1$ take $k_l=2^l$ and witnesses $n_l,F_l,h_l$
+such that all legal choices fail that estimate. Recursively apply
+Lemma~\ref{cm:legal} with the exclusions $F_l$ enlarged by the supports
+of all earlier chosen points. This preserves legality for the original
+exclusions. Write $v_l$ for the point chosen and $G_l=G_{i_l}^{k_l}$.
+The supports are disjoint, and acceptability gives
+$\mu(G_l)\le (2+\mu(Q))2^{-l}$. The failed estimates contradict
+Lemma~\ref{cm:cutoff}.
+\end{proof}
+
+\begin{definition}[A selected sequence]\label{cm:selected}\lean{BL.CM.selected}
+\uses{cm:test}
+For control data a selected sequence consists of one $k\ge2$ and
+$(i_n,A_n,t_n)_{n\ge1}$ legal at each step with exclusions equal to
+the union of earlier point supports and lower bound the preceding
+$i_{n-1}$, using $i_0=0$. Require
+$\rho_{t_n}(G_{i_n}^k\setminus Q_n)<\eta$. Write $x_n=x_{A_n}^k$ and
+$Vx=(\nu_{t_n}(x))_n$. For $I\subseteq\N$ put
+\[
+ H_I=\bigcup_{n\in I} A_n,\qquad
+ D_I=\{q\in Q:H_I\in q\text{ and }\forall n\in I,\ A_n\notin q\}.
+\]
+\end{definition}
+
+\begin{lemma}[Removing a small band]\label{cm:smallBand}\lean{BL.CM.smallBand}
+\uses{cm:selected}
+A selected sequence exists for every control datum. In any such sequence
+the $A_n$ are disjoint, the $t_n$ have disjoint supports, and
+$V:E_m\to c_0$ is bounded with $\|V\|\le2C$. Some infinite $I$ satisfies
+\[
+ H_I\notin p,\qquad \|V|_{M_{D_I}}\|<\eta.
+\]
+\end{lemma}
+\begin{proof}\uses{cm:good,cm:controlExists,cm:exhaust,cm:orbit}
+Fix the color count from Lemma~\ref{cm:good} and recursively choose
+the legal triples. The increasing block indices give disjoint $A_n$,
+and the finite exclusions give disjoint supports. Use
+Lemma~\ref{cm:controlExists} for the map. Partition $\N$ into infinitely
+many infinite $I$. Their unions $H_I$ are disjoint, so $p$ contains at
+most one, and their sets $D_I$ are disjoint since no $q$ contains two
+of the unions. Apply exhaustion to $V|_M$.
+\end{proof}
+
+\begin{definition}[Relaxed trace equations]\label{cm:relaxed}\lean{BL.CM.relaxed}
+\uses{cm:selected,cm:smallBand}
+For any selected sequence and any infinite $I$ satisfying the two
+inequalities of Lemma~\ref{cm:smallBand}, put $H=H_I$, $D=D_I$ and
+$V_I x=((Vx)_n)_{n\in I}$. Use $E'$ for the space with the same norm
+and coordinates as $E_m$ with trace constraints only on $\Q\setminus D$.
+Use $Z_D$ for its subspace supported on $D$ with zero scalar coordinate.
+In particular $Z_D=\ell_\infty(D;F_q)$ by zero extension.
+\end{definition}
+
+\begin{lemma}[Extending the output coordinates]\label{cm:extendV}\lean{BL.CM.extendV}
+\uses{cm:relaxed}
+There are operators $W:Z_D\to\ell_\infty(I)$ and
+$\widetilde V:E'\to\ell_\infty(I)$ such that
+\[
+ \|W\|\le\eta,\qquad
+ \widetilde V(x+z)=V_I x+Wz\quad(x\in E_m,\ z\in Z_D).
+\]
+If $u=(f,z')\in E'$ has zero coordinates on $D$, then for each
+$\delta>0$ eventually along $I$ one has
+$|(\widetilde V u)_n|\le\eta\|f\|_\infty+\delta$.
+\end{lemma}
+\begin{proof}\uses{cm:rowBounds,cm:smallBand,cm:extension,cm:supNorm}
+$E'$ is a closed subspace of the weighted product by the remaining
+trace equalities. $E_m\cap Z_D=M_D$ isometrically, since $p\notin D$.
+Extend each scalar coordinate of $V_I|_{M_D}$ to $Z_D$ by Hahn--Banach
+with unchanged norm $<\eta$. The uniform bound assembles them into $W$.
+Any $u=(f,z')\in E'$ decomposes as $x+z$ by replacing its coordinates
+on $D$ by extensions of $f^*$ of norm at most $\|f\|_\infty$ to form
+$x$. Then $\|x\|\le\|u\|$ and $\|z\|\le2\|u\|$. Any two decompositions
+differ by a vector in $M_D$ on which the maps agree. This proves that
+the formula is independent of decomposition, linear by adding and
+scaling decompositions, and bounded by $2C+2\eta$. For zero coordinates
+on $D$ the replacement gives $\|z\|\le\|f\|_\infty$, and $V_I x$ tends
+to zero in the increasing enumeration of $I$.
+\end{proof}
+
+\begin{lemma}[Grouping bounded inputs]\label{cm:groups}\lean{BL.CM.groups}
+\uses{cm:relaxed}
+For $b\in\ell_\infty(I)$ and $J'\subseteq I$ let $f_{b,J'}$ be $b_n$
+on $A_n$ for $n\in J'$ and zero elsewhere. For each
+$q\in\Q\setminus D$ one can partition $I$ into a finite set $T_q$
+and two further groups $U_q,V_q$ with these properties.
+\begin{itemize}
+\item $T_q=\{n\in I:q\in Q_n\text{ or }A_n\in q\}$.
+\item $U_q$ consists of the remaining indices with $q\in Q$ and
+$A_n\subseteq B_q^k$. For $q=p$ use $U_q=\varnothing$.
+\item $V_q$ consists of the remaining indices after both choices.
+Its union $H_{V_q}$ lies in some $H_q'\notin q$.
+\end{itemize}
+Each map $b\mapsto f_{b,J'}$ is a linear contraction, and its trace
+vanishes outside $H_{J'}^*$.
+\end{lemma}
+\begin{proof}\uses{cm:smallBand,cm:pure,cm:trace}
+For $q\in Q$ membership in $Q_n$ eventually fails because the $Q_n$
+decrease to the empty set. It never holds for $p$. At most one $A_n$
+belongs to $q$. If $H\notin q$ use $H_q'=H$. Otherwise $q\ne p$,
+and $q\notin D$ implies $A_j\in q$ for a unique $j\in I$. Take
+$H_q'=H\setminus A_j$, which is outside $q$ and contains the required
+union by disjointness and $j\in T_q$. The scalar contraction follows
+pointwise by disjointness. Its support is contained in $H_{J'}$,
+so the trace assertion follows by multiplying by the indicator.
+\end{proof}
+
+\begin{lemma}[Linear lift of bounded inputs]\label{cm:lift}\lean{BL.CM.lift}
+\uses{cm:relaxed,cm:groups}
+There is a linear $L:\ell_\infty(I)\to E'$ of norm at most two with
+scalar component $f_{b,I}$ on $b$ and zero coordinates on $D$.
+For $q\in\Q\setminus D$ the auxiliary coordinate of $Le_n$ has norm
+at most one and agrees with that of $x_n$ for $n\in T_q\cup U_q$.
+\end{lemma}
+\begin{proof}\uses{cm:testNorm,cm:trace,cm:local,cm:extension}
+Use the stated scalar and zero coordinates. At $q\notin D$ set the
+remaining coordinate at $(r,s)$ equal to
+\[
+ \sum_{n\in T_q} b_n z_{q,A_n}^k(r,s)
+ +s_{B_q^k}(f_{b,U_q})^*(r)
+ +s_{H_q'}(f_{b,V_q})^*(r),
+\]
+omitting the middle term entirely when $q=p$. The last two terms are
+local linear extensions since the corresponding scalar functions are
+supported in the indicated label sets. In particular these terms and
+the finite sum belong to $F_q$. Their traces add to $(f_{b,I})^*$ by
+the finite partition into groups, without interchanging an infinite
+sum with an ultralimit. Among the finite terms at most one has
+$A_n\in q$. The others are supported on the pairwise disjoint $A_n^*$
+in $r$. These are also disjoint from $H_{U_q}^*,H_{V_q}^*$, which are
+disjoint from each other. Thus at most two terms of modulus at most
+$\|b\|_\infty$ can contribute. On a basis vector only one group
+contributes. For $n\in T_q$ its value is the selected test coordinate,
+and for $n\in U_q$ it is $s_{B_q^k}\one_{A_n^*}(r)$, also the original
+coordinate. For $n\in V_q$ it is $s_{H_q'}\one_{A_n^*}(r)$.
+\end{proof}
+
+\begin{lemma}[The three costs on a basis vector]\label{cm:liftCost}\lean{BL.CM.liftCost}
+\uses{cm:extendV,cm:lift}
+For these choices $U=\widetilde V L$ satisfies, for $n\in I$,
+\[
+ |(Ue_n)_n-\nu_{t_n}(x_n)|\le 2\eta+4C/m+\eta .
+\]
+For every $b\in\ell_\infty(I)$ and $\delta>0$ one has eventually in $I$
+$|(Ub)_n|\le\eta\|b\|_\infty+\delta$.
+\end{lemma}
+\begin{proof}\uses{cm:colors,cm:groups,cm:testNorm,cm:controlExists,cm:selected}
+The scalar component of $Le_n-x_n$ vanishes. On $D$ its restriction is
+the negative of the old coordinates, a vector of $Z_D$ of norm at most
+one, costing at most $\eta$ under $W$. Every remaining coordinate
+difference has trace zero, since the scalar inputs coincide. At $p$
+it gives an $E_m$ vector of norm at most $2/m$, costing at most $4C/m$
+under $\nu_{t_n}$. On $Q\setminus D$ it vanishes for $q\in Q_n$ by
+the first group. For $q\notin G_{i_n}^k$ we have
+$A_n\subseteq D_{i_n}\cap W_k\subseteq B_q^k$ and either of the first
+two groups keeps the original value. The remaining difference therefore
+belongs to $M_{G_{i_n}^k\setminus Q_n}$, with norm at most two.
+The selected sequence bounds its cost under $\nu_{t_n}$ by $2\eta$.
+Sum the three bounds using the formula for $\widetilde V$.
+The eventual estimate follows from the zero coordinates on $D$ and
+$\|f_{b,I}\|_\infty\le\|b\|_\infty$.
+\end{proof}
+
+\begin{proposition}[Diagonal obstruction]\label{cm:obstruction}\lean{BL.CM.obstruction}
+\uses{cm:diagonalData}
+For every choice of block data and $m\ge1$, if $P=(S,R):E_m\to Y_p$
+is an operator with $P(Jc_0)\subseteq c_0\times\{0\}$ and
+$(SJe_i)_i\to1$, then $\|P\|\ge m/100$.
+\end{proposition}
+\begin{proof}\uses{cm:controlExists,cm:smallBand,cm:extendV,cm:lift,cm:liftCost,cm:phillips}
+Suppose $C=\|P\|<m/100$. Choose control data, a selected sequence,
+an infinite $I$ as in Lemma~\ref{cm:smallBand}, and the extensions
+and lift above. For each $n\in I$ legality and Lemma~\ref{cm:liftCost}
+give
+\[
+ |(Ue_n)_n|>3/4-3/50-4/100>1/2 .
+\]
+Conjugate $U$ by the increasing enumeration of $I$, which identifies
+unit vectors and preserves the supremum norm. The eventual estimate in
+Lemma~\ref{cm:liftCost} allows Lemma~\ref{cm:phillips} with $a=\eta$.
+Taking, for instance, $\delta=1/10$ contradicts the displayed bound.
+\end{proof}
+
+\subsection{The nested couple and its exact functional}
+
+\begin{definition}[Levels, rows and selectors]\label{cm:selectors}\lean{BL.CM.selectors}
+\uses{cm:blocks,cm:families}
+For any block data set $\Omega=\{(n,l):n\in\N,\ l\in\N_0,\ l\le n\}$.
+A selector $h$ chooses $h(n)\in\{0,\ldots,n\}$ for every $n$.
+For scalar arrays put $a_h(n)=a_{n,h(n)}$. Define $d(h)=l$ if for
+some $l\ge1$ the set $\{n:h(n)=l\}$ belongs to $p$, and $d(h)=1$
+if there is no such $l$. Write $h_0(n)=0$. Use the weights
+$w_n=2^{n^2}$ and $r_n=\sqrt{w_n}$.
+\end{definition}
+
+\begin{lemma}[Selector and weight bounds]\label{cm:weights}\lean{BL.CM.weights}
+\uses{cm:selectors}
+The integer $d(h)$ is well defined, $d(h)\ge1$ and $d(h_0)=1$.
+Every scalar entry is attained by a selector. The weights increase
+to infinity from $w_1=2$. For $n\ge2$,
+\[
+ w_{n-1}/w_n=2^{1-2n},\qquad r_{n-1}/r_n\le2^{1-n},
+ \qquad n r_{n-1}/r_n\longrightarrow0 .
+\]
+\end{lemma}
+\begin{proof}\uses{cm:orbit}
+Two different level sets for one selector are disjoint, so $p$ contains
+at most one. Choose a prescribed value at one level and zero elsewhere.
+The difference of consecutive squares is $2n-1$, giving the ratio
+and the square root bound by squaring. For $n\ge2$ the successive ratio
+of $n2^{1-n}$ is at most $3/4$, so it tends to zero by comparison with
+a geometric sequence. Finally $w_n\ge2^n$.
+\end{proof}
+
+\begin{definition}[Base endpoints]\label{cm:base}\lean{BL.CM.base}
+\uses{cm:selectors,cm:rows,cm:couple}
+For the same block data let $X_1$ consist of $(a,z)$ with
+$a\in\ell_\infty(\Omega)$ and auxiliary $z_{h,q}\in F_q$ for every
+selector $h$ and $q\in\Q$, satisfying
+\[
+ (a_h,z_{h,\cdot})\in E_{d(h)},\qquad
+ \|(a,z)\|_1=\sup_h\|(a_h,z_{h,\cdot})\|_{E_{d(h)}}<\infty .
+\]
+Let $X_0$ consist of scalar arrays with $\|a\|_0=\sup_{n,l}w_n|a_{n,l}|$
+finite, included by $a\mapsto(a,0)$. Write $\X=(X_0,X_1)$ and
+$H=\{(a,0):a\in c_0(\Omega)\}$. Put
+\[
+ \Gamma=\{(h,q,t):h\text{ a selector},\ q\in\Q,\ t\in P_q\},\qquad
+ Z=\ell_\infty(\Gamma).
+\]
+Write $\widehat z(h,q,t)=z_{h,q}(t)$ for $q\ne p$ and
+$\widehat z(h,p,t)=z_{h,p}(t)/d(h)$.
+\end{definition}
+
+\begin{lemma}[Base geometry]\label{cm:baseGeometry}\lean{BL.CM.baseGeometry}
+\uses{cm:base}
+$\X$ is a nested couple of AM-spaces with ideal inclusion and closure
+$\overline{X_0}=H$ in $X_1$. The map
+$(a,z)\mapsto(a,\widehat z)$ embeds $X_1$ as a closed sublattice
+of $\ell_\infty(\Omega)\oplus_\infty Z$ isometrically. In particular
+$H$ is isometric to $c_0(\Omega)$ and is proper in $X_1$.
+\end{lemma}
+\begin{proof}\uses{cm:weights,cm:rowBounds,cm:supNorm,cm:trace}
+In the bounded product of the $E_{d(h)}$ impose equality of the scalar
+entries at $n$ whenever two selectors agree at $n$. These closed linear
+constraints are preserved by modulus. Every entry occurs, so the common
+values recover a unique bounded $a$ and yield exactly $X_1$. The supremum
+of the scalar norms is $\|a\|_\infty$, and the other coordinates have
+supremum norm $\|\widehat z\|_Z$. Hence the indicated embedding is linear,
+isometric and preserves modulus. Its range is closed by completeness.
+
+The weighted scalar space is an AM-space. The bound
+$|a_{n,l}|\le\|a\|_0/w_n$ and finite levels imply $a\in c_0(\Omega)$.
+For every such null array each $a_h$ is null, so the zero auxiliary
+coordinates satisfy all trace equations. Thus the inclusion is
+contractive and preserves modulus. Domination by the modulus of its
+image forces all auxiliary coordinates to vanish and preserves the
+weighted bound, proving solidity of the range. $H$ is closed by the
+isometric scalar identification, and truncation to finitely many levels
+proves density there. The constant array one with every $z_{h,q}$ the
+constant one belongs to $X_1$, has norm one and is outside $H$.
+\end{proof}
+
+\begin{lemma}[Clipping formula]\label{cm:exactK}\lean{BL.CM.exactK}
+\uses{cm:base}
+For every $(a,z)\in X_1$ and $t>0$, set
+$R_s(a)=\sup_{(n,l)\in\Omega}\max(0,|a_{n,l}|-s/w_n)$ for $s\ge0$.
+Then the exact sum-cost functional is
+\[
+ K_{\X}(t,(a,z))=\inf_{s\ge0}
+       \big(s+t\max(R_s(a),\|\widehat z\|_Z)\big).
+\]
+In particular $w_n|a_{n,l}|\le K_\X(w_n,(a,z))$ for every entry.
+\end{lemma}
+\begin{proof}\uses{cm:calculus,cm:baseGeometry}
+Given $u\in X_0$ and $s=\|u\|_0$, the triangle inequality gives
+$\|a-u\|_\infty\ge R_s(a)$. The entire auxiliary vector remains, so
+the displayed infimum is a lower bound. Conversely for each $s$ clip
+$a_{n,l}$ to $[-s/w_n,s/w_n]$ to obtain $u$. Its weighted norm is at
+most $s$ and the residual modulus at each entry is exactly the positive
+part in $R_s(a)$. This gives the other inequality. For the last claim
+use $w_n|a_{n,l}|\le s+w_n R_s(a)$ for each $s$.
+\end{proof}
+
+\begin{lemma}[Selection and the scalar envelope]\label{cm:envelope}\lean{BL.CM.envelope}
+\uses{cm:base}
+For any selector $h$ the map $\pi_h:X_1\to Y$ given by
+$\pi_h(a,z)=(a_h,z_{h,\cdot})$ has norm at most $d(h)$ and sends
+$(a,0)\in H$ to $Ja_h$. Suppose $x=(a,0)\in H$ and $y\preceq_\X x$.
+Then $y\in H$. Denote its scalar entries by $y_{n,l}$. Choose $h$ with
+$|b_n|=\max_l|a_{n,l}|$ for $b=a_h$. For each $n$ the maximum
+\[
+ M_n=\max_{i\ge1}\left(\min(1,w_i/w_n)|b_i|\right)
+\]
+exists and $|y_{n,l}|\le2M_n$ for every $l$.
+\end{lemma}
+\begin{proof}\uses{cm:baseGeometry,cm:closure,cm:rowBounds,cm:exactK,cm:weights,cm:calculus}
+Use projection to $E_{d(h)}$ and the identity to $Y$.
+Membership in $H$ follows by the closure lemma. Choose a maximizer on
+each nonempty finite level. Since $b$ is null, the nonnegative sequence
+inside the maximum tends to zero. Either all terms vanish or some
+positive term dominates the tail, reducing to a finite maximum.
+Split $x$ at level $n$ with the part below $n$ in $X_0$, of norm at
+most $w_n M_n$, and the rest in $H$, of norm at most $M_n$.
+Then
+$w_n|y_{n,l}|\le K_\X(w_n,y)\le K_\X(w_n,x)\le 2w_n M_n$.
+\end{proof}
+
+\begin{lemma}[Coefficients of a realizing map]\label{cm:coefficients}\lean{BL.CM.coefficients}
+\uses{cm:envelope}
+With $x,y,h,b$ as above there exist $i:\N\to\N$ and a scalar array
+$c$ satisfying
+\[
+ y_{n,l}=c_{n,l}b_{i(n)},\qquad
+ |c_{n,l}|\le2\min(1,w_{i(n)}/w_n).
+\]
+On levels $i(n)<n$ the coefficients tend to zero uniformly in $l$.
+\end{lemma}
+\begin{proof}\uses{cm:weights,cm:envelope}
+At positive $M_n$ take an attaining index and divide by $b_{i(n)}$,
+which is nonzero. At zero $M_n$ take $i(n)=n$ and zero coefficients,
+since that output level vanishes. On levels $i(n)<n$ we have $n\ge2$
+and the bound reduces to at most $2w_{n-1}/w_n\to0$.
+\end{proof}
+
+\begin{lemma}[Forward level maps]\label{cm:forward}\lean{BL.CM.forward}
+\uses{cm:base,cm:blocks}
+For every $j\in\JJ$ and scalar array $c'$ bounded by two there is
+an operator $F:Y\to X_1$ of norm at most two with scalar entries
+$c'_{n,l} f_{j(n)}$ on $(f,z)\in Y$. It gives zero auxiliary
+coordinates whenever $z=0$.
+\end{lemma}
+\begin{proof}\uses{cm:extension,cm:trace,cm:orbit,cm:local,cm:weights}
+For each selector $g$ and $q\in\Q$ fix $C_{g,q}\in F_q$ of norm at
+most two with trace $(c'_g)^*$. For the auxiliary coordinate use
+\[
+ z'_{g,q}=C_{g,q}\,(z_{j_*q}\circ\theta_{j,q}) .
+\]
+The image index is in $\Q$ by orbit closure. Products are constant
+on the zero fibre, and Lemma~\ref{cm:local} gives the required trace
+$(c'_g)^*(f^*\circ j_*)=(c'_g(f\circ j))^*$. Each auxiliary norm is
+at most $2\|(f,z)\|_Y$ even before dividing by $d(g)$ at $p$.
+The same bound holds on scalar entries. All multipliers are fixed
+before the input is given, hence this formula is linear.
+\end{proof}
+
+\begin{lemma}[Realization inside the closure]\label{cm:inside}\lean{BL.CM.inside}
+\uses{cm:base,cm:envelope}
+For $x\in H$ and $y\preceq_\X x$, there is a couple endomorphism
+$T$ with $Tx=y$, $\|T_0\|\le2$ and $\|T_1\|\le 4d(h)$ for a maximizing
+selector $h$ of $x$.
+\end{lemma}
+\begin{proof}\uses{cm:coefficients,cm:forward,cm:baseGeometry,cm:weights}
+Use the indices and coefficients of Lemma~\ref{cm:coefficients}.
+Define $B:Y\to H$ by taking the scalar entries $c_{n,l}f_{i(n)}$ when
+$i(n)<n$ and zero otherwise, with zero auxiliaries. The uniform decay
+on late levels and their finiteness give a null array, and $\|B\|\le2$.
+Put $j(n)=\max(n,i(n))$, $c'_{n,l}=c_{n,l}\one_{\{i(n)\ge n\}}$
+and use $F$ from Lemma~\ref{cm:forward}. Set $T_1=(B+F)\pi_h$.
+On $x$ the input to $B+F$ is $Jb$, so all output auxiliaries vanish
+and the scalar identities give $y$. For $u\in X_0$ all output
+auxiliaries again vanish, and
+\[
+ w_n |c_{n,l}u_{i(n),h(i(n))}|
+ \le 2w_{i(n)} |u_{i(n),h(i(n))}|\le2\|u\|_0 .
+\]
+Thus the same formula on scalar arrays defines the bounded $T_0$
+and commutes with the inclusion. The norm on $X_1$ follows by composition.
+\end{proof}
+
+\begin{proposition}[Realization in the base couple]\label{cm:baseCalderon}\lean{BL.CM.baseCalderon}
+\uses{cm:base}
+For any block data, $\X$ is a Calder\'on couple.
+\end{proposition}
+\begin{proof}\uses{cm:inside,cm:rankOne,cm:baseGeometry}
+Given $y\preceq_\X x$, apply Lemma~\ref{cm:inside} on $H$, including
+$x=0$. Outside $H$ use the rank one map annihilating the closure.
+\end{proof}
+
+\subsection{The cost of exchanging two rows}
+
+\begin{lemma}[Contractive insertion of a row]\label{cm:insert}\lean{BL.CM.insert}
+\uses{cm:base}
+For each $m\in\N$ there exists a contraction $I_m:E_m\to X_1$
+with scalar array $a_{n,l}=\one_{\{l=m\}}f_n$ on input $(f,z)$.
+It sends $Jc_0$ into $H$ with zero auxiliary coordinates.
+\end{lemma}
+\begin{proof}\uses{cm:extension,cm:trace,cm:local,cm:weights,cm:baseGeometry}
+For a selector $h$ set $B=\{n:h(n)=m\}$, so $a_h=\one_B f$.
+For $q\in Q$ fix a multiplier of norm at most one with trace
+$\one_{B^*}$, and multiply $z_q$ by it. For $q=p$ and $B\in p$ do the
+same. In this last case $d(h)=m$, so the weight on $z_p$ is exactly
+the output weight. For $q=p$ and $B\notin p$ use $L_{p,B}(f)$,
+whose unweighted norm is at most $\|f\|_\infty$. These formulas are
+linear, satisfy the trace identities and give the claimed bound on
+each coordinate. On $Jc_0$ the multiplications and the local extensions
+are zero, and the scalar array is null. When $n<m$ the whole level is
+zero since the row does not occur.
+\end{proof}
+
+\begin{definition}[Base witnesses]\label{cm:witness}\lean{BL.CM.witness}
+\uses{cm:base}
+For $m\in\N$ let $b^{(m)}_n=1/r_n$ for $n\ge m$ and zero otherwise.
+Write $x_m$ for the array with these values in row $m$ where it exists
+and zero elsewhere, and $y_m$ for the copy in row zero. Use zero
+auxiliary coordinates for both.
+\end{definition}
+
+\begin{lemma}[Equality for every parameter]\label{cm:equalK}\lean{BL.CM.equalK}
+\uses{cm:witness,cm:insert}
+$x_m,y_m\in H$, $x_m=I_m Jb^{(m)}$ for any insertion from
+Lemma~\ref{cm:insert}, and $K_\X(t,x_m)=K_\X(t,y_m)$ for every $t>0$.
+\end{lemma}
+\begin{proof}\uses{cm:weights,cm:insert,cm:baseGeometry,cm:exactK}
+The sequence $b^{(m)}$ is null and each level has finitely many entries.
+The insertion formula gives the stated identity. At each level $n\ge m$
+transpose rows zero and $m$. Leave every lower level unchanged. This
+permutation preserves the weights and therefore the clipping residual
+$R_s$ for each $s\ge0$. Both auxiliary norms are zero. Apply
+Lemma~\ref{cm:exactK}.
+\end{proof}
+
+\begin{lemma}[Recovering a diagonal]\label{cm:recover}\lean{BL.CM.recover}
+\uses{cm:witness,cm:insert,cm:diagonalData}
+Suppose $T$ is a couple endomorphism of $\X$ of cost $C_T$ with
+$Tx_m=y_m$. Then
+\[
+ P=\operatorname{pr}_{Y_p}\,\pi_{h_0} T_1 I_m:E_m\to Y_p
+\]
+is diagonal in the sense of Definition~\ref{cm:diagonalData} and has
+norm at most $C_T$.
+\end{lemma}
+\begin{proof}\uses{cm:closure,cm:baseGeometry,cm:rowBounds,cm:matrix,cm:weights,cm:equalK,cm:envelope}
+All outside maps are contractions, since $d(h_0)=1$. By invariance
+of $H$, $P(Jc_0)\subseteq c_0\times\{0\}$. Write $a_{ij}=(SJe_j)_i$.
+The row sums of absolute values are at most $C_T$ by Lemma~\ref{cm:matrix}.
+For $j\ge m$, $I_m Je_j$ is a scalar unit vector of $X_0$-norm $w_j$.
+Its image has $X_0$-norm at most $C_T w_j$, so
+$|a_{ij}|\le C_T w_j/w_i$. The image of $Jb^{(m)}$ and the row expansion
+give $1/r_i=\sum_{j\ge m}a_{ij}/r_j$ for $i\ge m$. Multiply by $r_i$,
+separate $j=i$, and for $i>m$ use the weighted bound below the diagonal
+and absolute row summability above it. This yields
+\[
+ \begin{split}
+ |1-a_{ii}|&\le C_T\sum_{m\le j<i}r_j/r_i
+                    +C_T r_i/r_{i+1}\\
+            &\le C_T\big(i r_{i-1}/r_i+r_i/r_{i+1}\big)\longrightarrow0 .
+ \end{split}
+\]
+The limit is Lemma~\ref{cm:weights}.
+\end{proof}
+
+\begin{proposition}[Base lower bound]\label{cm:baseCost}\lean{BL.CM.baseCost}
+\uses{cm:witness}
+Every couple endomorphism of $\X$ mapping $x_m$ to $y_m$ has cost
+at least $m/100$. Hence $\X$ is not uniform.
+\end{proposition}
+\begin{proof}\uses{cm:insert,cm:recover,cm:obstruction,cm:equalK}
+Choose an insertion. The operator of Lemma~\ref{cm:recover} has norm
+at least $m/100$ by the diagonal obstruction, and at most the cost
+of the given map. For any proposed uniform bound $C\ge0$ choose
+$m>100C$ and use the exact equality of the functionals.
+\end{proof}
+
+\subsection{Order density and the weak unit}
+
+\begin{definition}[Adjoining convergent sequences]\label{cm:enlargement}\lean{BL.CM.enlargement}
+\uses{cm:base,cm:baseGeometry}
+Use the closed representation $X_1\subseteq\ell_\infty(\Omega)\oplus_\infty Z$
+from Lemma~\ref{cm:baseGeometry}. Let $c(Z)$ be the space of sequences
+in $Z$ converging in norm, with supremum norm, and $D=c_0(\N;Z)$. Put
+\[
+ \begin{split}
+ Y_1&=\{(a,(z_i))\in\ell_\infty(\Omega)\oplus_\infty c(Z):
+                    (a,\lim_i z_i)\in X_1\},\\
+ Y_0&=X_0\oplus_\infty D,\qquad \mathbf Y=(Y_0,Y_1).
+ \end{split}
+\]
+The inclusion keeps the scalar array and the sequence unchanged.
+Define $L(a,(z_i))=(a,\lim_i z_i)$ and $I(a,z)=(a,(z,z,\ldots))$
+on the respective larger endpoints.
+\end{definition}
+
+\begin{lemma}[Geometry of the enlarged couple]\label{cm:enlargedGeometry}\lean{BL.CM.enlargedGeometry}
+\uses{cm:enlargement}
+Both endpoints are AM-spaces. The inclusion is a contractive lattice
+homomorphism with ideal range. The maps $L:\mathbf Y\to\X$ and
+$I:\X\to\mathbf Y$ are contractive couple maps preserving modulus
+and $LI=\id$. The closure of $Y_0$ in $Y_1$ is the proper subspace
+$H\oplus_\infty D$ with $(a,0)\in H$ identified with $a$.
+\end{lemma}
+\begin{proof}\uses{cm:baseGeometry,cm:supNorm}
+Convergent sequences are bounded. A uniform limit of such sequences
+is Cauchy in the sequence index by approximation within one third
+of any tolerance, hence converges since $Z$ is complete. The limit
+map is a contraction and preserves modulus, since
+$\||z|-|z'|\|_Z\le\|z-z'\|_Z$ coordinatewise. Therefore $c(Z)$ is
+a closed sublattice and $Y_1$ is the inverse image of a closed
+sublattice by a continuous lattice homomorphism. The sum defining
+$Y_0$ has the asserted geometry. Since $a\in X_0$ gives $(a,0)\in X_1$
+and $D$ has limit zero, the inclusion is well defined and contractive.
+Domination in modulus preserves the weighted scalar bound and the
+null sequence condition by solidity of $Z$. This proves the ideal claim.
+
+On $Y_0$ the map $L$ returns the scalar array in $X_0$, and on $X_0$
+the map $I$ appends a zero sequence. These restrictions are contractions
+and the large endpoint formulas are contractions with the stated
+identity. A limit of elements of $Y_0$ has null scalar array and null
+sequence by closedness. Conversely approximate the scalar component
+of any such pair by finite levels, keeping the sequence fixed.
+The image under $I$ of the constant example in Lemma~\ref{cm:baseGeometry}
+is outside this closure.
+\end{proof}
+
+\begin{lemma}[A common positive vector]\label{cm:weakUnit}\lean{BL.CM.weakUnit}
+\uses{cm:enlargement}
+The element
+\[
+ e=\big((1/w_n)_{(n,l)\in\Omega},(2^{-i}\one_\Gamma)_{i\ge1}\big)
+\]
+of $Y_0$ is a weak unit of $Y_1$. The smaller endpoint is order dense
+in the larger one. In fact each $y\ge0$ in $Y_1$ is the supremum there
+of an increasing sequence of elements of $Y_0$ between zero and $y$.
+\end{lemma}
+\begin{proof}\uses{cm:weights,cm:enlargedGeometry}
+The weighted scalar norm is one and the sequence norms tend to zero.
+Every displayed scalar entry and every entry of every sequence term
+is positive. If $|x|\wedge e=0$, coordinatewise minima force each
+entry of $x$ to vanish. For $y>0$ the vector $y\wedge e$ is nonzero
+and belongs to the ideal. For the supremum use $y\wedge ne$.
+Each entry eventually equals the corresponding entry of $y$, so
+every upper bound dominates $y$ by the coordinate order.
+\end{proof}
+
+\begin{lemma}[Comparison by retraction]\label{cm:retract}\lean{BL.CM.retract}
+\uses{cm:enlargement}
+For $x\in X_1$, $t>0$ one has
+$K_{\mathbf Y}(t,Ix)=K_{\X}(t,x)$. Every couple endomorphism $T$ of
+$\mathbf Y$ induces $LTI$ on $\X$ with cost at most $\|T\|_{\mathbf Y}$.
+For $x=(a,d)$ with $a\in H$ and $d\in D$ one has
+\[
+ K_{\X}(t,a)\le K_{\mathbf Y}(t,x)
+ \le K_{\X}(t,a)+\min(1,t)\|d\|_D .
+\]
+\end{lemma}
+\begin{proof}\uses{cm:calculus,cm:enlargedGeometry}
+Apply contractivity of $I,L$ in both directions and $LI=\id$.
+Compose the two endpoint maps separately for the cost estimate.
+Since $Lx=a$ and $x=Ia+(0,d)$, the last bounds follow by subadditivity
+and placing $(0,d)$ wholly in either endpoint, of norm $\|d\|_D$
+in each.
+\end{proof}
+
+\begin{proposition}[Realization after enlargement]\label{cm:enlargedCalderon}\lean{BL.CM.enlargedCalderon}
+\uses{cm:enlargement}
+For any block data $\mathbf Y$ is Calder\'on.
+\end{proposition}
+\begin{proof}\uses{cm:enlargedGeometry,cm:calculus,cm:closure,cm:rankOne,cm:retract,cm:baseCalderon,cm:exactK}
+Suppose $y\preceq_{\mathbf Y}x$. For $x=0$ we have $y=0$ at $t=1$
+and use zero. Outside the closure use the first rank one construction.
+Otherwise $x=(a,d)$ and $y=(b,e')$ in $H\oplus_\infty D$ by the
+closure lemma, and the retraction gives
+\[
+ K_\X(t,b)\le K_\X(t,a)+\min(1,t)\|d\|_D .
+\]
+If $a\ne0$, then $K_\X(t,a)\ge\min(1,t)\|a\|_1$. Thus the right side
+is at most $(1+\|d\|_D/\|a\|_1)K_\X(t,a)$. By scaling and the base
+Calder\'on property some endomorphism $T$ on $\X$ sends $a$ to $b$.
+Then $ITL$ sends $x$ to $(b,0)$. Add a rank one map sending $x$ to
+$(0,e')\in Y_0$, using the second case of Lemma~\ref{cm:rankOne}.
+The sum commutes with the inclusions and is bounded on both endpoints.
+
+If $a=0$, evaluate at $t=w_n$ and use the scalar bound of
+Lemma~\ref{cm:exactK}. This gives $w_n|b_{n,l}|\le\|d\|_D$ everywhere,
+so $b\in X_0$ and $y\in Y_0$. The second rank one construction applies
+directly to $x\ne0$ and $y$.
+\end{proof}
+
+\newpart
+\begin{theorem}[Nonuniformity in order dense AM-spaces]\label{cm:main}\lean{BL.CM.main}\leanok
+\uses{cm:spaces,cm:couple}
+There exists a nested Calder\'on couple $\mathbf A=(A_0,A_1)$ of real
+AM-spaces whose contractive lattice inclusion has order dense ideal
+range containing a weak unit of $A_1$, with proper norm closure in $A_1$.
+For every $m\in\N$ there are $u_m,v_m\in A_1$ such that
+\[
+ \begin{split}
+ K_{\mathbf A}(t,u_m)&=K_{\mathbf A}(t,v_m)\quad(t>0),\\
+ \inf\{\|T\|_{\mathbf A}:T\text{ a couple endomorphism},\
+                       Tu_m=v_m\}&\ge m/100 .
+ \end{split}
+\]
+In particular the couple is not uniform.
+\end{theorem}
+\begin{proof}\leanok\uses{cm:orbit,cm:enlargedGeometry,cm:weakUnit,cm:enlargedCalderon,cm:retract,cm:equalK,cm:baseCost}
+Choose block data and take the single enlarged couple $\mathbf Y$.
+The geometry, weak unit and realization results give the first assertion.
+Take $u_m=Ix_m$, $v_m=Iy_m$. The retraction and the base equality give
+the exact functional identity, so the set of realizing maps is nonempty.
+Each such $T$ gives $LTI$ sending $x_m$ to $y_m$. Its cost is at most
+that of $T$ and at least $m/100$ by Proposition~\ref{cm:baseCost}.
+This gives the infimum bound and excludes every uniform bound by taking
+$m$ large.
+\end{proof}
+
+\subsection{Complex scalars}
+
+\begin{definition}[Complex coordinate models]\label{cm:complexModel}\lean{BL.CM.complexModel}
+\uses{cm:rows,cm:base,cm:enlargement,cm:couple}
+For the same block data replace the scalar field of all the coordinate
+models by $\mathbb C$, retaining the same compact spaces, weights and
+trace equations. Use complex modulus in the supremum norms, and use
+complex-linear operators in the definition of a couple map. The
+positive cone and weak unit concern the real parts fixed by conjugation.
+The modulus of a complex vector is the real vector of absolute values
+on all coordinates.
+\end{definition}
+
+\begin{lemma}[Complex extension and geometry]\label{cm:complexExtension}\lean{BL.CM.complexExtension}
+\uses{cm:complexModel}
+The complex trace is linear, multiplicative and contractive, and commutes
+with conjugation, real part and modulus. Complex continuous data on
+$N^*$ admit extensions in $F_q$ with no increase of norm. Each complex
+endpoint is the pointwise complexification of its real model, with the
+same norm on the real part and contractive real-part projection. The
+base and enlarged closures, inclusions and retractions have the formulas
+and bounds of the real case.
+\end{lemma}
+\begin{proof}\uses{cm:trace,cm:extension,cm:baseGeometry,cm:enlargedGeometry}
+Take ultralimits in compact disks, or take limits of the two real
+coordinates separately. All listed operations are continuous.
+For the extension of $g$ of norm $r>0$ combine real extensions of the
+two components to obtain $G\in F_q$. Compose with
+$z\mapsto rz/\max(r,|z|)$, which is continuous, fixes the disk of radius
+$r$ and takes all values there. For $r=0$ use zero.
+The equations and constancy on zero fibres hold separately on real
+and imaginary parts and survive taking modulus. At the sequence endpoint
+the inequality $\big||z|-|z'|\big|\le|z-z'|$ gives the same assertion
+for the limit condition. In particular $|z|$ belongs to the real
+subspace. It is the least upper bound of all
+$\operatorname{Re}(\alpha z)$ with $|\alpha|=1$, since at each
+coordinate the scalar supremum is attained by a suitable phase and
+order is coordinatewise. Each component norm is at most the complex
+norm, which in turn is at most their sum. Thus the endpoints are
+complete and closures are obtained by taking the two real components
+separately. Domination by the modulus implies the same weighted
+and null conditions as in the real proof, and the inclusion, limit
+and constant sequence maps have the same direct norm estimates.
+\end{proof}
+
+\begin{lemma}[Complex realization]\label{cm:complexRealize}\lean{BL.CM.complexRealize}
+\uses{cm:complexModel}
+The complex base and enlarged couples are Calder\'on for complex-linear
+operators.
+\end{lemma}
+\begin{proof}\uses{cm:complexExtension,cm:calculus,cm:closure,cm:rankOne,cm:envelope,cm:coefficients,cm:forward,cm:inside,cm:retract,cm:enlargedCalderon}
+The decomposition estimates and distance argument use only norms.
+In the rank one argument take complex spans and use complex
+Hahn--Banach on $h+c x\mapsto c$. The scalar estimate
+$w_n|a_{n,l}|\le K_\X(w_n,(a,z))$ follows from the triangle inequality
+applied to each decomposition. The split into earlier levels and a tail
+therefore gives the same envelope bound. Choose the selector by modulus
+and divide $y_{n,l}$ by the nonzero complex entry $b_{i(n)}$ when
+$M_n>0$. These coefficients satisfy the same modulus bounds. The
+earlier levels give the same map into the null arrays. For the other
+levels use the fixed complex extensions of the multiplier traces in
+Lemma~\ref{cm:forward}. Multiplication by these functions and pullback
+are complex linear. The trace and norm estimates are unchanged, so the
+sum composed with selection realizes every dominated pair in the base
+closure. Outside the closure use complex separation. For the enlarged
+couple the comparison of Lemma~\ref{cm:retract} follows from the same
+two decompositions. The two cases $a\ne0$ and $a=0$ of
+Proposition~\ref{cm:enlargedCalderon} now apply, with the complex
+rank one functional supplying the term in the smaller endpoint.
+\end{proof}
+
+\begin{corollary}[Complex lower bound]\label{cm:complex}\lean{BL.CM.complex}
+\uses{cm:complexModel,cm:witness}
+The complex enlarged couple has the same order properties on its real
+part and is Calder\'on but nonuniform. The real witnesses $Ix_m,Iy_m$
+have identical complex $K$-functionals, and every complex realizing map
+has cost at least $m/100$.
+\end{corollary}
+\begin{proof}\uses{cm:complexExtension,cm:complexRealize,cm:weakUnit,cm:equalK,cm:retract,cm:baseCost}
+Real decompositions are allowed in the complex infimum. Conversely
+taking real parts of both terms in a complex decomposition of a real
+vector gives a real decomposition of no larger cost. Thus the
+functionals agree on real vectors. For a complex realizing map,
+restrict the input to the real part and project the output to the real
+part at both endpoints. These real-linear maps commute with the
+inclusion, realize the same pair and have no greater cost. Compose
+with the real $I$ and $L$ and use the base lower bound. The weak unit
+and order density are the real ones.
+\end{proof}

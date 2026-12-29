@@ -42,4 +42,16 @@ theorem a2 : Statements.a2 := A1.joint
 /-- A3. A dual space without a lattice predual up to isomorphism. -/
 theorem a3.{v} : Statements.a3.{v} := A3.main
 
+/-- RK. The supremum is taken among all regular operators. -/
+theorem rk : Statements.rk := RK.main
+
+/-- CM. The obstruction applies to arbitrary bounded couple operators. -/
+theorem cm : Statements.cm := CM.main
+
+/-- FX. The canonical image and complementation in any dual. -/
+theorem fx.{v} : Statements.fx.{v} := FX.main.{v}
+
+/-- AB. Optimal constants and the greatest Fatou minorant on C[0,1]. -/
+theorem ab : Statements.ab := AB.main
+
 end BL.Showcase
